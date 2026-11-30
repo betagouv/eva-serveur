@@ -13,7 +13,7 @@ EVA Server is a Ruby on Rails application that serves as the backend and adminis
 bundle install
 npm install
 cp .env.template .env
-# Edit .env with required environment variables (MOT_DE_PASS_COMPTES_PREPROD is needed below)
+# Edit .env with required environment variables (MOT_DE_PASSE_COMPTES_PREPROD is needed below)
 rake db:create
 bin/reviewappdeploy.sh
 ```
@@ -22,7 +22,7 @@ bin/reviewappdeploy.sh
 1. `rake reviewapp:initdb`: loads test data from `db/evaluations_tests.sql`
 2. `rails db:migrate`
 3. `rails db:seed`
-4. `rake reviewapp:seed`: sets every account's password to `MOT_DE_PASS_COMPTES_PREPROD`
+4. `rake reviewapp:seed`: sets every account's password to `MOT_DE_PASSE_COMPTES_PREPROD`
 
 The `reviewapp:*` tasks abort when `APP=eva-serveur` (production).
 
@@ -74,7 +74,7 @@ Redis must be running for the Sidekiq workers.
 - **Node.js 22.23.5** (managed via asdf/rtx, version in `.tool-versions`; Scalingo uses `engines.node` in `package.json`, set to `22.x`: update it on a major version change)
 
 ### Authentication & Authorization
-- **Admin Interface**: `/admin`. The seed creates a superadmin `eva@anlci.gouv.fr` (`Eva::EMAIL_SUPPORT`) with a random password; after `bin/reviewappdeploy.sh`, every account uses the `MOT_DE_PASS_COMPTES_PREPROD` password
+- **Admin Interface**: `/admin`. The seed creates a superadmin `eva@anlci.gouv.fr` (`Eva::EMAIL_SUPPORT`) with a random password; after `bin/reviewappdeploy.sh`, every account uses the `MOT_DE_PASSE_COMPTES_PREPROD` password
 - **ProConnect Integration**: French government single sign-on
 - **CanCanCan**: Role-based authorization; roles are `Compte::ROLES` (conseiller, admin, charge_mission_regionale, superadmin, compte_generique)
 

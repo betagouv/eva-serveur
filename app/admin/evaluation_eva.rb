@@ -90,12 +90,12 @@ ActiveAdmin.register EvaluationEva do
 
   # prepend : passe devant "Gestion", elle-meme ajoutée en tête par ActionsItemsSidebar
   config.sidebar_sections.prepend(
-    ActiveAdmin::SidebarSection.new(:details_evaluation, only: :show) do
+    ActiveAdmin::SidebarSection.new(:details_evaluation, only: :show, class: "fr-mb-2w") do
       render DetailsEvaluationComponent.new(evaluation: resource)
     end
   )
 
-  sidebar :responsable_de_suivi, only: :show, if: proc {
+  sidebar :responsable_de_suivi, only: :show, class: "fr-mb-2w", if: proc {
     resource.responsable_suivi.present? || can?(:ajouter_responsable_suivi, Evaluation)
   } do
     if resource.responsable_suivi.present?
@@ -112,7 +112,7 @@ ActiveAdmin.register EvaluationEva do
     end
   end
 
-  sidebar :menu, class: "menu-sidebar", only: :show do
+  sidebar :menu, class: "menu-sidebar fr-mb-2w", only: :show do
     render "menu_sidebar"
   end
 

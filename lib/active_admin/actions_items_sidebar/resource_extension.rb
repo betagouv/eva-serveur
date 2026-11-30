@@ -17,7 +17,7 @@ module ActiveAdmin
         extension = self
         ActiveAdmin::SidebarSection.new :action_items,
           if: lambda { extension.au_moins_une_action_autorisee(self) },
-          class: "action-items-sidebar" do
+          class: "action-items-sidebar fr-mb-2w" do
           insert_tag view_factory.action_items,
                      active_admin_config.action_items_for(params[:action], self)
         end

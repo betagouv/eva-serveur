@@ -266,12 +266,54 @@ describe 'Admin - Evaluation eva', type: :feature do
                                  text: evaluation_eva.beneficiaire.nom)
       end
 
-      it "affiche les détails de l'évaluation en DSFR, ancrés pour le menu latéral" do
+      it "affiche les détails de l'évaluation en tête de la colonne de droite" do
         visit admin_evaluation_eva_path(evaluation_eva)
 
-        expect(page).to have_css("#evaluation__details .details-evaluation h1",
-                                 text: evaluation_eva.beneficiaire.nom)
-        expect(page).to have_css("#evaluation__details .fr-alert.fr-alert--warning")
+        expect(page).to have_css(
+          ".sidebar_section:first-child #evaluation__details",
+          text: evaluation_eva.beneficiaire.code_beneficiaire
+        )
+        expect(page).to have_css(
+          "#details_evaluation_sidebar_section + #action_items_sidebar_section"
+        )
+      end
+
+      it "garde le nom comme seul titre de la colonne principale" do
+        visit admin_evaluation_eva_path(evaluation_eva)
+
+        expect(page).to have_css("#main_content h1", count: 1,
+                                                     text: evaluation_eva.beneficiaire.nom)
+        titre = I18n.t("admin.evaluations_eva.details_evaluation.titre_menu_lateral")
+        expect(page).to have_no_css("#main_content h2", text: titre)
+      end
+
+      context "quand l'évaluation est incomplète" do
+        let(:evaluation_eva) do
+          create(:evaluation, :eva, campagne: ma_campagne, completude: "incomplete")
+        end
+
+        it "avertit sous le nom, dans la colonne principale" do
+          visit admin_evaluation_eva_path(evaluation_eva)
+
+          expect(page).to have_css(
+            "#main_content .details-evaluation .fr-alert.fr-alert--warning .fr-alert__title",
+            text: I18n.t("admin.evaluations_eva.details_evaluation.incompletude.incomplete.titre")
+          )
+        end
+      end
+
+      context "quand l'évaluation est complète" do
+        let(:evaluation_eva) do
+          create(:evaluation, :eva, campagne: ma_campagne, completude: "complete")
+        end
+
+        it "n'affiche aucune alerte" do
+          allow(Restitution::Eva::Completude).to receive(:new)
+            .and_return(instance_double(Restitution::Eva::Completude, calcule: "complete"))
+          visit admin_evaluation_eva_path(evaluation_eva)
+
+          expect(page).to have_no_css(".details-evaluation .fr-alert")
+        end
       end
 
       it "affiche le bouton d'export dans le bloc Gestion" do
@@ -299,7 +341,7 @@ describe 'Admin - Evaluation eva', type: :feature do
         it "place la section juste sous les détails, avant le déroulement de la passation" do
           visit admin_evaluation_eva_path(evaluation_eva)
 
-          expect(page).to have_css("#evaluation__details + #suivi_beneficiaire")
+          expect(page).to have_css(".details-evaluation + #suivi_beneficiaire")
           expect(page).to have_css(
             "#suivi_beneficiaire + .evaluation__restitution-globale #evaluation__deroulement"
           )

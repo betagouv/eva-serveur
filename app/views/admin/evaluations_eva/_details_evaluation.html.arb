@@ -1,4 +1,12 @@
-div id: "evaluation__details", class: "fr-mb-5w" do
-  render DetailsEvaluationComponent.new(evaluation: resource)
+div class: "details-evaluation fr-mb-5w" do
+  h1 class: "fr-h1 details-evaluation__nom" do
+    render NomAnonymisableComponent.new(resource.beneficiaire)
+  end
+  unless resource.complete?
+    scope = [ :admin, :evaluations_eva, :details_evaluation, :incompletude, resource.completude ]
+    text_node(dsfr_alert(type: :warning, title: t(:titre, scope: scope), header_level: 2) do
+      t(:description_html, scope: scope)
+    end)
+  end
   render partial: "admin/modale_generation_pdf"
 end

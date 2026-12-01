@@ -14,7 +14,7 @@ fr:
         renseigner_suivi: Renseigner le suivi
         fusionner: Fusionner
       suivi_accompagnement:
-        titre: Accompagnement des bénéficiaires
+        titre: Accompagnement du bénéficiaire
       modal_suivi_groupe:
         titre: <span class='fr-icon-survey-line' aria-hidden='true'></span> Suivi groupé
         titre_selection:

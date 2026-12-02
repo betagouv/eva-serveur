@@ -14,9 +14,7 @@ describe 'Admin - Comparaison', type: :feature do
 
   describe 'index' do
     before do
-      visit(admin_comparaison_path(
-        beneficiaire_id: beneficiaire.id, evaluation_ids: evaluations.map(&:id)
-      ))
+      visit(admin_comparaison_path(evaluation_ids: evaluations.map(&:id)))
     end
 
     it do
@@ -31,7 +29,7 @@ describe 'Admin - Comparaison', type: :feature do
 
       expect do
         visit admin_comparaison_download_pdf_path(
-          beneficiaire_id: beneficiaire.id, evaluation_ids: evaluations.map(&:id), format: :pdf
+          evaluation_ids: evaluations.map(&:id), format: :pdf
         )
       end.to have_enqueued_job(Pdf::GenerationJob)
 
@@ -58,24 +56,22 @@ describe 'Admin - Comparaison', type: :feature do
     let(:evaluation_autre_structure) do
       create :evaluation, :eva, beneficiaire: beneficiaire, campagne: campagne_autre_structure
     end
-    let(:beneficiaire_autre_structure) { create :beneficiaire }
+    let(:evaluation_beneficiaire_autre_structure) do
+      create :evaluation, :eva, campagne: campagne_autre_structure
+    end
 
     before do
-      create :evaluation, :eva, beneficiaire: beneficiaire_autre_structure,
-                                campagne: campagne_autre_structure
       allow(ComparaisonEvaluations).to receive(:new).and_call_original
     end
 
-    def visite_comparaison(beneficiaire, evaluations)
-      visit(admin_comparaison_path(
-        beneficiaire_id: beneficiaire.id, evaluation_ids: evaluations.map(&:id)
-      ))
+    def visite_comparaison(evaluations)
+      visit(admin_comparaison_path(evaluation_ids: evaluations.map(&:id)))
     end
 
-    def telecharge_pdf(beneficiaire, evaluations)
+    def telecharge_pdf(evaluations)
       page.driver.header "X-Requested-With", "XMLHttpRequest"
       visit admin_comparaison_download_pdf_path(
-        beneficiaire_id: beneficiaire.id, evaluation_ids: evaluations.map(&:id), format: :pdf
+        evaluation_ids: evaluations.map(&:id), format: :pdf
       )
     end
 
@@ -83,30 +79,36 @@ describe 'Admin - Comparaison', type: :feature do
       let(:compte) { create :compte_conseiller, :acceptee, structure: structure }
 
       it "ne compare que les évaluations de son périmètre" do
-        visite_comparaison(beneficiaire,
-                           [ evaluation_du_compte, evaluation_collegue,
+        visite_comparaison([ evaluation_du_compte, evaluation_collegue,
                              evaluation_autre_structure ])
 
         expect(ComparaisonEvaluations).to have_received(:new)
           .with(contain_exactly(evaluation_du_compte, evaluation_collegue))
       end
 
-      it "refuse l'affichage d'un bénéficiaire hors de son périmètre" do
-        visite_comparaison(beneficiaire_autre_structure, [ evaluation_du_compte ])
+      it "refuse l'affichage quand aucune évaluation n'est dans son périmètre" do
+        visite_comparaison([ evaluation_beneficiaire_autre_structure ])
 
         expect(page).to have_http_status(:not_found)
       end
 
-      it "refuse l'export PDF d'un bénéficiaire hors de son périmètre" do
+      it "refuse l'export PDF quand aucune évaluation n'est dans son périmètre" do
         expect do
-          telecharge_pdf(beneficiaire_autre_structure, [ evaluation_du_compte ])
+          telecharge_pdf([ evaluation_beneficiaire_autre_structure ])
         end.not_to have_enqueued_job(Pdf::GenerationJob)
 
         expect(page).to have_http_status(:not_found)
       end
 
+      it "nomme le PDF d'après le bénéficiaire des évaluations" do
+        expect do
+          telecharge_pdf([ evaluation_du_compte ])
+        end.to have_enqueued_job(Pdf::GenerationJob)
+          .with(anything, anything, "#{beneficiaire.nom.parameterize}.pdf")
+      end
+
       it "n'exporte en PDF que les évaluations de son périmètre" do
-        telecharge_pdf(beneficiaire, [ evaluation_du_compte, evaluation_autre_structure ])
+        telecharge_pdf([ evaluation_du_compte, evaluation_autre_structure ])
 
         expect(ComparaisonEvaluations).to have_received(:new)
           .with(contain_exactly(evaluation_du_compte))
@@ -120,7 +122,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "ne compare pas les évaluations des campagnes publiques de sa structure" do
-        visite_comparaison(beneficiaire, [ evaluation_du_compte, evaluation_collegue ])
+        visite_comparaison([ evaluation_du_compte, evaluation_collegue ])
 
         expect(ComparaisonEvaluations).to have_received(:new)
           .with(contain_exactly(evaluation_du_compte))
@@ -135,8 +137,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "compare les évaluations de sa structure mais pas celles d'une autre" do
-        visite_comparaison(beneficiaire,
-                           [ evaluation_privee_collegue, evaluation_autre_structure ])
+        visite_comparaison([ evaluation_privee_collegue, evaluation_autre_structure ])
 
         expect(ComparaisonEvaluations).to have_received(:new)
           .with(contain_exactly(evaluation_privee_collegue))
@@ -149,7 +150,7 @@ describe 'Admin - Comparaison', type: :feature do
 
     let(:evaluation_1) do
       create(
-        :evaluation, beneficiaire: beneficiaire,
+        :evaluation, :eva, beneficiaire: beneficiaire,
         campagne: campagne,
         debutee_le: Date.new(2026, 1, 10),
         terminee_le: Date.new(2026, 1, 15)
@@ -157,7 +158,7 @@ describe 'Admin - Comparaison', type: :feature do
     end
     let(:evaluation_2) do
       create(
-        :evaluation, beneficiaire: beneficiaire,
+        :evaluation, :eva, beneficiaire: beneficiaire,
         campagne: campagne,
         debutee_le: Date.new(2026, 2, 10),
         terminee_le: Date.new(2026, 2, 15)
@@ -186,9 +187,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "affiche un seul paragraphe littératie" do
-        visit(admin_comparaison_path(
-          beneficiaire_id: beneficiaire.id, evaluation_ids: [ evaluation_1.id ]
-        ))
+        visit(admin_comparaison_path(evaluation_ids: [ evaluation_1.id ]))
 
         expect(page).to have_css(".page-comparaison__texte-profil", text: "la personne évaluée")
         expect(page).to have_content(I18n.t("admin.comparaison.litteratie.textes_profils.profil2"))
@@ -208,9 +207,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "affiche la phrase de maintien sur le second paragraphe" do
-        visit(admin_comparaison_path(
-          beneficiaire_id: beneficiaire.id, evaluation_ids: [ evaluation_1.id, evaluation_2.id ]
-        ))
+        visit(admin_comparaison_path(evaluation_ids: [ evaluation_1.id, evaluation_2.id ]))
 
         expect(page).to have_content("maintient un niveau général identique")
         expect(page).to have_content("Profil 4")
@@ -223,7 +220,7 @@ describe 'Admin - Comparaison', type: :feature do
 
     let(:evaluation_1) do
       create(
-        :evaluation, beneficiaire: beneficiaire,
+        :evaluation, :eva, beneficiaire: beneficiaire,
         campagne: campagne,
         debutee_le: Date.new(2026, 1, 10),
         terminee_le: Date.new(2026, 1, 15)
@@ -231,7 +228,7 @@ describe 'Admin - Comparaison', type: :feature do
     end
     let(:evaluation_2) do
       create(
-        :evaluation, beneficiaire: beneficiaire,
+        :evaluation, :eva, beneficiaire: beneficiaire,
         campagne: campagne,
         debutee_le: Date.new(2026, 2, 10),
         terminee_le: Date.new(2026, 2, 15)
@@ -260,9 +257,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "affiche un seul paragraphe numératie" do
-        visit(admin_comparaison_path(
-          beneficiaire_id: beneficiaire.id, evaluation_ids: [ evaluation_1.id ]
-        ))
+        visit(admin_comparaison_path(evaluation_ids: [ evaluation_1.id ]))
 
         expect(page).to have_css(".page-comparaison__texte-profil", text: "la personne évaluée")
         expect(page).to have_content(I18n.t("admin.comparaison.numeratie.textes_profils.profil2"))
@@ -282,9 +277,7 @@ describe 'Admin - Comparaison', type: :feature do
       end
 
       it "affiche la phrase de maintien sur le second paragraphe" do
-        visit(admin_comparaison_path(
-          beneficiaire_id: beneficiaire.id, evaluation_ids: [ evaluation_1.id, evaluation_2.id ]
-        ))
+        visit(admin_comparaison_path(evaluation_ids: [ evaluation_1.id, evaluation_2.id ]))
 
         expect(page).to have_content("maintient un niveau général identique")
         expect(page).to have_content("Profil 4+")

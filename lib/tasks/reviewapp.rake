@@ -6,6 +6,12 @@ namespace :reviewapp do
     abort "#{tache.name} ne doit jamais être exécuté en production" if ENV["APP"] == "eva-serveur"
   end
 
+  def reserve_a_la_preprod(tache)
+    return if ENV["APP"] == "eva-serveur-preprod"
+
+    abort "#{tache.name} ne doit être exécuté que sur eva-serveur-preprod"
+  end
+
   desc "Ignore migrations"
   task ignore_migrations: :environment do |tache, args|
     interdit_en_production(tache)
@@ -22,13 +28,19 @@ namespace :reviewapp do
 
   desc "Vide entièrement la base de préproduction"
   task videdb: :environment do |tache|
-    if ENV["APP"] != "eva-serveur-preprod"
-      abort "#{tache.name} ne doit être exécuté que sur eva-serveur-preprod"
-    end
+    reserve_a_la_preprod(tache)
 
     connexion = ActiveRecord::Base.connection
     tables = connexion.tables.map { |table| connexion.quote_table_name(table) }
     connexion.execute("DROP TABLE #{tables.join(', ')} CASCADE") if tables.any?
+  end
+
+  desc "Efface définitivement toutes les mises en action de la préproduction"
+  task efface_mises_en_action: :environment do |tache|
+    reserve_a_la_preprod(tache)
+
+    nombre = MiseEnAction.with_deleted.delete_all
+    RakeLogger.logger.info("#{nombre} mises en action effacées")
   end
 
   desc "init db"

@@ -23,6 +23,8 @@ ActiveAdmin.register_page "Comparaison" do
   controller do
     include PdfGenerationResponder
 
+    before_action :verifie_evaluations_accessibles
+
     helper_method :comparaison, :structure, :beneficiaire
 
     def evaluations
@@ -47,13 +49,13 @@ ActiveAdmin.register_page "Comparaison" do
     end
 
     def beneficiaire
-      @beneficiaire ||= begin
-        if params[:beneficiaire_id].present?
-          Beneficiaire.accessible_by(current_ability).find params[:beneficiaire_id]
-        elsif evaluations.any? && (first_evaluation = evaluations.first)
-          first_evaluation.beneficiaire
-        end
-      end
+      @beneficiaire ||= Beneficiaire.find(evaluations.pick(:beneficiaire_id))
+    end
+
+    private
+
+    def verifie_evaluations_accessibles
+      raise ActiveRecord::RecordNotFound if evaluations.empty?
     end
   end
 end

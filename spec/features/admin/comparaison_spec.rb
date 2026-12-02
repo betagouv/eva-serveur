@@ -214,6 +214,13 @@ describe 'Admin - Comparaison', type: :feature do
         expect(page).to have_css(".page-comparaison__texte-profil", text: "la personne évaluée")
         expect(page).to have_content(I18n.t("admin.comparaison.litteratie.textes_profils.profil2"))
       end
+
+      it "titre la compétence en h3, sous le titre de la page" do
+        visit(admin_comparaison_path(evaluation_ids: [ evaluation_1.id ]))
+
+        expect(page).to have_css(".page-comparaison .panel-component > h3", text: "Littératie")
+        expect(page).to have_no_css(".page-comparaison .panel-component > h2")
+      end
     end
 
     context "avec deux passations et profils identiques" do

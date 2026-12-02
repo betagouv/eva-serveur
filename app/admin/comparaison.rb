@@ -11,7 +11,6 @@ ActiveAdmin.register_page "Comparaison" do
   end
 
   page_action :download_pdf, method: :get do
-    beneficiaire = Beneficiaire.find params[:beneficiaire_id]
     html_content = String.new(render_to_string(
       template: "admin/comparaison/pdf",
       layout: "application",
@@ -27,8 +26,9 @@ ActiveAdmin.register_page "Comparaison" do
     helper_method :comparaison, :structure, :beneficiaire
 
     def evaluations
-      @evaluations ||= Evaluation.where(id: params[:evaluation_ids])
-                            .includes(campagne: { situations_configurations: :situation })
+      @evaluations ||= EvaluationEva.accessible_by(current_ability)
+                                    .where(id: params[:evaluation_ids])
+                                    .includes(campagne: { situations_configurations: :situation })
     end
 
     def comparaison
@@ -49,7 +49,7 @@ ActiveAdmin.register_page "Comparaison" do
     def beneficiaire
       @beneficiaire ||= begin
         if params[:beneficiaire_id].present?
-          Beneficiaire.find params[:beneficiaire_id]
+          Beneficiaire.accessible_by(current_ability).find params[:beneficiaire_id]
         elsif evaluations.any? && (first_evaluation = evaluations.first)
           first_evaluation.beneficiaire
         end

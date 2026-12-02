@@ -1,7 +1,7 @@
 ActiveAdmin.register_page "Comparaison" do
   menu false
 
-  content title: "Comparer les évaluations" do
+  content title: proc { I18n.t("admin.comparaison.titre") } do
     if !comparaison.valid?
       flash[:error] = I18n.t("admin.comparaison.errors.limite_evaluations")
       redirect_to admin_beneficiaire_path(beneficiaire)

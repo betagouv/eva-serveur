@@ -19,11 +19,33 @@ describe 'Admin - Comparaison', type: :feature do
 
     it do
       expect(page).to have_http_status(200)
-      expect(page).to have_content 'Comparer les évaluations'
+      # Contrainte technique : le driver rack_test de Capybara remplace les espaces
+      # insécables par des espaces normales dans le texte de la page. Le titre affiché
+      # garde bien ses espaces insécables ; on normalise seulement la valeur attendue.
+      titre = I18n.t("admin.comparaison.titre").tr("\u00A0", " ")
+      expect(page).to have_css("h2#page_title", text: titre)
+    end
+
+    it "affiche le nom et le code du bénéficiaire en haut de la page" do
+      within(".page-comparaison > .page-comparaison__beneficiaire:first-child") do
+        expect(page).to have_content(beneficiaire.nom)
+        expect(page).to have_content(beneficiaire.code_beneficiaire)
+      end
     end
   end
 
   describe 'download_pdf' do
+    it "reprend le titre de la page web" do
+      page.driver.header 'X-Requested-With', 'XMLHttpRequest'
+
+      expect do
+        visit admin_comparaison_download_pdf_path(
+          evaluation_ids: evaluations.map(&:id), format: :pdf
+        )
+      end.to have_enqueued_job(Pdf::GenerationJob)
+        .with(anything, include(I18n.t("admin.comparaison.titre")), anything)
+    end
+
     it 'enqueue la génération en tâche de fond et répond en JSON avec le jeton (AJAX)' do
       page.driver.header 'X-Requested-With', 'XMLHttpRequest'
 

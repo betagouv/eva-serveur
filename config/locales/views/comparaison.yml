@@ -1,6 +1,7 @@
 fr:
   admin:
     comparaison:
+      titre: "Évolutions du positionnement « compétences de base »"
       errors:
         limite_evaluations: "Vous ne pouvez pas comparer plus de 2 évaluations pour la compétence Numératie et plus de 2 évaluations pour la compétence Littératie"
       litteratie:

@@ -4,9 +4,9 @@
   gap: $dsfr-spacing-12v;
 }
 
-.panel--beneficiaire { 
+.panel--beneficiaire {
   h2 {
-    font-size: $dsfr-font-size-4xl;
+    @include titre-h2;
   }
 }
 

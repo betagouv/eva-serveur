@@ -2,6 +2,7 @@ require 'rails_helper'
 
 describe 'nettoyage:date_evenements_fin' do
   include_context 'rake'
+
   let(:logger) { RakeLogger.logger }
 
   let(:situation) { create :situation_livraison }

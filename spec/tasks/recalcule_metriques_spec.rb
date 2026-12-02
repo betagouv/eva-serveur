@@ -2,6 +2,7 @@ require 'rails_helper'
 
 describe 'nettoyage:recalcule_metriques' do
   include_context 'rake'
+
   let(:logger) { RakeLogger.logger }
 
   let!(:tri) { create :situation_tri, libelle: 'Situation Tri' }

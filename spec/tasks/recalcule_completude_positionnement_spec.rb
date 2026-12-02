@@ -2,6 +2,7 @@ require 'rails_helper'
 
 describe 'evaluations:recalcule_completude_positionnement' do
   include_context 'rake'
+
   let(:logger) { RakeLogger.logger }
 
   let!(:place_du_marche) { create :situation_place_du_marche }

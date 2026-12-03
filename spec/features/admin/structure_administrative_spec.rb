@@ -15,6 +15,33 @@ describe 'Admin - Structure administrative', type: :feature do
       before { visit admin_structures_administratives_path }
 
       it { expect(page).to have_content 'Ma structure' }
+
+      describe 'filtre par usage' do
+        let!(:structure_evapro) do
+          create :structure_administrative, nom: 'Structure Evapro',
+                                            usage: AvecUsage::USAGE_EVAPRO
+        end
+        let!(:structure_eva) do
+          create :structure_administrative, nom: "Structure bénéficiaires", usage: AvecUsage::USAGE_EVA
+        end
+
+        it 'ne liste que les structures ayant cet usage' do
+          select I18n.t('activerecord.attributes.structure.usage.evapro'), from: 'q[usage_eq]'
+          click_on 'Filtrer'
+
+          expect(page).to have_content 'Structure Evapro'
+          expect(page).not_to have_content 'Structure bénéficiaires'
+        end
+      end
+
+      describe 'colonne usage' do
+        it "affiche l'usage traduit dans un badge" do
+          expect(page).to have_css(
+            "td .fr-badge.fr-badge--blue-cumulus",
+            text: I18n.t("activerecord.attributes.structure.usage.eva")
+          )
+        end
+      end
     end
 
     describe 'show' do

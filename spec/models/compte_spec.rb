@@ -263,6 +263,15 @@ describe Compte do
       it { expect(utilisateur_evapro?).to be(false) }
     end
 
+    context "quand la structure administrative est Evapro" do
+      let(:structure) do
+        build(:structure_administrative, usage: AvecUsage::USAGE_EVAPRO)
+      end
+      let(:compte) { build(:compte, structure: structure) }
+
+      it { expect(utilisateur_evapro?).to be(true) }
+    end
+
     context "quand le compte n'a pas de structure" do
       let(:compte) { build(:compte, structure: nil) }
 

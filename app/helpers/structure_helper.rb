@@ -47,6 +47,11 @@ module StructureHelper
     "fr-badge--blue-cumulus" if usage == AvecUsage::USAGE_EVA
   end
 
+  def badge_usage(usage)
+    render(BadgeComponent.new(contenu: traduction_usage(usage),
+                              class_couleur: classe_badge_usage(usage)))
+  end
+
   def collection_usages
     AvecUsage::USAGE.map do |usage|
       [ traduction_usage(usage), usage ]

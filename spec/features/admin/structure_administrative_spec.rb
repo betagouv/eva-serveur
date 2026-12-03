@@ -64,6 +64,21 @@ role: :conseiller
         end
       end
 
+      describe "usage" do
+        let!(:structure) do
+          create :structure_administrative, :avec_admin, usage: AvecUsage::USAGE_EVAPRO
+        end
+
+        it "affiche l'usage traduit dans un badge" do
+          visit admin_structure_administrative_path(structure)
+
+          expect(page).to have_css(
+            ".fr-badge",
+            text: I18n.t("activerecord.attributes.structure.usage.evapro")
+          )
+        end
+      end
+
       context "bloc membres - invitation" do
           let!(:structure) do
             create(
@@ -106,6 +121,15 @@ role: :conseiller
 
         structure_a_modifier.reload
         expect(structure_a_modifier.siret).to eq '12345678901234'
+      end
+
+      it "permet de choisir l'usage Evapro" do
+        visit edit_admin_structure_administrative_path(structure_a_modifier)
+
+        choose I18n.t("activerecord.attributes.structure.usage.evapro")
+        click_on 'Modifier'
+
+        expect(structure_a_modifier.reload.usage).to eq AvecUsage::USAGE_EVAPRO
       end
     end
   end

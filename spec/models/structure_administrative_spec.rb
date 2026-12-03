@@ -1,6 +1,22 @@
 require "rails_helper"
 
 RSpec.describe StructureAdministrative, type: :model do
+  it { is_expected.to validate_inclusion_of(:usage).in_array(AvecUsage::USAGE).allow_blank }
+
+  describe "#evapro?" do
+    it "est vrai quand l'usage est Evapro" do
+      structure = build(:structure_administrative, usage: AvecUsage::USAGE_EVAPRO)
+
+      expect(structure.evapro?).to be(true)
+    end
+
+    it "est faux quand l'usage est Eva" do
+      structure = build(:structure_administrative, usage: AvecUsage::USAGE_EVA)
+
+      expect(structure.evapro?).to be(false)
+    end
+  end
+
   describe "#structures_locales_filles" do
     let(:structure) { create(:structure_administrative) }
 

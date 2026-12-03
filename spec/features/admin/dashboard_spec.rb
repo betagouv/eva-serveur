@@ -356,6 +356,63 @@ describe 'Dashboard', type: :feature do
       expect(page).to have_selector("*", text: "Inviter quelqu'un", visible: :all)
       expect(page).to have_field("invitation_email", visible: :all)
     end
+
+    it "affiche la section pour lancer un diagnostic" do
+      visit admin_path
+
+      expect(page).to have_css(".bloc-questionnaires-entreprise")
+    end
+
+    it "n'affiche pas la colonne structure dans « Réponses collectées »" do
+      visit admin_path
+
+      within(".cinq-dernieres-evaluations") do
+        expect(page).not_to have_content(
+          I18n.t("admin.dashboard.cinq_dernieres_evaluations.colonne_structure")
+        )
+      end
+    end
+  end
+
+  context "quand le compte est rattaché à une structure administrative Evapro" do
+    let!(:structure_administrative) do
+      create :structure_administrative, usage: AvecUsage::USAGE_EVAPRO
+    end
+    let!(:compte) do
+      create :compte_admin, structure: structure_administrative, mode_tutoriel: false
+    end
+    let!(:structure_entreprise) do
+      create :structure_locale,
+             type_structure: "entreprise",
+             usage: AvecUsage::USAGE_EVAPRO,
+             parent: structure_administrative
+    end
+    let!(:compte_entreprise) { create :compte_admin, structure: structure_entreprise }
+    let!(:campagne) do
+      create :campagne,
+             compte: compte_entreprise,
+             parcours_type: create(:parcours_type, type_de_programme: :diagnostic_entreprise)
+    end
+
+    it "masque la section pour lancer un diagnostic" do
+      visit admin_path
+
+      expect(page).to have_current_path(admin_dashboard_path)
+      expect(page).not_to have_css(".bloc-questionnaires-entreprise")
+    end
+
+    it "affiche le nom de la structure dans « Réponses collectées »" do
+      create :evaluation, :evapro, campagne: campagne, completude: :complete
+
+      visit admin_path
+
+      within(".cinq-dernieres-evaluations") do
+        expect(page).to have_content(
+          I18n.t("admin.dashboard.cinq_dernieres_evaluations.colonne_structure")
+        )
+        expect(page).to have_content(structure_entreprise.nom)
+      end
+    end
   end
 
   context "accompagnement des bénéficiaires" do

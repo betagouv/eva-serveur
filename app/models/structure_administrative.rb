@@ -1,4 +1,6 @@
 class StructureAdministrative < Structure
+  include AvecUsage
+
   def metabase_dashboard
     53
   end

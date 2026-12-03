@@ -6,6 +6,7 @@ active_admin_form_for [ :admin, resource ] do |f|
             required: resource.new_record?,
             hint: t("admin.structures.structures_locales.form.siret_hint")
     if can?(:manage, Compte)
+      f.input :usage, as: :radio, collection: collection_usages
       f.input :parent_id, as: :select, collection: StructureAdministrative.all
     end
   end

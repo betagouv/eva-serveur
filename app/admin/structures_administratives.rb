@@ -7,6 +7,10 @@ ActiveAdmin.register StructureAdministrative do
 
   filter :nom, filters: [ :contains_unaccent, :eq ]
   filter :siret
+  filter :usage,
+         as: :select,
+         collection: ApplicationController.helpers.collection_usages,
+         if: proc { current_compte.anlci? }
   filter :created_at
 
   show do

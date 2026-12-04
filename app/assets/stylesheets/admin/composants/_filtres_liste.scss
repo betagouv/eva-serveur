@@ -1,0 +1,64 @@
+.filtres-liste__barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.filtres-liste__recherche {
+  flex: 0 1 23.5rem;
+}
+
+.filtres-liste__filtre {
+  position: relative;
+}
+
+.filtres-liste__menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  z-index: 1000;
+  width: 18.5rem;
+  background-color: var(--background-overlap-grey);
+  box-shadow: 0 6px 18px 0 rgba(0, 0, 18, 0.16);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+
+  // Le JS du DSFR attend la fin de cette transition pour ouvrir ou fermer le menu
+  &::before {
+    transition-duration: 0.01s;
+  }
+
+  &.fr-collapse--expanded {
+    max-height: none;
+    padding: 1rem;
+    overflow: visible;
+    opacity: 1;
+  }
+
+  &#filtre-suivi {
+    width: 22.5rem;
+  }
+
+  .autocomplete__wrapper {
+    margin-top: 0.5rem;
+  }
+
+  .autocomplete__input {
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: 0;
+    background-image: none;
+    border-radius: 0.25rem 0.25rem 0 0;
+    background-color: var(--background-contrast-grey);
+    box-shadow: inset 0 -2px 0 0 var(--border-plain-grey);
+  }
+}
+
+.filtres-liste__actifs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

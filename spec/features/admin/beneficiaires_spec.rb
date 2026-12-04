@@ -138,12 +138,12 @@ describe 'Admin - Bénéficiaires', type: :feature do
 
       after { Bullet.enable = true }
 
-      it "propose les statuts dans le panneau de recherche" do
+      it "propose les statuts dans le menu Suivi de la barre de filtres" do
         visit admin_beneficiaires_path
 
-        libelles = all("#q_statut_suivi_input details label", visible: :all)
-                   .map { _1.text(:all).strip }
-        expect(libelles).to eq [ "À renseigner", "Reporté", "Suite engagée", "Pas de suite" ]
+        libelles = all("#filtre-suivi label", visible: :all).map { _1.text(:all).strip }
+        expect(libelles).to eq %w[a_renseigner reporte suite_engagee pas_de_suite]
+          .map { I18n.t("statut_suivi.#{_1}") }
       end
 
       it "ne garde que les bénéficiaires des statuts choisis" do
@@ -160,6 +160,118 @@ describe 'Admin - Bénéficiaires', type: :feature do
         expect(page).to have_content(a_renseigner.code_beneficiaire)
         expect(page).not_to have_content(a_renseigner_autre_campagne.code_beneficiaire)
       end
+    end
+  end
+
+  describe "barre de filtres" do
+    let!(:compte_admin) { create :compte_admin }
+    let(:campagne) { create :campagne, compte: compte_admin, libelle: "Parcours complet" }
+    let!(:laure) { create(:evaluation, :eva, campagne: campagne).beneficiaire }
+    let!(:andre) { create(:evaluation, :eva, campagne: campagne).beneficiaire }
+    let(:compte_connecte) { compte_admin }
+
+    before do
+      laure.update!(nom: "Laure Humbert", created_at: Date.new(2025, 3, 1))
+      andre.update!(nom: "André Lebreton", created_at: Date.new(2024, 3, 1))
+      Bullet.enable = false
+      connecte(compte_connecte)
+    end
+
+    after { Bullet.enable = true }
+
+    it "remplace le panneau de recherche à droite de la liste" do
+      visit admin_beneficiaires_path
+
+      expect(page).not_to have_css("#filters_sidebar_section")
+      expect(page).to have_css("#beneficiaires-filtres + #beneficiaires-selection")
+      %w[campagne suivi periode].each do |filtre|
+        expect(page).to have_css("button.fr-btn--tertiary",
+                                 text: I18n.t("admin.beneficiaires.filtres.#{filtre}"))
+      end
+    end
+
+    it "filtre par nom de bénéficiaire" do
+      visit admin_beneficiaires_path
+      fill_in I18n.t("admin.beneficiaires.filtres.rechercher"), with: "laure"
+      click_button I18n.t("admin.beneficiaires.filtres.lancer_recherche")
+
+      expect(page).to have_content(laure.code_beneficiaire)
+      expect(page).not_to have_content(andre.code_beneficiaire)
+    end
+
+    it "filtre par code bénéficiaire" do
+      visit admin_beneficiaires_path
+      fill_in I18n.t("admin.beneficiaires.filtres.rechercher"),
+              with: andre.code_beneficiaire.downcase
+      click_button I18n.t("admin.beneficiaires.filtres.lancer_recherche")
+
+      expect(page).to have_content(andre.code_beneficiaire)
+      expect(page).not_to have_content(laure.code_beneficiaire)
+    end
+
+    it "ne propose pas le filtre Structure à un admin de structure" do
+      visit admin_beneficiaires_path
+
+      expect(page).not_to have_button(I18n.t("admin.beneficiaires.filtres.structure"))
+    end
+
+    context "en tant que superadmin" do
+      let(:compte_connecte) { create :compte_superadmin }
+
+      it "propose le filtre Structure avant Campagne, et l'affiche en tag" do
+        structure = compte_admin.structure
+        q = { evaluations_campagne_compte_structure_id_eq: structure.id }
+        visit admin_beneficiaires_path(q: q)
+
+        boutons = all(".filtres-liste__filtre > button").map(&:text)
+        expect(boutons.first(2)).to eq [ I18n.t("admin.beneficiaires.filtres.structure"),
+                                         I18n.t("admin.beneficiaires.filtres.campagne") ]
+        tag = I18n.t("admin.beneficiaires.filtres.tags.structure", valeur: structure.nom)
+        expect(page).to have_css(".fr-tag", text: tag)
+      end
+    end
+
+    it "filtre par période de création à partir d'une seule date" do
+      visit admin_beneficiaires_path(q: { created_at_gteq: "2025-01-01" })
+
+      expect(page).to have_content(laure.code_beneficiaire)
+      expect(page).not_to have_content(andre.code_beneficiaire)
+      expect(find_field(I18n.t("admin.date_depuis")).value).to eq "2025-01-01"
+    end
+
+    it "affiche les filtres appliqués en tags et retire le filtre au clic sur le tag" do
+      visit admin_beneficiaires_path(q: { evaluations_campagne_id_eq: campagne.id,
+                                          created_at_gteq: "2025-01-01" },
+                                     order: "nom_asc")
+
+      tag_campagne = I18n.t("admin.beneficiaires.filtres.tags.campagne",
+                            valeur: "Parcours complet")
+      tag_depuis = I18n.t("admin.beneficiaires.filtres.tags.depuis", valeur: "01/01/2025")
+      expect(page).to have_css(".fr-tag", text: tag_campagne)
+      expect(page).to have_css(".fr-tag", text: tag_depuis)
+
+      find(".fr-tag", text: tag_depuis).click
+
+      expect(page).to have_content(andre.code_beneficiaire)
+      expect(page).to have_css(".fr-tag", text: tag_campagne)
+      expect(page).not_to have_css(".fr-tag", text: tag_depuis)
+      expect(page).to have_current_path(/order=nom_asc/)
+    end
+
+    it "réinitialise tous les filtres" do
+      visit admin_beneficiaires_path(q: { nom_ou_code_contient: "laure" }, order: "nom_asc")
+
+      click_link I18n.t("admin.beneficiaires.filtres.reinitialiser")
+
+      expect(page).not_to have_css(".fr-tag")
+      expect(page).to have_content(andre.code_beneficiaire)
+      expect(page).to have_current_path(/order=nom_asc/)
+    end
+
+    it "n'affiche pas de lien de réinitialisation sans filtre" do
+      visit admin_beneficiaires_path
+
+      expect(page).not_to have_link(I18n.t("admin.beneficiaires.filtres.reinitialiser"))
     end
   end
 

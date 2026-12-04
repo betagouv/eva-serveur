@@ -6,6 +6,26 @@ fr:
         modifier: Modifier
         supprimer: Supprimer
         confirmation_suppression: "Voulez-vous vraiment supprimer ce bénéficiaire ?"
+      filtres:
+        rechercher: Rechercher un bénéficiaire
+        lancer_recherche: Rechercher
+        structure: Structure
+        rechercher_structure: Rechercher une structure
+        campagne: Campagne
+        rechercher_campagne: Rechercher une campagne
+        aide_recherche: Saisissez au moins 2 caractères
+        suivi: Suivi
+        periode: Période
+        format_date: jj/mm/aaaa
+        reinitialiser: Réinitialiser les filtres
+        retirer: "Retirer le filtre : %{libelle}"
+        tags:
+          recherche: "Recherche : %{valeur}"
+          structure: "Structure : %{valeur}"
+          campagne: "Campagne : %{valeur}"
+          suivi: "Suivi : %{valeur}"
+          depuis: "Créé depuis le %{valeur}"
+          avant: "Créé avant le %{valeur}"
       tableau:
         nombre_beneficiaires:
           one: "1 bénéficiaire"

@@ -151,6 +151,25 @@ describe 'Dashboard', type: :feature do
         expect(page).to have_content("eva@anlci.gouv.fr")
       end
     end
+
+    context "quand une de mes dernières évaluations est en difficulté en compétences de base" do
+      let!(:campagne) { create :campagne, compte: compte }
+      let!(:evaluation) do
+        create :evaluation, :eva, campagne: campagne,
+                                  synthese_competences_de_base: :illettrisme_potentiel
+      end
+
+      before { compte.update(mode_tutoriel: false) }
+
+      it "explique la pastille par les difficultés en compétences de base" do
+        visit admin_path
+
+        within("#dernieres-evaluations") do
+          texte = I18n.t("components.pastille.difficultes_competences_de_base")
+          expect(page).to have_css(".fr-tooltip", text: texte, visible: :all)
+        end
+      end
+    end
   end
 
   context "quand il n'y a pas de compte en attente pour ma structure" do

@@ -101,4 +101,5 @@ fr:
             Nos équipes restent à votre disposition :  
             - via <a href="mailto:%{email}" class="text-primary">%{email}</a>
     pastille:
+      difficultes_competences_de_base: Difficultés en compétences de base
       illettrisme_potentiel: Illettrisme potentiel

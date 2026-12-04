@@ -16,7 +16,7 @@
       <div class="bloc-evaluations__nom">
         <span class="bloc-evaluations__pastille">
           <% if evaluation.illettrisme_potentiel? %>
-            <%= render(PastilleComponent.new(tooltip_content: t("components.pastille.illettrisme_potentiel"), couleur: "alerte")) %>
+            <%= render(PastilleComponent.new(tooltip_content: t("components.pastille.difficultes_competences_de_base"), couleur: "alerte")) %>
           <% end %>
         </span>
         <%= link_to admin_evaluation_eva_path(evaluation), class: "fr-link fr-link--sm bloc-evaluations__lien",

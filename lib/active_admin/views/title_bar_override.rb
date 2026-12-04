@@ -39,10 +39,10 @@ module ActiveAdmin
       end
 
       def cle_bouton_nouveau
-        return unless controller.action_name == "index" &&
-                      helpers.authorized?(:create, active_admin_config.resource_class)
+        cle_libelle = active_admin_config.try(:bouton_nouveau_dans_titre)
+        return unless cle_libelle && controller.action_name == "index"
 
-        active_admin_config.try(:bouton_nouveau_dans_titre)
+        cle_libelle if helpers.authorized?(:create, active_admin_config.resource_class)
       end
     end
   end

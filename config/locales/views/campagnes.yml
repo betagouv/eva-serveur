@@ -1,6 +1,27 @@
 fr:
   admin:
     campagnes:
+      titre:
+        nouvelle: Nouvelle campagne
+      filtres:
+        rechercher: Rechercher une campagne (libellé ou code)
+        lancer_recherche: Rechercher
+        structure: Structure
+        rechercher_structure: Rechercher une structure
+        compte: Compte
+        rechercher_compte: Rechercher un compte
+        situations: Situations
+        periode: Période
+        creee_depuis: Créée depuis le
+        creee_avant: Créée avant le
+        format_date: jj/mm/aaaa
+        tags:
+          recherche: "Recherche : %{valeur}"
+          structure: "Structure : %{valeur}"
+          compte: "Compte : %{valeur}"
+          situation: "Situation : %{valeur}"
+          depuis: "Créée depuis le %{valeur}"
+          avant: "Créée avant le %{valeur}"
       index:
         voir: Voir
         modifier: Modifier

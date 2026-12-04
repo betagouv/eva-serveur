@@ -9,6 +9,7 @@ fr:
         affiche_competences_fortes: Afficher les compétences fortes ?
         nombre_evaluations: Éval.
         date_derniere_evaluation: Dernière évaluation
+        statut: Statut
     models:
       situation_configuration:
         one: Situation

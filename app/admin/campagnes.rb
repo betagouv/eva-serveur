@@ -5,32 +5,13 @@ ActiveAdmin.register Campagne do
                 situations_configurations_attributes: %i[id situation_id questionnaire_id _destroy]
 
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.campagnes.titre.nouvelle"
 
   config.sort_order = "created_at_desc"
 
   includes :parcours_type
 
-  filter :libelle, filters: [ :contains_unaccent, :eq ]
-  filter :code
-  filter :compte_structure_id,
-         as: :search_select_filter,
-         url: proc { admin_structures_locales_path },
-         fields: %i[nom code_postal],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "nom_asc",
-         label: proc { StructureLocale.model_name.human },
-         method_model: StructureLocale,
-         if: proc { current_compte.anlci? || current_compte.administratif? }
-  filter :compte_id,
-         as: :search_select_filter,
-         url: proc { admin_comptes_path },
-         fields: %i[email nom prenom],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "email_asc"
-  filter :situations
-  filter :created_at
+  config.filters = false
 
   action_item :nouvelle_campagne_disabled, only: :index,
               if: proc { current_compte.structure_id.present? && !can?(:create, Campagne) &&
@@ -124,7 +105,8 @@ ActiveAdmin.register Campagne do
   form partial: "form"
 
   controller do
-    helper_method :comptes_structure, :comptes_structures_filles
+    helper_method :comptes_structure, :comptes_structures_filles, :filtres_actifs,
+                  :compte_filtre, :structure_filtree, :filtre_structure?
 
     before_action :assigne_valeurs_par_defaut, only: %i[new create]
     before_action :parcours_type, only: %i[new create edit update]
@@ -139,7 +121,38 @@ ActiveAdmin.register Campagne do
       show!
     end
 
+    def filtres_actifs
+      @filtres_actifs ||= Campagnes::FiltresActifs.new(
+        params[:q]&.to_unsafe_h, comptes: comptes_filtrables, structures: structures_filtrables
+      ).filtres
+    end
+
+    def compte_filtre
+      @compte_filtre ||= filtre(comptes_filtrables, :compte_id_eq)
+    end
+
+    def structure_filtree
+      @structure_filtree ||= filtre(structures_filtrables, :compte_structure_id_eq)
+    end
+
+    def filtre_structure?
+      current_compte.anlci? || current_compte.administratif?
+    end
+
     private
+
+    def filtre(relation, cle)
+      id = params.dig(:q, cle)
+      relation.find_by(id: id) if id.present?
+    end
+
+    def comptes_filtrables
+      Compte.accessible_by(current_ability)
+    end
+
+    def structures_filtrables
+      filtre_structure? ? Structure.accessible_by(current_ability) : Structure.none
+    end
 
     def scoped_collection
       collection = end_of_association_chain.avec_nombre_evaluations_et_derniere_evaluation

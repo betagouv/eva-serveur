@@ -20,7 +20,7 @@ describe 'Admin Beneficiaires actions groupées', type: :request do
 
       expect(response.body).to include("<title>Bénéficiaires | eva</title>")
       expect(response.body).to include("fr-header")
-      expect(response.body).to include("id=\"filters_sidebar_section\"")
+      expect(response.body).to include("id=\"beneficiaires-filtres\"")
       expect(response.body).to include("id=\"beneficiaires-selection\"")
     end
 

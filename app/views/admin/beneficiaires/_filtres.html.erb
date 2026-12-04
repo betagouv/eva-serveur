@@ -1,0 +1,85 @@
+<% q = params[:q] || {} %>
+<% statuts_choisis = Array(q[:statut_suivi_in]) %>
+<div id="beneficiaires-filtres" class="filtres-liste fr-mb-2w">
+  <%= form_with url: admin_beneficiaires_path, method: :get, local: true,
+                class: "filtres-liste__barre", data: { filtres_liste: true } do %>
+    <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>
+
+    <div class="fr-search-bar filtres-liste__recherche" role="search">
+      <%= label_tag "q_nom_ou_code_contient", t(".rechercher"), class: "fr-label" %>
+      <%= search_field_tag "q[nom_ou_code_contient]", q[:nom_ou_code_contient],
+                           id: "q_nom_ou_code_contient", class: "fr-input",
+                           placeholder: t(".rechercher") %>
+      <%= button_tag type: "submit", name: nil, class: "fr-btn", title: t(".lancer_recherche") do %>
+        <span class="fr-sr-only"><%= t(".lancer_recherche") %></span>
+      <% end %>
+    </div>
+
+    <% if filtre_structure? %>
+      <%= render "filtre_recherche", libelle: t(".structure"), menu: "filtre-structure",
+                                     url: admin_structures_path(format: :json),
+                                     champs: "nom_or_code_postal", ordre: "lower_nom_asc",
+                                     affichage: "display_name", selection: structure_filtree,
+                                     placeholder: t(".rechercher_structure"),
+                                     cle: "evaluations_campagne_compte_structure_id_eq" %>
+    <% end %>
+    <%= render "filtre_recherche", libelle: t(".campagne"), menu: "filtre-campagne",
+                                   url: admin_campagnes_path(format: :json),
+                                   champs: "libelle_or_code", ordre: "libelle_asc",
+                                   affichage: "libelle", selection: campagne_filtree,
+                                   placeholder: t(".rechercher_campagne"),
+                                   cle: "evaluations_campagne_id_eq" %>
+
+    <div class="filtres-liste__filtre">
+      <%= render "bouton_filtre", libelle: t(".suivi"), menu: "filtre-suivi" %>
+      <div class="fr-collapse filtres-liste__menu" id="filtre-suivi">
+        <fieldset class="fr-fieldset fr-mb-0">
+          <legend class="fr-sr-only"><%= t(".suivi") %></legend>
+          <% EvaluationsEva::StatutSuivi::STATUTS_FILTRE.each do |statut| %>
+            <div class="fr-fieldset__element">
+              <div class="fr-checkbox-group fr-checkbox-group--sm">
+                <%= check_box_tag "q[statut_suivi_in][]", statut, statuts_choisis.include?(statut),
+                                  id: "filtre-suivi-#{statut}" %>
+                <%= label_tag "filtre-suivi-#{statut}", t("statut_suivi.#{statut}"),
+                              class: "fr-label" %>
+              </div>
+            </div>
+          <% end %>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="filtres-liste__filtre">
+      <%= render "bouton_filtre", libelle: t(".periode"), menu: "filtre-periode" %>
+      <div class="fr-collapse filtres-liste__menu" id="filtre-periode">
+        <% { created_at_gteq: "admin.date_depuis",
+             created_at_lteq: "admin.date_jusqua" }.each do |cle, libelle| %>
+          <div class="fr-input-group">
+            <label class="fr-label" for="q_<%= cle %>">
+              <%= t(libelle) %>
+              <span class="fr-hint-text"><%= t(".format_date") %></span>
+            </label>
+            <%= date_field_tag "q[#{cle}]", q[cle], id: "q_#{cle}", class: "fr-input" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <% if filtres_actifs.any? %>
+    <div class="filtres-liste__actifs">
+      <ul class="fr-tags-group fr-tags-group--sm fr-mb-0">
+        <% filtres_actifs.each do |filtre| %>
+          <li>
+            <%= link_to filtre.libelle,
+                        admin_beneficiaires_path(q: filtre.q.presence, order: params[:order]),
+                        class: "fr-tag fr-tag--sm fr-tag--dismiss",
+                        aria: { label: t(".retirer", libelle: filtre.libelle) } %>
+          </li>
+        <% end %>
+      </ul>
+      <%= link_to t(".reinitialiser"), admin_beneficiaires_path(order: params[:order]),
+                  class: "fr-btn fr-btn--tertiary-no-outline fr-btn--sm" %>
+    </div>
+  <% end %>
+</div>

@@ -3,36 +3,7 @@ ActiveAdmin.register Beneficiaire do
 
   liste_dsfr
 
-  filter :nom, filters: [ :contains_unaccent, :eq ]
-  filter :code_beneficiaire
-  filter :evaluations_campagne_compte_structure_id,
-         as: :search_select_filter,
-         url: proc { admin_structures_path },
-         fields: %i[nom code_postal],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "lower_nom_asc",
-         label: proc { Structure.model_name.human },
-         method_model: Structure,
-         if: proc { current_compte.anlci? || current_compte.administratif? }
-  filter :evaluations_campagne_id,
-         as: :search_select_filter,
-         url: proc { admin_campagnes_path },
-         fields: %i[libelle code],
-         display_name: "libelle",
-         minimum_input_length: 2,
-         order_by: "libelle_asc",
-         label: proc { Campagne.model_name.human },
-         method_model: Campagne
-  filter :statut_suivi,
-         as: :selection_multiple_filter,
-         traduction_nombre_choisis: "statut_suivi.nombre_statuts",
-         collection: proc {
-           EvaluationsEva::StatutSuivi::STATUTS_FILTRE.map { |statut|
-             [ I18n.t("statut_suivi.#{statut}"), statut ]
-           }
-         }
-  filter :created_at
+  config.filters = false
 
   config.batch_actions = false
 
@@ -102,6 +73,8 @@ ActiveAdmin.register Beneficiaire do
   end
 
   controller do
+    helper_method :filtres_actifs, :campagne_filtree, :structure_filtree, :filtre_structure?
+
     before_action :restitutions_positionnement, only: :show
     before_action :evaluations_diagnostic, only: :show
     before_action :evaluation_suivi, only: :show
@@ -148,7 +121,40 @@ ActiveAdmin.register Beneficiaire do
                               .first
     end
 
+    def filtres_actifs
+      @filtres_actifs ||= Beneficiaires::FiltresActifs.new(
+        params[:q]&.to_unsafe_h, campagnes: campagnes_accessibles,
+                                 structures: structures_filtrables
+      ).filtres
+    end
+
+    def campagne_filtree
+      @campagne_filtree ||= filtree(campagnes_accessibles, :evaluations_campagne_id_eq)
+    end
+
+    def structure_filtree
+      @structure_filtree ||= filtree(structures_filtrables,
+                                     :evaluations_campagne_compte_structure_id_eq)
+    end
+
+    def filtre_structure?
+      current_compte.anlci? || current_compte.administratif?
+    end
+
     private
+
+    def filtree(relation, cle)
+      id = params.dig(:q, cle)
+      relation.find_by(id: id) if id.present?
+    end
+
+    def campagnes_accessibles
+      Campagne.accessible_by(current_ability)
+    end
+
+    def structures_filtrables
+      filtre_structure? ? Structure.accessible_by(current_ability) : Structure.none
+    end
 
     def message_suivi_groupe_enregistre(nombre)
       cles = "admin.beneficiaires.renseigner_suivi_groupe.success"

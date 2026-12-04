@@ -35,8 +35,8 @@
       <div class="fr-collapse filtres-liste__menu" id="filtre-suivi">
         <fieldset class="fr-fieldset fr-mb-0">
           <legend class="fr-sr-only"><%= t(".suivi") %></legend>
-          <% EvaluationsEva::StatutSuivi::STATUTS_FILTRE.each do |statut| %>
-            <div class="fr-fieldset__element">
+          <% EvaluationsEva::StatutSuivi::STATUTS_FILTRE.each_with_index do |statut, index| %>
+            <div class="fr-fieldset__element <%= index == EvaluationsEva::StatutSuivi::STATUTS_FILTRE.size - 1 ? "fr-mb-0" : "fr-mb-3v" %>">
               <div class="fr-checkbox-group fr-checkbox-group--sm">
                 <%= check_box_tag "q[statut_suivi_in][]", statut, statuts_choisis.include?(statut),
                                   id: "filtre-suivi-#{statut}" %>
@@ -53,8 +53,8 @@
       <%= render "bouton_filtre", libelle: t(".periode"), menu: "filtre-periode" %>
       <div class="fr-collapse filtres-liste__menu" id="filtre-periode">
         <% { created_at_gteq: "admin.date_depuis",
-             created_at_lteq: "admin.date_jusqua" }.each do |cle, libelle| %>
-          <div class="fr-input-group">
+             created_at_lteq: "admin.date_jusqua" }.each_with_index do |(cle, libelle), index| %>
+          <div class="fr-input-group <%= index.zero? ? "fr-mb-3v" : "fr-mb-0" %>">
             <label class="fr-label" for="q_<%= cle %>">
               <%= t(libelle) %>
               <span class="fr-hint-text"><%= t(".format_date") %></span>
@@ -73,7 +73,7 @@
           <li>
             <%= link_to filtre.libelle,
                         admin_beneficiaires_path(q: filtre.q.presence, order: params[:order]),
-                        class: "fr-tag fr-tag--sm fr-tag--dismiss",
+                        class: "fr-tag fr-tag--sm fr-tag--dismiss fr-mb-0",
                         aria: { label: t(".retirer", libelle: filtre.libelle) } %>
           </li>
         <% end %>

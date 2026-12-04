@@ -1,15 +1,16 @@
-<div class="fr-grid-row fr-grid-row--middle evaluation-beneficiaire">
-  <% if !scope_illettrisme? && evaluation.illettrisme_potentiel? %>
-    <%= render(PastilleComponent.new(
-                 couleur: "alerte",
-                 tooltip_content: I18n.t("components.pastille.difficultes_competences_de_base")
-               )) %>
-  <% end %>
-  <%# Dans un span : élément direct de la rangée flex, le lien deviendrait un bloc souligné
-      sur toute sa largeur au lieu de suivre le texte %>
-  <span>
+<div class="evaluation-beneficiaire">
+  <%# Emplacement réservé même sans pastille, pour aligner tous les noms %>
+  <span class="evaluation-beneficiaire__pastille">
+    <% if !scope_illettrisme? && evaluation.illettrisme_potentiel? %>
+      <%= render(PastilleComponent.new(
+                   couleur: "alerte",
+                   tooltip_content: I18n.t("components.pastille.difficultes_competences_de_base")
+                 )) %>
+    <% end %>
+  </span>
+  <div>
     <%= link_to render(NomAnonymisableComponent.new(evaluation.beneficiaire)),
                 admin_evaluation_eva_path(evaluation) %>
-  </span>
+  </div>
+  <p class="evaluation-beneficiaire__code fr-text--sm fr-mb-0"><%= evaluation.beneficiaire.code_beneficiaire %></p>
 </div>
-<p class="fr-text--sm fr-mb-0"><%= evaluation.beneficiaire.code_beneficiaire %></p>

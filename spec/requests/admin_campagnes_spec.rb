@@ -13,7 +13,7 @@ describe "Admin Campagnes", type: :request do
 
       expect(response.body).to include("<title>Campagnes | eva</title>")
       expect(response.body).to include("fr-header")
-      expect(response.body).to include('id="filters_sidebar_section"')
+      expect(response.body).to include('id="campagnes-filtres"')
     end
 
     it "pagine la liste avec la pagination DSFR" do

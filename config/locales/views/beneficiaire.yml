@@ -15,12 +15,9 @@ fr:
         rechercher_structure: Rechercher une structure
         campagne: Campagne
         rechercher_campagne: Rechercher une campagne
-        aide_recherche: Saisissez au moins 2 caractères
         suivi: Suivi
         periode: Période
         format_date: jj/mm/aaaa
-        reinitialiser: Réinitialiser les filtres
-        retirer: "Retirer le filtre : %{libelle}"
         tags:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"

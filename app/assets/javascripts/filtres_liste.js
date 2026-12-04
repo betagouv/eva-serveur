@@ -7,7 +7,7 @@
 
   function cherche(filtre, recherche, afficheResultats) {
     var parametres = new URLSearchParams({ order: filtre.dataset.ordre });
-    parametres.set("q[" + filtre.dataset.champs + "_cont]", recherche);
+    parametres.set("q[" + filtre.dataset.champs + "_i_cont]", recherche);
     fetch(filtre.dataset.url + "?" + parametres.toString(), { headers: { Accept: "application/json" } })
       .then(function(reponse) { return reponse.json(); })
       .then(afficheResultats);

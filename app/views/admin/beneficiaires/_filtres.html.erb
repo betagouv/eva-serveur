@@ -16,14 +16,14 @@
     </div>
 
     <% if filtre_structure? %>
-      <%= render "filtre_recherche", libelle: t(".structure"), menu: "filtre-structure",
+      <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".structure"), menu: "filtre-structure",
                                      url: admin_structures_path(format: :json),
                                      champs: "nom_or_code_postal", ordre: "lower_nom_asc",
                                      affichage: "display_name", selection: structure_filtree,
                                      placeholder: t(".rechercher_structure"),
                                      cle: "evaluations_campagne_compte_structure_id_eq" %>
     <% end %>
-    <%= render "filtre_recherche", libelle: t(".campagne"), menu: "filtre-campagne",
+    <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".campagne"), menu: "filtre-campagne",
                                    url: admin_campagnes_path(format: :json),
                                    champs: "libelle_or_code", ordre: "libelle_asc",
                                    affichage: "libelle", selection: campagne_filtree,
@@ -31,7 +31,7 @@
                                    cle: "evaluations_campagne_id_eq" %>
 
     <div class="filtres-liste__filtre">
-      <%= render "bouton_filtre", libelle: t(".suivi"), menu: "filtre-suivi" %>
+      <%= render "admin/filtres_liste/bouton_filtre", libelle: t(".suivi"), menu: "filtre-suivi" %>
       <div class="fr-collapse filtres-liste__menu" id="filtre-suivi">
         <fieldset class="fr-fieldset fr-mb-0">
           <legend class="fr-sr-only"><%= t(".suivi") %></legend>
@@ -50,7 +50,7 @@
     </div>
 
     <div class="filtres-liste__filtre">
-      <%= render "bouton_filtre", libelle: t(".periode"), menu: "filtre-periode" %>
+      <%= render "admin/filtres_liste/bouton_filtre", libelle: t(".periode"), menu: "filtre-periode" %>
       <div class="fr-collapse filtres-liste__menu" id="filtre-periode">
         <% { created_at_gteq: "admin.date_depuis",
              created_at_lteq: "admin.date_jusqua" }.each_with_index do |(cle, libelle), index| %>
@@ -66,22 +66,7 @@
     </div>
   <% end %>
 
-  <% if filtres_actifs.any? %>
-    <div class="filtres-liste__actifs">
-      <ul class="fr-tags-group fr-tags-group--sm fr-mb-0">
-        <% filtres_actifs.each do |filtre| %>
-          <li>
-            <%= link_to filtre.libelle,
-                        admin_beneficiaires_path(q: filtre.q.presence, order: params[:order]),
-                        class: "fr-tag fr-tag--sm fr-tag--dismiss fr-mb-0",
-                        aria: { label: t(".retirer", libelle: filtre.libelle) } %>
-          </li>
-        <% end %>
-      </ul>
-      <%= render BoutonDsfrComponent.new(admin_beneficiaires_path(order: params[:order]),
-                                         tag: :a, type: :tertiary_no_outline, size: :sm) do %>
-        <%= t(".reinitialiser") %>
-      <% end %>
-    </div>
-  <% end %>
+  <%= render "admin/filtres_liste/filtres_actifs",
+             filtres: filtres_actifs, chemin: ->(parametres) { admin_beneficiaires_path(parametres) },
+             parametres: { order: params[:order] }.compact_blank %>
 </div>

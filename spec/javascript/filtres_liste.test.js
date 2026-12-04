@@ -87,7 +87,7 @@ test("interroge la liste des campagnes par libellé ou code", async () => {
 
   const url = decodeURIComponent(global.fetch.mock.calls[0][0]);
   expect(url).toContain("/admin/campagnes.json?");
-  expect(url).toContain("q[libelle_or_code_cont]=parc");
+  expect(url).toContain("q[libelle_or_code_i_cont]=parc");
   expect(url).toContain("order=libelle_asc");
   expect(campagne().templates.suggestion(resultats[0])).toBe("Parcours complet");
 });
@@ -97,7 +97,7 @@ test("interroge la liste des structures par nom ou code postal", () => {
 
   const url = decodeURIComponent(global.fetch.mock.calls[0][0]);
   expect(url).toContain("/admin/structures.json?");
-  expect(url).toContain("q[nom_or_code_postal_cont]=lyo");
+  expect(url).toContain("q[nom_or_code_postal_i_cont]=lyo");
   expect(structure().templates.suggestion({ display_name: "Mission locale - 69001" }))
     .toBe("Mission locale - 69001");
 });

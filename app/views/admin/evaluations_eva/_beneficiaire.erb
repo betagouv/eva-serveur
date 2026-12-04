@@ -2,7 +2,7 @@
   <% if !scope_illettrisme? && evaluation.illettrisme_potentiel? %>
     <%= render(PastilleComponent.new(
                  couleur: "alerte",
-                 tooltip_content: I18n.t("components.pastille.illettrisme_potentiel")
+                 tooltip_content: I18n.t("components.pastille.difficultes_competences_de_base")
                )) %>
   <% end %>
   <%# Dans un span : élément direct de la rangée flex, le lien deviendrait un bloc souligné

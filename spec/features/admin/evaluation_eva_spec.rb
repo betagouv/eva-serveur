@@ -39,6 +39,15 @@ describe 'Admin - Evaluation eva', type: :feature do
         end
       end
 
+      it "explique la pastille par les difficultés en compétences de base" do
+        visit admin_evaluations_eva_path
+
+        within("tr", text: evaluation_illettrisme.beneficiaire.code_beneficiaire) do
+          texte = I18n.t("components.pastille.difficultes_competences_de_base")
+          expect(page).to have_css(".fr-tooltip", text: texte, visible: :all)
+        end
+      end
+
       it "masque la pastille dans le scope illettrisme_potentiel" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
 

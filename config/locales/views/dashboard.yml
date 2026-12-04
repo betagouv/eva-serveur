@@ -34,7 +34,7 @@ fr:
           titre: Vos dernières évaluations
           voir_tout: "Voir tout"
           legende_sr: "Légende : Les pastilles oranges indiquent les"
-          legende_info: "Évaluations contenant un diagnostic d'illettrisme potentiel"
+          legende_info: "Évaluations contenant un diagnostic de difficultés en compétences de base"
           nom: Nom
           date: Date
         campagnes:

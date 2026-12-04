@@ -1,4 +1,6 @@
 class Beneficiaire < ApplicationRecord
+  NOM_ANONYME = "Utilisateur anonyme".freeze
+
   include RechercheSansAccent
 
   belongs_to :compte, optional: true

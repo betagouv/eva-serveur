@@ -97,4 +97,30 @@ describe Beneficiaire do
       end
     end
   end
+
+  describe ".nom_ou_code_contient" do
+    let!(:jose) { create(:beneficiaire, nom: "José García", code_beneficiaire: "JOS123") }
+    let!(:pierre) { create(:beneficiaire, nom: "Pierre-Paul Dupont", code_beneficiaire: "PIE456") }
+
+    def recherche(terme)
+      described_class.ransack(nom_ou_code_contient: terme).result
+    end
+
+    it "trouve par nom, sans tenir compte des accents ni des tirets" do
+      expect(recherche("jose garcia")).to contain_exactly(jose)
+      expect(recherche("pierre paul")).to contain_exactly(pierre)
+    end
+
+    it "trouve par code bénéficiaire, sans tenir compte de la casse" do
+      expect(recherche("pie45")).to contain_exactly(pierre)
+    end
+
+    it "garde un terme qui ressemble à un booléen" do
+      expect(recherche("1")).to contain_exactly(jose)
+    end
+
+    it "traite les caractères spéciaux de LIKE comme du texte" do
+      expect(recherche("%")).to be_empty
+    end
+  end
 end

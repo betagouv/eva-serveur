@@ -17,12 +17,23 @@ class Beneficiaire < ApplicationRecord
     Beneficiaires::StatutSuivi.filtre_par_statuts(all, statuts.flatten)
   }
 
+  scope :nom_ou_code_contient, lambda { |terme|
+    motif = "%#{sanitize_sql_like(terme.to_s)}%"
+    where("REPLACE(unaccent(beneficiaires.nom), '-', ' ') " \
+          "ILIKE REPLACE(unaccent(:motif), '-', ' ') " \
+          "OR beneficiaires.code_beneficiaire ILIKE :motif", motif: motif)
+  }
+
   def self.ransack_unaccent_attributes
     %w[nom]
   end
 
   def self.ransackable_scopes(_auth_object = nil)
-    %i[statut_suivi_in]
+    %i[statut_suivi_in nom_ou_code_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[nom_ou_code_contient]
   end
 
   def anonyme?

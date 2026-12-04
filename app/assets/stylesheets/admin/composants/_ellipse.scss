@@ -22,13 +22,6 @@ $largeur-tick: .75rem;
   }
 }
 
-button.ellipse {
-  &:hover {
-    @include couleur-ellipse;
-  }
-
-}
-
 .ellipse {
   width: 1rem;
   height: 1rem;

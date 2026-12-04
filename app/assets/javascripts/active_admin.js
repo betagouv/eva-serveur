@@ -44,9 +44,5 @@
 jQuery.datetimepicker.setLocale('fr');
 I18n.locale = 'fr';
 
-document.addEventListener('DOMContentLoaded', () => {
-  $('[data-toggle="tooltip"]').tooltip();
-});
-
 Chart.defaults.font.family = 'Marianne';
 Chart.defaults.font.size = 14;

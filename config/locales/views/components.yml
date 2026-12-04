@@ -1,5 +1,9 @@
 fr:
   components:
+    statut_campagne:
+      active: Active
+      inactive: Inactive
+      privee: Privée
     input_option_personnalisation:
       plan_de_la_ville:
         nom: Plan de la ville - Prise en main

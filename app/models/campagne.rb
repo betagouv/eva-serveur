@@ -48,6 +48,24 @@ class Campagne < ApplicationRecord
                                             })
   }
 
+  scope :libelle_ou_code_contient, lambda { |terme|
+    motif = "%#{sanitize_sql_like(terme.to_s)}%"
+    where("unaccent(campagnes.libelle) ILIKE unaccent(:motif) OR campagnes.code ILIKE :motif",
+          motif: motif)
+  }
+
+  scope :situation_id_in, lambda { |*ids|
+    where(id: SituationConfiguration.where(situation_id: ids.flatten).select(:campagne_id))
+  }
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[libelle_ou_code_contient situation_id_in]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[libelle_ou_code_contient]
+  end
+
   def display_name
     libelle
   end

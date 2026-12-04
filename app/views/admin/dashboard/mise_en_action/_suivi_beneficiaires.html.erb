@@ -10,7 +10,9 @@
     <%= render SuiviAccompagnementIllettrismeComponent.new(evaluation: evaluation,
                                                            contexte: :tableau_de_bord,
                                                            url_personne_suivante: url_personne_suivante) %>
-  <% else %>
+  <% elsif illettrisme_potentiel_detecte %>
     <%= render "admin/dashboard/mise_en_action/tout_a_jour" %>
+  <% else %>
+    <%= render "admin/dashboard/mise_en_action/aucun_illettrisme" %>
   <% end %>
 </div>

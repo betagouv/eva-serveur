@@ -27,7 +27,7 @@ ActiveAdmin.register_page "Dashboard" do
     include EtapeInscriptionHelper
 
     helper_method :evaluations_eva, :evaluation_a_suivre, :url_personne_suivante,
-      :evaluation_repondue, :prise_en_main,
+      :evaluation_repondue, :illettrisme_potentiel_detecte?, :prise_en_main,
       :campagnes, :campagnes_entreprise, :evaluations_entreprise,
       :cinq_dernieres_evaluations_completes, :comptes_en_attente,
       :actualites, :support
@@ -85,6 +85,10 @@ ActiveAdmin.register_page "Dashboard" do
       return unless evaluation_a_suivre && mises_en_action.plusieurs_a_renseigner?
 
       admin_dashboard_path(apres: evaluation_a_suivre.id)
+    end
+
+    def illettrisme_potentiel_detecte?
+      mises_en_action.illettrisme_potentiel_detecte?
     end
 
     def mises_en_action

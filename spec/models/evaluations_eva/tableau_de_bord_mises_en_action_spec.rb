@@ -128,4 +128,24 @@ RSpec.describe EvaluationsEva::TableauDeBordMisesEnAction do
       end
     end
   end
+
+  describe "#illettrisme_potentiel_detecte?" do
+    let(:compte_admin) { create :compte_admin }
+    let(:campagne) { create :campagne, compte: compte_admin }
+    let(:mises_en_action) { described_class.new(Ability.new(compte_admin)) }
+
+    it "est faux sans évaluation en illettrisme potentiel visible" do
+      create :evaluation, :eva, synthese_competences_de_base: :ni_ni, campagne: campagne
+      create :evaluation, :eva, synthese_competences_de_base: :illettrisme_potentiel
+
+      expect(mises_en_action.illettrisme_potentiel_detecte?).to be(false)
+    end
+
+    it "est vrai avec une évaluation en illettrisme potentiel déjà renseignée" do
+      create :evaluation, :eva, :avec_mise_en_action,
+             synthese_competences_de_base: :illettrisme_potentiel, campagne: campagne
+
+      expect(mises_en_action.illettrisme_potentiel_detecte?).to be(true)
+    end
+  end
 end

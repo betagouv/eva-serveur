@@ -116,3 +116,45 @@ $hauteur-suivi-tableau-de-bord: 40.3125rem;
   margin: 0;
   color: $grey-200;
 }
+
+// État « aucun illettrisme potentiel détecté » de la carte (EVA-1238)
+.suivi-aucun-illettrisme {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: $hauteur-suivi-tableau-de-bord;
+  align-items: center;
+  justify-content: center;
+  gap: $dsfr-spacing-1w;
+  padding: $dsfr-spacing-6w $dsfr-spacing-3w;
+  background: var(--background-alt-grey);
+  text-align: center;
+
+  @media (min-width: $dsfr-breakpoint-md) {
+    padding: $dsfr-spacing-6w;
+  }
+}
+
+.suivi-aucun-illettrisme__picto {
+  width: 5rem;
+  height: 5rem;
+  margin-bottom: $dsfr-spacing-2w;
+}
+
+.suivi-aucun-illettrisme__titre {
+  @include titre-h6;
+
+  margin: 0;
+  color: var(--text-title-grey);
+}
+
+.suivi-aucun-illettrisme__description {
+  @include corps-de-texte-sm-regular;
+
+  margin: 0;
+  color: var(--text-default-grey);
+}
+
+.suivi-aucun-illettrisme__lien {
+  margin-top: $dsfr-spacing-1w;
+}

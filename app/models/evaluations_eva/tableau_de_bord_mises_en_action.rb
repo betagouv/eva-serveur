@@ -22,6 +22,10 @@ module EvaluationsEva
       a_renseigner.where(created_at: ...reference.created_at).first || a_renseigner.first
     end
 
+    def illettrisme_potentiel_detecte?
+      @evaluations.illettrisme_potentiel.exists?
+    end
+
     def plusieurs_a_renseigner?
       a_renseigner.many?
     end

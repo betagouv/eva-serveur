@@ -19,7 +19,6 @@ describe AnonymisationBeneficiairesJob, type: :job do
   it "anonymise les bénéficiaires qui n'ont que des évaluations ancienne" do
     date_anonymisation = Time.zone.local(2025, 1, 2, 12, 0, 0)
     Timecop.freeze(date_anonymisation) do
-      expect(FFaker::NameFR).to receive(:name).and_return('nom généré')
       beneficiaire = create :beneficiaire, nom: 'nom'
       ancienne_evaluation = create :evaluation, created_at: Time.zone.local(2020, 1, 1),
                                                 beneficiaire: beneficiaire
@@ -31,15 +30,13 @@ describe AnonymisationBeneficiairesJob, type: :job do
       beneficiaire.reload
 
       expect(beneficiaire.anonymise_le).to eq date_anonymisation
-      expect(beneficiaire.nom).to eq 'nom généré'
+      expect(beneficiaire.nom).to eq Beneficiaire::NOM_ANONYME
     end
   end
 
   it "anonymise les bénéficiaires même supprimés" do
     date_anonymisation = Time.zone.local(2025, 1, 2, 12, 0, 0)
     Timecop.freeze(date_anonymisation) do
-      expect(FFaker::NameFR).to receive(:name).and_return('nom généré')
-
       beneficiaire = create :beneficiaire, nom: 'nom', deleted_at: date_anonymisation - 1.days
       ancienne_evaluation = create :evaluation, created_at: Time.zone.local(2020, 1, 1),
                                                 beneficiaire: beneficiaire
@@ -49,7 +46,7 @@ describe AnonymisationBeneficiairesJob, type: :job do
       beneficiaire.reload
 
       expect(beneficiaire.anonymise_le).to eq date_anonymisation
-      expect(beneficiaire.nom).to eq 'nom généré'
+      expect(beneficiaire.nom).to eq Beneficiaire::NOM_ANONYME
     end
   end
 

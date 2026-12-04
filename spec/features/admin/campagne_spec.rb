@@ -22,9 +22,42 @@ describe 'Admin - Campagne', type: :feature do
         expect(page).not_to have_content 'Rouen 30 mars'
       end
 
-      it 'permet de filtrer par compte' do
-        within '#filters_sidebar_section' do
-          expect(page).to have_content 'Compte'
+      it "remplace le panneau de recherche par la barre de filtres au-dessus du tableau" do
+        expect(page).not_to have_css("#filters_sidebar_section")
+        expect(page).to have_css("#campagnes-filtres + .fr-table")
+        %w[compte periode].each do |filtre|
+          expect(page).to have_css("button.fr-btn--tertiary",
+                                   text: I18n.t("admin.campagnes.filtres.#{filtre}"))
+        end
+        expect(page).not_to have_button(I18n.t("admin.campagnes.filtres.structure"))
+        expect(page).not_to have_button(I18n.t("admin.campagnes.filtres.situations"))
+      end
+
+      it "place le bouton de création à droite du titre" do
+        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary",
+                                 text: I18n.t("admin.campagnes.titre.nouvelle"))
+      end
+
+      it "filtre par libellé ou par code" do
+        fill_in I18n.t("admin.campagnes.filtres.rechercher"), with: "amiens"
+        click_button I18n.t("admin.campagnes.filtres.lancer_recherche")
+        expect(page).to have_content "A5RC8"
+
+        fill_in I18n.t("admin.campagnes.filtres.rechercher"), with: "zzz"
+        click_button I18n.t("admin.campagnes.filtres.lancer_recherche")
+        expect(page).not_to have_content "A5RC8"
+      end
+
+      it "affiche le statut de la campagne dans sa colonne" do
+        ma_campagne.update!(privee: true)
+        visit admin_campagnes_path
+
+        expect(page).to have_css("#campagnes thead th",
+                                 text: Campagne.human_attribute_name(:statut))
+        within(find("#campagnes tr", text: "Amiens 18 juin")) do
+          expect(page).to have_css(".fr-badge--success",
+                                   text: I18n.t("components.statut_campagne.active"))
+          expect(page).to have_css(".fr-badge", text: I18n.t("components.statut_campagne.privee"))
         end
       end
     end
@@ -32,13 +65,61 @@ describe 'Admin - Campagne', type: :feature do
     context 'en superadmin' do
       before do
         compte_connecte.update(role: 'superadmin')
-        visit admin_campagnes_path
+        ma_campagne.update!(created_at: Date.new(2024, 6, 1))
+        campagne.update!(created_at: Date.new(2025, 3, 1))
       end
 
-      it 'permet de filtrer par compte' do
-        within '#filters_sidebar_section' do
-          expect(page).to have_content 'Compte'
-        end
+      it "filtre par situation" do
+        livraison = create :situation_livraison
+        create :situation_configuration, campagne_id: campagne.id, situation: livraison
+        visit admin_campagnes_path(q: { situation_id_in: [ livraison.id ] })
+
+        expect(page).to have_content "Rouen 30 mars"
+        expect(page).not_to have_content "Amiens 18 juin"
+        expect(page).to have_css(".fr-tag", text: I18n.t("admin.campagnes.filtres.tags.situation",
+                                                         valeur: livraison.libelle))
+      end
+
+      it "propose le filtre Structure avant Compte" do
+        visit admin_campagnes_path
+
+        boutons = all(".filtres-liste__filtre > button").map(&:text)
+        expect(boutons.first(2)).to eq [ I18n.t("admin.campagnes.filtres.structure"),
+                                         I18n.t("admin.campagnes.filtres.compte") ]
+      end
+
+      it "cumule les filtres, les affiche en tags et retire un filtre au clic" do
+        visit admin_campagnes_path(q: { compte_id_eq: campagne.compte_id,
+                                        created_at_gteq: "2025-01-01" },
+                                   order: "libelle_asc")
+
+        tag_compte = I18n.t("admin.campagnes.filtres.tags.compte",
+                            valeur: campagne.compte.display_name)
+        tag_depuis = I18n.t("admin.campagnes.filtres.tags.depuis", valeur: "01/01/2025")
+        expect(page).to have_content "Rouen 30 mars"
+        expect(page).not_to have_content "Amiens 18 juin"
+        expect(page).to have_css(".fr-tag", text: tag_compte)
+        expect(page).not_to have_css("#search_status_sidebar_section")
+
+        find(".fr-tag", text: tag_compte).click
+
+        expect(page).to have_content "Rouen 30 mars"
+        expect(page).not_to have_content "Amiens 18 juin"
+        expect(page).not_to have_css(".fr-tag", text: tag_compte)
+        expect(page).to have_css(".fr-tag", text: tag_depuis)
+        expect(page).to have_current_path(/order=libelle_asc/)
+      end
+
+      it "filtre par période à partir d'une seule date, et réinitialise les filtres" do
+        visit admin_campagnes_path(q: { created_at_lteq: "2024-12-31" })
+
+        expect(page).to have_content "Amiens 18 juin"
+        expect(page).not_to have_content "Rouen 30 mars"
+
+        click_link I18n.t("admin.filtres_liste.reinitialiser")
+
+        expect(page).to have_content "Rouen 30 mars"
+        expect(page).not_to have_css(".fr-tag")
       end
     end
 

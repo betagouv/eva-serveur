@@ -9,11 +9,19 @@
   }
 
   .icone-anonyme {
-    height: 1em;
-    width: 1em;
     margin-right: 0.5rem;
-    fill: currentcolor;
+
+    // Par défaut les icônes DSFR font 24 px. Pour changer leur taille, il faut cibler
+    // ::before, comme le fait le DSFR avec ses classes fr-icon--sm, fr-icon--lg…
+    &::before {
+      --icon-size: 1em;
+    }
   }
+}
+
+// Dans les listes, taille fixe de la maquette ; ailleurs l'icône suit la taille du nom.
+.fr-table .nom-anonymisable .icone-anonyme::before {
+  --icon-size: 1rem;
 }
 
 // Dans un lien, le nom s'écrit en ligne : le soulignement du lien (DSFR) suit le texte,
@@ -23,9 +31,5 @@ a > .nom-anonymisable {
 
   span {
     white-space: normal;
-  }
-
-  .icone-anonyme {
-    vertical-align: -0.125em;
   }
 }

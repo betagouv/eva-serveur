@@ -26,7 +26,7 @@ describe EnteteMiseEnActionComponent, type: :component do
     let(:beneficiaire) { build(:beneficiaire, nom: "Jean Dupont", anonymise_le: Time.current) }
 
     it "affiche l'icône anonyme" do
-      expect(page).to have_css(".nom-anonymisable svg")
+      expect(page).to have_css(".nom-anonymisable .fr-icon-eye-off-line")
     end
   end
 

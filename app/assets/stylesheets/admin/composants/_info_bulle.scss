@@ -1,0 +1,5 @@
+// Centre verticalement le contenu (pastille, texte) tout en restant en ligne dans une phrase.
+.info-bulle__declencheur {
+  display: inline-flex;
+  align-items: center;
+}

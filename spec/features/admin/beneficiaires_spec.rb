@@ -264,6 +264,7 @@ describe 'Admin - Bénéficiaires', type: :feature do
       tag_depuis = I18n.t("admin.beneficiaires.filtres.tags.depuis", valeur: "01/01/2025")
       expect(page).to have_css(".fr-tag", text: tag_campagne)
       expect(page).to have_css(".fr-tag", text: tag_depuis)
+      expect(page).not_to have_css("#search_status_sidebar_section")
 
       find(".fr-tag", text: tag_depuis).click
 
@@ -276,7 +277,7 @@ describe 'Admin - Bénéficiaires', type: :feature do
     it "réinitialise tous les filtres" do
       visit admin_beneficiaires_path(q: { nom_ou_code_contient: "laure" }, order: "nom_asc")
 
-      click_link I18n.t("admin.beneficiaires.filtres.reinitialiser")
+      click_link I18n.t("admin.filtres_liste.reinitialiser")
 
       expect(page).not_to have_css(".fr-tag")
       expect(page).to have_content(andre.code_beneficiaire)
@@ -286,7 +287,7 @@ describe 'Admin - Bénéficiaires', type: :feature do
     it "n'affiche pas de lien de réinitialisation sans filtre" do
       visit admin_beneficiaires_path
 
-      expect(page).not_to have_link(I18n.t("admin.beneficiaires.filtres.reinitialiser"))
+      expect(page).not_to have_link(I18n.t("admin.filtres_liste.reinitialiser"))
     end
   end
 

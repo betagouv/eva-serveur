@@ -1,0 +1,6 @@
+fr:
+  admin:
+    filtres_liste:
+      aide_recherche: Saisissez au moins 2 caractères
+      reinitialiser: Réinitialiser les filtres
+      retirer: "Retirer le filtre : %{libelle}"

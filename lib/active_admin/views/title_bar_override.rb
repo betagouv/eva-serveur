@@ -1,5 +1,6 @@
 # Les action_items sont affichés dans l'encart de gestion de la barre latérale
-# (voir ActiveAdmin::ActionsItemsSidebar) : on ne les génère plus dans la barre de titre.
+# (voir ActiveAdmin::ActionsItemsSidebar) : on ne les génère plus dans la barre de titre,
+# sauf le bouton de création d'une liste déclarée avec bouton_nouveau_dans_titre.
 
 module ActiveAdmin
   module Views
@@ -25,7 +26,24 @@ module ActiveAdmin
         fil_ariane && instance_exec(&fil_ariane)
       end
 
-      def build_titlebar_right; end
+      def build_titlebar_right
+        cle_libelle = cle_bouton_nouveau
+        return unless cle_libelle
+
+        div id: "titlebar_right" do
+          text_node helpers.render(
+            BoutonDsfrComponent.new(helpers.new_resource_path, tag: :a, type: :primary)
+                               .with_content(I18n.t(cle_libelle))
+          )
+        end
+      end
+
+      def cle_bouton_nouveau
+        return unless controller.action_name == "index" &&
+                      helpers.authorized?(:create, active_admin_config.resource_class)
+
+        active_admin_config.try(:bouton_nouveau_dans_titre)
+      end
     end
   end
 end

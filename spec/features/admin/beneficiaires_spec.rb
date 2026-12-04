@@ -54,6 +54,21 @@ describe 'Admin - Bénéficiaires', type: :feature do
       end
     end
 
+    context "en tant que superadmin" do
+      before do
+        connecte(create(:compte_superadmin))
+        visit admin_beneficiaires_path
+      end
+
+      it "affiche le bouton de création à droite du titre, et plus dans la barre latérale" do
+        libelle = I18n.t("admin.beneficiaires.titre.nouveau")
+
+        bouton = "#titlebar_right a.fr-btn.fr-btn--primary[href='#{new_admin_beneficiaire_path}']"
+        expect(page).to have_css(bouton, text: libelle)
+        expect(page).not_to have_css("#sidebar a[href='#{new_admin_beneficiaire_path}']")
+      end
+    end
+
     context "colonne Suivi" do
       let!(:compte_admin) { create :compte_admin }
       let(:campagne) { create :campagne, compte: compte_admin }

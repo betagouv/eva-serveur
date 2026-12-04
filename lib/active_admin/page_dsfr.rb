@@ -26,12 +26,27 @@ module ActiveAdmin
           end
         end
       end
+
+      # Le bouton de création quitte l'encart de gestion de la barre latérale pour la droite
+      # du titre de la liste, en bouton primaire.
+      def bouton_nouveau_dans_titre(cle_libelle)
+        config.remove_action_item(:new)
+        config.bouton_nouveau_dans_titre = cle_libelle
+      end
+    end
+
+    module Ressource
+      attr_accessor :bouton_nouveau_dans_titre
     end
   end
 end
 
 ActiveSupport.on_load(:active_admin_controller) do
   prepend ActiveAdmin::PageDsfr::Controleur if self == ActiveAdmin::BaseController
+end
+
+unless ActiveAdmin::Resource.ancestors.include?(ActiveAdmin::PageDsfr::Ressource)
+  ActiveAdmin::Resource.include(ActiveAdmin::PageDsfr::Ressource)
 end
 
 unless ActiveAdmin::ResourceDSL.ancestors.include?(ActiveAdmin::PageDsfr::Dsl)

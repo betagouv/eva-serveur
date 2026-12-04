@@ -2,6 +2,7 @@ ActiveAdmin.register Beneficiaire do
   permit_params :nom
 
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.beneficiaires.titre.nouveau"
 
   config.filters = false
 

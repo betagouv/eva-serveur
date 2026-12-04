@@ -3,6 +3,25 @@
   border: none;
 }
 
+// Pastille | nom, puis le code sous le nom : la pastille est centrée sur le nom,
+// même sur plusieurs lignes, et le code reste aligné avec le nom.
 .evaluation-beneficiaire {
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+
+  .evaluation-beneficiaire__code {
+    grid-column: 2;
+  }
+}
+
+.evaluation-beneficiaire__pastille {
+  display: inline-flex;
+}
+
+// Aligne l'en-tête « Bénéficiaire » sur les noms, décalés par l'emplacement de la pastille
+// (16 px + 8 px d'espace, en plus du retrait de la cellule).
+#evaluations-component .fr-table__content th:first-child {
+  padding-left: 2.5rem;
 }

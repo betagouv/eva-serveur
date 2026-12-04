@@ -67,6 +67,10 @@ fr:
         tout_a_jour:
           titre: "Tout est à jour, merci !"
           description: Personne n’attend de réponse de votre part. Les prochains bénéficiaires évalués apparaîtront ici.
+        aucun_illettrisme:
+          titre: Certains bénéficiaires peuvent être en difficulté et avoir besoin de consolider leurs compétences de base.
+          description: Nous pouvons vous aider à identifier des pistes de solutions disponibles dans votre région (ateliers, formations, levée de freins à la formation, accompagnement adapté…)
+          lien: Trouver une solution à proximité
         reponse_enregistree:
           titre: Merci, votre réponse pour %{nom} est enregistrée
           description: La personne suivante vous est proposée dans « Accompagnement des bénéficiaires ».

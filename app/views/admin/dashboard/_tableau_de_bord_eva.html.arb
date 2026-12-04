@@ -53,7 +53,8 @@ if evaluations.present?
       end
       column span: 3 do
         render "admin/dashboard/mise_en_action/suivi_beneficiaires",
-               evaluation: evaluation_a_suivre
+               evaluation: evaluation_a_suivre,
+               illettrisme_potentiel_detecte: illettrisme_potentiel_detecte?
       end
     end
   end

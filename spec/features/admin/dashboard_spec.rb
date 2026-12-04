@@ -481,13 +481,34 @@ describe 'Dashboard', type: :feature do
     end
 
     context "sans personne à renseigner" do
-      before { create :evaluation, :eva, campagne: campagne }
+      before do
+        create :evaluation, :eva, :a_renseigner, :avec_mise_en_action, campagne: campagne
+      end
 
       it "indique que tout est à jour" do
         visit admin_dashboard_path
 
         expect(page).to have_content(I18n.t("admin.dashboard.mise_en_action.tout_a_jour.titre"))
         expect(page).to have_no_link(passer)
+      end
+    end
+
+    context "sans aucune évaluation en illettrisme potentiel" do
+      before { create :evaluation, :eva, campagne: campagne }
+
+      it "propose de trouver une solution d'accompagnement" do
+        visit admin_dashboard_path
+
+        cle = "admin.dashboard.mise_en_action.aucun_illettrisme"
+        expect(page).to have_content(I18n.t("#{cle}.titre"))
+        expect(page).to have_content(I18n.t("#{cle}.description"))
+        expect(page).to have_no_content(
+          I18n.t("admin.dashboard.mise_en_action.tout_a_jour.titre")
+        )
+        lien = find_link(I18n.t("#{cle}.lien"))
+        expect(lien[:href]).to eq(I18n.t("banniere_solutions_illettrisme.lien"))
+        expect(lien[:target]).to eq("_blank")
+        expect(page).to have_css(".suivi-aucun-illettrisme img[alt='']")
       end
     end
   end

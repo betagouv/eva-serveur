@@ -78,8 +78,10 @@
           </li>
         <% end %>
       </ul>
-      <%= link_to t(".reinitialiser"), admin_beneficiaires_path(order: params[:order]),
-                  class: "fr-btn fr-btn--tertiary-no-outline fr-btn--sm" %>
+      <%= render BoutonDsfrComponent.new(admin_beneficiaires_path(order: params[:order]),
+                                         tag: :a, type: :tertiary_no_outline, size: :sm) do %>
+        <%= t(".reinitialiser") %>
+      <% end %>
     </div>
   <% end %>
 </div>

@@ -8,11 +8,21 @@
   margin: $dsfr-spacing-4w auto 0;
   max-width: $container;
 
+  .fr-breadcrumb {
+    margin: 0 0 $dsfr-spacing-5w;
+  }
+
+  #titlebar_right {
+    vertical-align: bottom;
+    padding-bottom: $dsfr-spacing-2w;
+  }
+
   #titlebar_left {
     display: block;
-    padding: 0.62rem 0;
+    padding: 0 0 $dsfr-spacing-2w;
     background-color: transparent;
-    height: 4rem;
+    height: auto;
+    min-height: 4rem;
     box-sizing: border-box;
 
     #page_title {
@@ -28,29 +38,22 @@
 
       color: $grey-50;
     }
-
-    .breadcrumb {
-      margin-bottom: 0.5rem;
-
-      a,
-      .breadcrumb_sep {
-        color: $couleur-texte;
-      }
-
-      .breadcrumb_sep {
-        margin: 0;
-      }
-    }
   }
 }
 
-.breadcrumb a:hover {
-  text-decoration: none; // désactive le style d'activeadmin
-}
-
 @media (max-width: $dsfr-breakpoint-md-max) {
-  #title_bar #titlebar_left #page_title {
-    max-width: 100%;
-    padding: 0;
+  #title_bar {
+    display: block;
+
+    #titlebar_left #page_title {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    #titlebar_right {
+      display: block;
+      height: auto;
+      text-align: left;
+    }
   }
 }

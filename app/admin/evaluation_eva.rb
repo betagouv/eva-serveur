@@ -28,7 +28,6 @@ ActiveAdmin.register EvaluationEva do
 
   show fil_ariane_dsfr: proc {
     [
-      [ t("active_admin.dashboard"), admin_root_path ],
       [ EvaluationEva.model_name.human(count: 2), admin_evaluations_eva_path ],
       [ resource.beneficiaire.nom ]
     ]

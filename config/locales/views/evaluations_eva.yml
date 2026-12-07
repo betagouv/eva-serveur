@@ -26,7 +26,7 @@ fr:
         responsable: Responsable de suivi
         rechercher_responsable: Rechercher un responsable
         suivi: Suivi
-        illettrisme: Afficher uniquement les bénéficiaires en situation d'illettrisme
+        illettrisme: Afficher uniquement les bénéficiaires en difficulté sur les compétences de base
         tags:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"

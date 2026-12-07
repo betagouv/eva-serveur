@@ -5,7 +5,7 @@ module Eva
 
       # rubocop:disable Rails/LexicallyScopedActionFilter
       before_action :assign_reset_password_context, only: %i[new edit create update]
-      before_action :redirect_si_token_invalide, only: :edit
+      before_action :redirect_si_token_invalide, only: %i[edit update]
       # rubocop:enable Rails/LexicallyScopedActionFilter
 
       private

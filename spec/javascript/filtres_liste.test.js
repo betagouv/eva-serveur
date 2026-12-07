@@ -41,7 +41,9 @@ beforeEach(() => {
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
     </form>
+    <input type="checkbox" name="scope" value="illettrisme_potentiel" form="formulaire-filtres" />
   `;
+  formulaire().id = "formulaire-filtres";
   formulaire().requestSubmit = () => {
     formulaire().dispatchEvent(new Event("submit", { cancelable: true }));
     soumissions.push(new FormData(formulaire()));
@@ -55,6 +57,14 @@ test("applique le filtre dès qu'un statut de suivi est coché", () => {
 
   expect(soumissions).toHaveLength(1);
   expect(soumissions[0].getAll("q[statut_suivi_in][]")).toEqual([ "reporte" ]);
+});
+
+test("applique le filtre dès qu'une case rattachée au formulaire hors de celui-ci est cochée", () => {
+  document.querySelector("input[name=scope]").checked = true;
+  change("input[name=scope]");
+
+  expect(soumissions).toHaveLength(1);
+  expect(soumissions[0].get("scope")).toEqual("illettrisme_potentiel");
 });
 
 test("applique le filtre dès qu'une date est choisie", () => {

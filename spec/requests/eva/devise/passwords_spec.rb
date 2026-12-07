@@ -2,6 +2,20 @@ require "rails_helper"
 
 RSpec.describe "Eva::Devise::PasswordsController#update", type: :request do
   describe "PUT /admin/password" do
+    context "avec un token qui ne correspond à aucun compte" do
+      it "redirige vers la page de lien invalide" do
+        put compte_password_path, params: {
+          compte: {
+            reset_password_token: "deja-utilise",
+            password: "UnMotDePasse1!",
+            password_confirmation: "UnMotDePasse1!"
+          }
+        }
+
+        expect(response).to redirect_to(new_compte_password_path(token_invalide: true))
+      end
+    end
+
     context "avec un token valide et des mots de passe non conformes" do
       let!(:compte) { create(:compte) }
 

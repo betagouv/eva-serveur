@@ -56,11 +56,18 @@ class EvaluationEva < Evaluation
   scope :statut_suivi_in, lambda { |*statuts|
     EvaluationsEva::StatutSuivi.filtre_par_statuts(all, statuts.flatten)
   }
+  scope :beneficiaire_nom_ou_code_contient, lambda { |terme|
+    where(beneficiaire_id: Beneficiaire.nom_ou_code_contient(terme).select(:id))
+  }
   scope :diagnostic, -> { avec_type_de_programme(:diagnostic) }
   scope :positionnement, -> { avec_type_de_programme(:positionnement) }
 
   def self.ransackable_scopes(_auth_object = nil)
-    %i[statut_suivi_in]
+    %i[statut_suivi_in beneficiaire_nom_ou_code_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[beneficiaire_nom_ou_code_contient]
   end
 
   def classe_restitution

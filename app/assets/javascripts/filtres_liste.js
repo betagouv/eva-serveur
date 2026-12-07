@@ -47,8 +47,9 @@
   function init() {
     document.querySelectorAll("[data-filtres-liste]").forEach(function(formulaire) {
       formulaire.addEventListener("submit", function() { retireChampsVides(formulaire); });
-      formulaire.addEventListener("change", function(evenement) {
-        if (evenement.target.matches("input[type=checkbox], input[type=date]")) {
+      document.addEventListener("change", function(evenement) {
+        if (evenement.target.form === formulaire &&
+            evenement.target.matches("input[type=checkbox], input[type=date]")) {
           formulaire.requestSubmit();
         }
       });

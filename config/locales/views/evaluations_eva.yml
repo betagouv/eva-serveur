@@ -14,6 +14,27 @@ fr:
         supprimer: Supprimer
         modifier: Modifier
         voir: Voir
+      filtres:
+        rechercher: Rechercher un bénéficiaire
+        lancer_recherche: Rechercher
+        structure: Structure
+        rechercher_structure: Rechercher une structure
+        campagne: Campagne
+        rechercher_campagne: Rechercher une campagne
+        periode: Période
+        format_date: jj/mm/aaaa
+        responsable: Responsable de suivi
+        rechercher_responsable: Rechercher un responsable
+        suivi: Suivi
+        illettrisme: Afficher uniquement les bénéficiaires en situation d'illettrisme
+        tags:
+          recherche: "Recherche : %{valeur}"
+          structure: "Structure : %{valeur}"
+          campagne: "Campagne : %{valeur}"
+          depuis: "Créée depuis le %{valeur}"
+          avant: "Créée avant le %{valeur}"
+          responsable: "Responsable : %{valeur}"
+          suivi: "Suivi : %{valeur}"
       tableau:
         nombre_evaluations:
           one: "1 évaluation"

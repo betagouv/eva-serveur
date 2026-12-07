@@ -51,7 +51,7 @@ describe 'Admin - Evaluation eva', type: :feature do
       it "masque la pastille dans le scope illettrisme_potentiel" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
 
-        expect(page).to have_css(".scopes .scope.illettrisme_potentiel.selected")
+        expect(page).to have_checked_field(I18n.t("admin.evaluations_eva.filtres.illettrisme"))
 
         within("tr",
                text: evaluation_illettrisme.beneficiaire.code_beneficiaire) do
@@ -131,11 +131,10 @@ describe 'Admin - Evaluation eva', type: :feature do
         allow(ENV).to receive(:[]).with("DATE_STATUT_SUIVI").and_return("2020-01-01")
       end
 
-      it "propose les statuts dans le panneau de recherche" do
+      it "propose les statuts dans le menu Suivi de la barre de filtres" do
         visit admin_evaluations_eva_path
 
-        libelles = all("#q_statut_suivi_input details label", visible: :all)
-                   .map { _1.text(:all).strip }
+        libelles = all("#filtre-suivi label", visible: :all).map { _1.text(:all).strip }
         expect(libelles).to eq [ "À renseigner", "Reporté", "Suite engagée", "Pas de suite" ]
       end
 
@@ -156,12 +155,99 @@ describe 'Admin - Evaluation eva', type: :feature do
         expect(page).not_to have_content(suite_engagee.beneficiaire.code_beneficiaire)
       end
 
-      it "se combine avec l'onglet Illettrisme potentiel" do
+      it "se combine avec la case Illettrisme" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel,
                                          q: { statut_suivi_in: [ "suite_engagee" ] })
 
         expect(page).to have_content(suite_engagee.beneficiaire.code_beneficiaire)
         expect(page).not_to have_content(a_renseigner.beneficiaire.code_beneficiaire)
+      end
+    end
+
+    describe "barre de filtres" do
+      let(:responsable) { create :compte, structure: mon_compte.structure, prenom: "Andrée" }
+      let!(:laure) do
+        create :evaluation, :eva, campagne: ma_campagne, created_at: Date.new(2025, 3, 1)
+      end
+      let!(:andre) do
+        create :evaluation, :eva, campagne: ma_campagne, created_at: Date.new(2024, 3, 1),
+                                  responsable_suivi: responsable
+      end
+
+      before do
+        laure.beneficiaire.update!(nom: "Laure Humbert")
+        andre.beneficiaire.update!(nom: "André Lebreton")
+      end
+
+      def tag(type, valeur)
+        I18n.t("admin.evaluations_eva.filtres.tags.#{type}", valeur: valeur)
+      end
+
+      it "remplace les colonnes Recherche et Gestion à droite de la liste" do
+        visit admin_evaluations_eva_path
+
+        expect(page).not_to have_css("#filters_sidebar_section")
+        expect(page).not_to have_css("#action_items_sidebar_section")
+        expect(page).not_to have_css(".scopes")
+        %w[campagne periode responsable suivi].each do |filtre|
+          expect(page).to have_css("button.fr-btn--tertiary",
+                                   text: I18n.t("admin.evaluations_eva.filtres.#{filtre}"))
+        end
+      end
+
+      it "filtre par nom de bénéficiaire" do
+        visit admin_evaluations_eva_path
+        fill_in I18n.t("admin.evaluations_eva.filtres.rechercher"), with: "laure"
+        click_button I18n.t("admin.evaluations_eva.filtres.lancer_recherche")
+
+        expect(page).to have_content(laure.beneficiaire.code_beneficiaire)
+        expect(page).not_to have_content(andre.beneficiaire.code_beneficiaire)
+      end
+
+      it "filtre par période de création à partir d'une seule date" do
+        visit admin_evaluations_eva_path(q: { created_at_gteq: "2025-01-01" })
+
+        expect(page).to have_content(laure.beneficiaire.code_beneficiaire)
+        expect(page).not_to have_content(andre.beneficiaire.code_beneficiaire)
+      end
+
+      it "filtre par responsable de suivi et l'affiche en tag" do
+        visit admin_evaluations_eva_path(q: { responsable_suivi_id_eq: responsable.id })
+
+        expect(page).to have_content(andre.beneficiaire.code_beneficiaire)
+        expect(page).not_to have_content(laure.beneficiaire.code_beneficiaire)
+        expect(page).to have_css(".fr-tag", text: tag(:responsable, responsable.display_name))
+      end
+
+      it "retire un filtre au clic sur son tag en gardant le tri et la case Illettrisme" do
+        visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id,
+                                              created_at_gteq: "2025-01-01" },
+                                         order: "debutee_le_asc", scope: "illettrisme_potentiel")
+
+        find(".fr-tag", text: tag(:depuis, "01/01/2025")).click
+
+        expect(page).to have_css(".fr-tag", text: tag(:campagne, ma_campagne.libelle))
+        expect(page).not_to have_css(".fr-tag", text: tag(:depuis, "01/01/2025"))
+        expect(page).to have_current_path(/order=debutee_le_asc/)
+        expect(page).to have_current_path(/scope=illettrisme_potentiel/)
+      end
+
+      it "réinitialise tous les filtres" do
+        visit admin_evaluations_eva_path(q: { beneficiaire_nom_ou_code_contient: "laure" })
+
+        click_link I18n.t("admin.filtres_liste.reinitialiser")
+
+        expect(page).not_to have_css(".fr-tag")
+        expect(page).to have_content(andre.beneficiaire.code_beneficiaire)
+      end
+
+      it "exporte la liste filtrée depuis le pied du tableau" do
+        visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id })
+
+        within ".fr-table__footer--end" do
+          expect(page).to have_link(I18n.t("active_admin.action_items.telechargement_xls.libelle"),
+                                    href: /\.xls\?.*campagne_id_eq/)
+        end
       end
     end
   end

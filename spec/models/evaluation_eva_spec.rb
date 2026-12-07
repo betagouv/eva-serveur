@@ -5,6 +5,26 @@ describe EvaluationEva do
   it { is_expected.to have_one :donnee_sociodemographique }
 
   describe 'scopes' do
+    describe ".beneficiaire_nom_ou_code_contient" do
+      let!(:evaluation_laure) { create :evaluation, :eva }
+      let!(:evaluation_andre) { create :evaluation, :eva }
+
+      before do
+        evaluation_laure.beneficiaire.update!(nom: "Laure Humbert")
+        evaluation_andre.beneficiaire.update!(nom: "André Lebreton")
+      end
+
+      it "ne garde que les évaluations des bénéficiaires dont le nom contient le terme" do
+        expect(described_class.beneficiaire_nom_ou_code_contient("andre"))
+          .to contain_exactly(evaluation_andre)
+      end
+
+      it "est utilisable comme filtre ransack" do
+        expect(described_class.ransack(beneficiaire_nom_ou_code_contient: "laure").result)
+          .to contain_exactly(evaluation_laure)
+      end
+    end
+
     describe '.mise_en_action_a_renseigner' do
       context "quand le pro n'a jamais répondu" do
         let!(:evaluation_sans_reponse) { create :evaluation, :eva }

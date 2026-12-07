@@ -13,54 +13,9 @@ ActiveAdmin.register EvaluationEva do
     "#{EvaluationsEva::StatutSuivi.sql_ordre_de_tri} #{sens_de_tri}"
   end
 
-  filter :beneficiaire_id,
-         label: Evaluation.human_attribute_name("beneficiaire"),
-         as: :search_select_filter,
-         url: proc { admin_beneficiaires_path },
-         fields: %i[nom code_beneficiaire],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "nom_asc"
-  filter :campagne_compte_structure_id,
-         as: :search_select_filter,
-         url: proc { admin_structures_locales_path },
-         fields: %i[nom code_postal],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "nom_asc",
-         label: proc { StructureLocale.model_name.human },
-         method_model: StructureLocale,
-         if: proc { current_compte.anlci? || current_compte.administratif? }
-  filter :campagne_id,
-         as: :search_select_filter,
-         url: proc { admin_campagnes_path },
-         fields: %i[libelle code],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "libelle_asc"
-  filter :debutee_le
-  filter :responsable_suivi_id,
-         label: EvaluationEva.human_attribute_name("responsable_suivi"),
-         as: :search_select_filter,
-         url: proc { admin_comptes_path },
-         fields: %i[email nom prenom],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "email_asc"
-  filter :statut_suivi,
-         as: :selection_multiple_filter,
-         traduction_nombre_choisis: "statut_suivi.nombre_statuts",
-         collection: proc {
-           EvaluationsEva::StatutSuivi::STATUTS_FILTRE.map { |statut|
-             [ I18n.t("statut_suivi.#{statut}"), statut ]
-           }
-         }
-  filter :statut,
-         as: :select,
-         collection: EvaluationEva.statuts.map { |v, id|
-           [ EvaluationEva.human_enum_name(:statut, v), id ]
-         },
-         if: proc { current_compte.superadmin? }
+  config.filters = false
+  config.remove_action_item(:new)
+  config.remove_action_item(:telechargement_xls)
 
   scope proc { I18n.t("activerecord.scopes.evaluation_eva.all") }, :all, default: true
 
@@ -221,6 +176,10 @@ ActiveAdmin.register EvaluationEva do
   end
 
   controller do
+    RELATIONS_FILTRES = { structures: "campagne_compte_structure_id_eq",
+                          campagnes: "campagne_id_eq",
+                          responsables: "responsable_suivi_id_eq" }.freeze
+
     include Fichier
     include PdfGenerationResponder
     include Admin::DashboardHelper
@@ -233,7 +192,7 @@ ActiveAdmin.register EvaluationEva do
                   :trad_sociodemographique,
                   :campagne_avec_competences_transversales?,
                   :responsables_suivi_possibles, :campagne_avec_positionnement?,
-                  :structure,
+                  :structure, :filtres_actifs, :filtre_selectionne, :filtre_structure?,
 
     def show
       show! do |format|
@@ -263,7 +222,34 @@ ActiveAdmin.register EvaluationEva do
       current_compte.structure
     end
 
+    def filtres_actifs
+      @filtres_actifs ||= EvaluationsEva::FiltresActifs.new(
+        params[:q]&.to_unsafe_h, **RELATIONS_FILTRES.keys.to_h { [ it, relation_filtre(it) ] }
+      ).filtres
+    end
+
+    def filtre_selectionne(type)
+      id = params.dig(:q, RELATIONS_FILTRES.fetch(type))
+      relation_filtre(type).find_by(id: id) if id.present?
+    end
+
+    def filtre_structure?
+      current_compte.anlci? || current_compte.administratif?
+    end
+
     private
+
+    def relation_filtre(type)
+      case type
+      when :structures then structures_filtrables
+      when :campagnes then Campagne.accessible_by(current_ability)
+      when :responsables then Compte.accessible_by(current_ability)
+      end
+    end
+
+    def structures_filtrables
+      filtre_structure? ? Structure.accessible_by(current_ability) : Structure.none
+    end
 
     # "Modifier la réponse" remplace la déclaration en cours plutôt que de l'écraser
     def enregistre_mise_en_action(effectuee)

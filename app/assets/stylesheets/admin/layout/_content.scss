@@ -1,5 +1,5 @@
 #active_admin_content {
-  padding: .5rem 0;
+  padding: 0 0 .5rem;
 
   #main_content_wrapper {
     max-width: 100vw;
@@ -18,26 +18,9 @@ body.logged_in {
   }
 
   #title_bar,
-  .fil-ariane-dsfr,
   #active_admin_content {
     max-width: calc(#{$container} + 2 * #{$dsfr-spacing-2w});
     padding-left: $dsfr-spacing-2w;
     padding-right: $dsfr-spacing-2w;
-  }
-
-  .fil-ariane-dsfr {
-    margin: 0 auto;
-
-    .fr-breadcrumb {
-      margin-bottom: $dsfr-spacing-4w;
-    }
-  }
-}
-
-@media (max-width: 854px) {
-  body.logged_in {
-    #title_bar {
-      margin-top: 1rem;
-    }
   }
 }

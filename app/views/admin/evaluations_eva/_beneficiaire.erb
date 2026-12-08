@@ -1,7 +1,7 @@
 <div class="evaluation-beneficiaire">
   <%# Emplacement réservé même sans pastille, pour aligner tous les noms %>
   <span class="evaluation-beneficiaire__pastille">
-    <% if !scope_illettrisme? && evaluation.illettrisme_potentiel? %>
+    <% if evaluation.illettrisme_potentiel? %>
       <%= render(PastilleComponent.new(
                    couleur: "alerte",
                    tooltip_content: I18n.t("components.pastille.difficultes_competences_de_base")

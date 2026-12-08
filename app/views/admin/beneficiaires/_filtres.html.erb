@@ -36,8 +36,8 @@
         <fieldset class="fr-fieldset fr-mb-0">
           <legend class="fr-sr-only"><%= t(".suivi") %></legend>
           <% EvaluationsEva::StatutSuivi::STATUTS_FILTRE.each_with_index do |statut, index| %>
-            <div class="fr-fieldset__element <%= index == EvaluationsEva::StatutSuivi::STATUTS_FILTRE.size - 1 ? "fr-mb-0" : "fr-mb-3v" %>">
-              <div class="fr-checkbox-group fr-checkbox-group--sm">
+            <div class="fr-fieldset__element <%= index == EvaluationsEva::StatutSuivi::STATUTS_FILTRE.size - 1 ? "fr-mb-0" : "fr-mb-2w" %>">
+              <div class="fr-checkbox-group">
                 <%= check_box_tag "q[statut_suivi_in][]", statut, statuts_choisis.include?(statut),
                                   id: "filtre-suivi-#{statut}" %>
                 <%= label_tag "filtre-suivi-#{statut}", t("statut_suivi.#{statut}"),

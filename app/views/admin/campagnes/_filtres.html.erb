@@ -38,8 +38,8 @@
             <legend class="fr-sr-only"><%= t(".situations") %></legend>
             <% situations = Situation.order(:libelle) %>
             <% situations.each_with_index do |situation, index| %>
-              <div class="fr-fieldset__element <%= index == situations.size - 1 ? "fr-mb-0" : "fr-mb-3v" %>">
-                <div class="fr-checkbox-group fr-checkbox-group--sm">
+              <div class="fr-fieldset__element <%= index == situations.size - 1 ? "fr-mb-0" : "fr-mb-2w" %>">
+                <div class="fr-checkbox-group">
                   <%= check_box_tag "q[situation_id_in][]", situation.id,
                                     situations_choisies.include?(situation.id.to_s),
                                     id: "filtre-situation-#{situation.id}" %>

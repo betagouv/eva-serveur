@@ -5,14 +5,10 @@
                 class: "filtres-liste__barre", data: { filtres_liste: true } do %>
     <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>
 
-    <div class="fr-search-bar filtres-liste__recherche" role="search">
-      <%= label_tag "q_nom_ou_code_contient", t(".rechercher"), class: "fr-label" %>
-      <%= search_field_tag "q[nom_ou_code_contient]", q[:nom_ou_code_contient],
-                           id: "q_nom_ou_code_contient", class: "fr-input",
-                           placeholder: t(".rechercher") %>
-      <%= button_tag type: "submit", name: nil, class: "fr-btn", title: t(".lancer_recherche") do %>
-        <span class="fr-sr-only"><%= t(".lancer_recherche") %></span>
-      <% end %>
+    <div class="filtres-liste__recherche">
+      <%= render BarreRechercheComponent.new(champ: "q[nom_ou_code_contient]", valeur: q[:nom_ou_code_contient],
+                                             libelle: t(".rechercher"),
+                                             libelle_bouton: t(".lancer_recherche")) %>
     </div>
 
     <% if filtre_structure? %>

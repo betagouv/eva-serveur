@@ -11,6 +11,7 @@ module Admin
     def boutons_dsfr; end
     def bouton_copier; end
     def barre_segmentee; end
+    def barre_recherche; end
     def incontournables_etape_card; end
     def eva_pro_score; end
     def card; end

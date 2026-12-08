@@ -41,14 +41,14 @@ describe 'Admin - Evaluation eva', type: :feature do
         end
       end
 
-      it "masque la pastille dans le scope illettrisme_potentiel" do
+      it "garde la pastille dans le scope illettrisme_potentiel" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
 
         expect(page).to have_checked_field(I18n.t("admin.evaluations_eva.filtres.illettrisme"))
 
         within("tr",
                text: evaluation_illettrisme.beneficiaire.code_beneficiaire) do
-          expect(page).not_to have_css(".ellipse--alerte", visible: :all)
+          expect(page).to have_css(".ellipse--alerte", visible: :all)
         end
       end
     end

@@ -8,8 +8,11 @@
   margin: $dsfr-spacing-4w auto 0;
   max-width: $container;
 
+  // #title_bar hérite du font-weight: bold d'ActiveAdmin (mixin section-header) :
+  // on rend au fil d'Ariane la graisse normale du DSFR
   .fr-breadcrumb {
     margin: 0 0 $dsfr-spacing-5w;
+    font-weight: normal;
   }
 
   #titlebar_right {

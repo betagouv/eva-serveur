@@ -165,7 +165,6 @@ form {
         input[type="tel"],
         input[type="date"],
         input[type="time"],
-        input[type="search"],
         select,
         textarea {
           border: 1px solid $eva_red;
@@ -253,17 +252,9 @@ form {
   input[type="tel"],
   input[type="date"],
   input[type="time"],
-  input[type="search"],
   select,
   textarea {
     @include base-input;
-  }
-
-  input[type="search"] {
-    background-image: image-url('loupe-recherche.svg');
-    background-repeat: no-repeat;
-    background-position: 0.5rem center;
-    padding-left: 2rem;
   }
 }
 

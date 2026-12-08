@@ -242,6 +242,13 @@ input[type="button"].fr-btn {
   min-width: fit-content;
 }
 
+// Bouton de la barre de recherche : min-width: fit-content ci-dessus et la marge des boutons
+// Active Admin empêchent le DSFR de réduire le bouton à sa loupe (max-width + overflow).
+.fr-search-bar .fr-btn {
+  min-width: auto;
+  margin: 0;
+}
+
 // Tag cliquable DSFR en bouton : retire le style de bouton Active Admin
 // (bordure, graisse, marge et fond au survol), que le DSFR ne redéfinit pas pour .fr-tag.
 button.fr-tag {

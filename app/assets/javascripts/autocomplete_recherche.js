@@ -28,6 +28,7 @@ function initialiseAutocomplete(options) {
     showAllValues: false,
     autoselect: false,
     displayMenu: 'overlay',
+    inputClasses: 'fr-input',
     minLength: minLength,
     placeholder: placeholder,
     source: source,
@@ -69,3 +70,6 @@ function initialiseAutocomplete(options) {
     input.focus();
   }
 }
+
+// Pour les tests
+if (typeof module !== "undefined") module.exports = { initialiseAutocomplete };

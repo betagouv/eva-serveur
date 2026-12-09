@@ -16,8 +16,10 @@
   }
 
   .champ-recherche,
+  .ajout-responsable-suivi,
   .accompagnement__titre,
-  .accompagnement__commentaire {
+  .accompagnement__commentaire,
+  textarea {
     width: 100%;
   }
 
@@ -92,5 +94,27 @@
         display: none;
       }
     }
+  }
+}
+
+#nom-responsable-suivi-autocomplete-container {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    z-index: 1;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    background-color: var(--text-mention-grey);
+    mask: url("/dsfr/icons/system/search-line.svg") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .autocomplete__input.fr-input {
+    padding-left: 2.25rem;
   }
 }

@@ -159,6 +159,12 @@
     padding: 0 !important;
   }
 
+  .page-nouveau-compte-card .carte-v2__content > * {
+    width: 100%;
+    max-width: $largeur-max-formulaire;
+    align-self: center;
+  }
+
   .page-nouveau-compte-section--proconnect {
     display: flex;
     flex-direction: column;

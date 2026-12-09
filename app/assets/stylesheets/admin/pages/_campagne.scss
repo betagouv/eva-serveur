@@ -167,26 +167,36 @@
     overflow-wrap: anywhere;
   }
 
-  .tableau-campagnes__code,
-  .tableau-campagnes__statut {
-    width: 7.5rem;
+  .tableau-campagnes__code {
+    width: 8rem;
   }
 
   .tableau-campagnes__nombre {
-    width: 5.5rem;
+    width: 7rem;
   }
 
-  .tableau-campagnes__date {
-    width: 8.75rem;
+  .tableau-campagnes__derniere-evaluation {
+    width: 10rem;
   }
 
-  .tableau-campagnes__structure,
+  .tableau-campagnes__structure {
+    width: 9rem;
+  }
+
   .tableau-campagnes__compte {
-    width: 13%;
+    width: 8.25rem;
+  }
+
+  .tableau-campagnes__creation {
+    width: 8.5rem;
+  }
+
+  .tableau-campagnes__statut {
+    width: 6.5rem;
   }
 
   .tableau-campagnes__actions {
-    width: 3.5rem;
+    width: 3rem;
   }
 
   .tableau-campagnes__tronque {

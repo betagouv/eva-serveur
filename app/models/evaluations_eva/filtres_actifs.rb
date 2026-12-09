@@ -1,5 +1,9 @@
 module EvaluationsEva
   class FiltresActifs
+    CLES_FILTRES_PAR_ID = { structures: "campagne_compte_structure_id_eq",
+                            campagnes: "campagne_id_eq",
+                            responsables: "responsable_suivi_id_eq" }.freeze
+
     def initialize(q, campagnes:, structures:, responsables:)
       @filtres_actifs = FiltresListe::FiltresActifs.new(
         q, cles_tags: "admin.evaluations_eva.filtres.tags",

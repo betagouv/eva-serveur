@@ -175,10 +175,6 @@ ActiveAdmin.register EvaluationEva do
   end
 
   controller do
-    RELATIONS_FILTRES = { structures: "campagne_compte_structure_id_eq",
-                          campagnes: "campagne_id_eq",
-                          responsables: "responsable_suivi_id_eq" }.freeze
-
     include Fichier
     include PdfGenerationResponder
     include Admin::DashboardHelper
@@ -223,12 +219,13 @@ ActiveAdmin.register EvaluationEva do
 
     def filtres_actifs
       @filtres_actifs ||= EvaluationsEva::FiltresActifs.new(
-        params[:q]&.to_unsafe_h, **RELATIONS_FILTRES.keys.to_h { [ it, relation_filtre(it) ] }
+        params[:q]&.to_unsafe_h,
+        **EvaluationsEva::FiltresActifs::CLES_FILTRES_PAR_ID.keys.to_h { [ it, relation_filtre(it) ] }
       ).filtres
     end
 
     def filtre_selectionne(type)
-      id = params.dig(:q, RELATIONS_FILTRES.fetch(type))
+      id = params.dig(:q, EvaluationsEva::FiltresActifs::CLES_FILTRES_PAR_ID.fetch(type))
       relation_filtre(type).find_by(id: id) if id.present?
     end
 

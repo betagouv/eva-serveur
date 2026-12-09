@@ -98,7 +98,8 @@
   }
 }
 
-#nom-responsable-suivi-autocomplete-container {
+#nom-responsable-suivi-autocomplete-container,
+#comptes-autorises-autocomplete-container {
   position: relative;
 
   &::before {

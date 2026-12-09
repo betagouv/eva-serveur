@@ -97,7 +97,7 @@ form {
     }
 
     &.inputs {
-      max-width: 600px;
+      max-width: $largeur-max-formulaire;
       background: transparent;
       border-radius: 0;
     }

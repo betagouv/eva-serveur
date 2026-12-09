@@ -43,11 +43,7 @@
       </div>
     </div>
 
-    <div class="ligne-separation">
-      <div class="ligne-separation__trait"></div>
-      <p class="ligne-separation__texte"><%= t(".ou") %></p>
-      <div class="ligne-separation__trait"></div>
-    </div>
+    <%= render LigneSeparationComponent.new(ou: true) %>
 
     <div class="page-nouveau-compte-section--identifiant">
       <h3 class="identifiant-titre"><%= t(".identifiant_titre") %></h3>

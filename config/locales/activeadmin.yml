@@ -29,7 +29,6 @@ fr:
             description: ProConnect est la solution d'authentification de l'État qui simplifie l'accès de tous les professionnels à ses services numériques.
             bouton-identifier: S'identifier avec
             bouton-brand: ProConnect
-            transition: OU
             libelle-lien-pro-connect: "Qu'est-ce que ProConnect ?"
           compte:
             titre: Se connecter avec son compte

@@ -26,6 +26,7 @@ module Admin
     def header; end
     def info_bulle; end
     def lien; end
+    def ligne_separation; end
     def mise_en_avant; end
     def modale_generation_pdf; end
     def mesure_chiffre_cle; end

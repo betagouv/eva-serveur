@@ -1,0 +1,20 @@
+.ligne-separation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $dsfr-spacing-3v;
+  align-self: stretch;
+
+  &__trait {
+    flex: 1 0 0;
+    border-top: 1px solid var(--border-default-grey);
+  }
+
+  &__texte {
+    @include corps-de-texte-sm-regular;
+
+    font-weight: 700;
+    color: $grey-200;
+    margin: 0;
+  }
+}

@@ -13,19 +13,19 @@
         <%= link_to campagne.libelle, admin_campagne_path(campagne), title: campagne.libelle %>
       </p>
       <% parcours = parcours_type_libelle(campagne) %>
-      <p class="tableau-campagnes__tronque fr-text--xs fr-mb-0" title="<%= parcours %>"><%= parcours %></p>
+      <p class="tableau-campagnes__tronque fr-mt-1w fr-mb-0" title="<%= parcours %>"><%= parcours %></p>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:code), tri: "code", classe: "tableau-campagnes__code") do |campagne| %>
       <%= campagne.code %>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:nombre_evaluations),
-                       tri: "nombre_evaluations", td_class: "fr-cell--right",
-                       classe: "tableau-campagnes__nombre") do |campagne| %>
+                       tri: "nombre_evaluations", classe: "tableau-campagnes__nombre") do |campagne| %>
       <%= campagne.nombre_evaluations %>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:date_derniere_evaluation),
-                       tri: "date_derniere_evaluation", classe: "tableau-campagnes__date") do |campagne| %>
-      <%= l(campagne.date_derniere_evaluation, format: :sans_heure) if campagne.date_derniere_evaluation %>
+                       tri: "date_derniere_evaluation",
+                       classe: "tableau-campagnes__derniere-evaluation") do |campagne| %>
+      <%= campagne.date_derniere_evaluation ? l(campagne.date_derniere_evaluation, format: :sans_heure) : "-" %>
     <% end %>
     <% if current_compte.anlci? || current_compte.administratif? %>
       <% tableau.colonne(titre: Campagne.human_attribute_name(:structure), tri: "lower_structures.nom",
@@ -34,16 +34,16 @@
         <span class="tableau-campagnes__deux-lignes" title="<%= nom_structure %>"><%= nom_structure %></span>
       <% end %>
     <% end %>
-    <% tableau.colonne(titre: Campagne.human_attribute_name(:compte), multiline: true,
+    <% tableau.colonne(titre: Campagne.human_attribute_name(:compte),
                        classe: "tableau-campagnes__compte") do |campagne| %>
       <% if campagne.compte %>
         <% nom_compte = campagne.compte.display_name %>
-        <span class="tableau-campagnes__deux-lignes" title="<%= nom_compte %>">
+        <p class="tableau-campagnes__tronque fr-mb-0" title="<%= nom_compte %>">
           <%= link_to_if can?(:read, campagne.compte), nom_compte, admin_compte_path(campagne.compte) %>
-        </span>
+        </p>
       <% end %>
     <% end %>
-    <% tableau.colonne(titre: Campagne.human_attribute_name(:created_at), tri: "created_at", classe: "tableau-campagnes__date") do |campagne| %>
+    <% tableau.colonne(titre: Campagne.human_attribute_name(:created_at), tri: "created_at", classe: "tableau-campagnes__creation") do |campagne| %>
       <%= l(campagne.created_at, format: :sans_heure) %>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:statut),

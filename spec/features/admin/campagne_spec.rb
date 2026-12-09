@@ -101,6 +101,16 @@ describe 'Admin - Campagne', type: :feature do
         end
       end
 
+      it "tronque le compte sur une ligne et marque l'absence de dernière évaluation" do
+        visit admin_campagnes_path
+
+        within(find("#campagnes tr", text: "Amiens 18 juin")) do
+          expect(page).to have_css(".tableau-campagnes__compte .tableau-campagnes__tronque",
+                                   text: compte_connecte.display_name)
+          expect(page).to have_css("td.tableau-campagnes__derniere-evaluation", exact_text: "-")
+        end
+      end
+
       it "propose le filtre Structure avant Compte" do
         visit admin_campagnes_path
 
@@ -154,7 +164,7 @@ describe 'Admin - Campagne', type: :feature do
         expect(page).to have_css("#campagnes thead th",
                                  text: Campagne.human_attribute_name(:nombre_evaluations))
         within(find("#campagnes tr", text: 'Amiens 18 juin')) do
-          expect(page).to have_css("td.fr-cell--right", exact_text: '1')
+          expect(page).to have_css("td.tableau-campagnes__nombre", exact_text: '1')
         end
       end
     end

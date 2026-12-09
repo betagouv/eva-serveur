@@ -29,7 +29,7 @@ div class: "bloc-apercu" do
           render BoutonCopierComponent.new(
             libelle: I18n.t("actions.copier_url"),
             texte: url,
-            aria: { describedby: campagne.id }
+            aria: { label: I18n.t("actions.copier_url_de", libelle: campagne.libelle) }
           )
           render BoutonDsfrComponent.new(url, tag: :a, type: :secondary, size: :sm,
                                               target: "_blank", rel: "noopener",

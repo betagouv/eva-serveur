@@ -170,6 +170,29 @@ describe 'Dashboard', type: :feature do
         end
       end
     end
+
+    context "quand j'ai une campagne" do
+      let!(:campagne) { create :campagne, compte: compte }
+
+      before { compte.update(mode_tutoriel: false) }
+
+      it "relie le bouton Copier à sa seule infobulle, comme l'exige le DSFR" do
+        visit admin_path
+
+        ligne = page.find(".campagnes-liste .campagne")
+        bouton = ligne.find("button.copier-coller")
+        infobulle = ligne.find(".fr-tooltip", visible: :all)
+        expect(bouton["aria-describedby"]).to eq(infobulle["id"])
+      end
+
+      it "nomme le bouton Copier avec le libellé de sa campagne" do
+        visit admin_path
+
+        bouton = page.find(".campagnes-liste .campagne button.copier-coller")
+        libelle = I18n.t("actions.copier_url_de", libelle: campagne.libelle)
+        expect(bouton["aria-label"]).to eq(libelle)
+      end
+    end
   end
 
   context "quand il n'y a pas de compte en attente pour ma structure" do

@@ -15,14 +15,14 @@
                                                          url: admin_structures_path(format: :json),
                                                          champs: "nom_or_code_postal", ordre: "lower_nom_asc",
                                                          affichage: "display_name", selection: structure_filtree,
-                                                         placeholder: t(".rechercher_structure"),
+                                                         libelle_champ: t(".rechercher_structure"),
                                                          cle: "compte_structure_id_eq" %>
     <% end %>
     <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".compte"), menu: "filtre-compte",
                                                        url: admin_comptes_path(format: :json),
                                                        champs: "email_or_nom_or_prenom", ordre: "email_asc",
                                                        affichage: "display_name", selection: compte_filtre,
-                                                       placeholder: t(".rechercher_compte"),
+                                                       libelle_champ: t(".rechercher_compte"),
                                                        cle: "compte_id_eq" %>
 
     <% if filtre_structure? %>

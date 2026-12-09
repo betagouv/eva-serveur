@@ -28,13 +28,13 @@ beforeEach(() => {
       <input type="search" name="q[nom_ou_code_contient]" value="" />
       <div data-filtre-recherche="filtre-campagne-recherche" data-url="/admin/campagnes.json"
            data-champs="libelle_or_code" data-ordre="libelle_asc" data-affichage="libelle"
-           data-libelle="Ancienne" data-placeholder="Rechercher une campagne">
+           data-libelle="Ancienne">
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_id_eq]" value="" />
       </div>
       <div data-filtre-recherche="filtre-structure-recherche" data-url="/admin/structures.json"
            data-champs="nom_or_code_postal" data-ordre="lower_nom_asc" data-affichage="display_name"
-           data-libelle="" data-placeholder="Rechercher une structure">
+           data-libelle="">
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_compte_structure_id_eq]" value="" />
       </div>
@@ -88,8 +88,6 @@ function structure() { return optionsAutocomplete["filtre-structure-recherche"];
 test("recherche à partir de 2 caractères, avec la valeur choisie par défaut", () => {
   expect(campagne().minLength).toBe(2);
   expect(campagne().defaultValue).toBe("Ancienne");
-  expect(campagne().placeholder).toBe("Rechercher une campagne");
-  expect(structure().placeholder).toBe("Rechercher une structure");
 });
 
 test("interroge la liste des campagnes par libellé ou code", async () => {

@@ -21,7 +21,6 @@
       id: filtre.dataset.filtreRecherche,
       defaultValue: filtre.dataset.libelle,
       minLength: 2,
-      placeholder: filtre.dataset.placeholder,
       source: function(recherche, afficheResultats) {
         cherche(filtre, recherche, afficheResultats);
       },

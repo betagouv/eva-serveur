@@ -5,7 +5,6 @@ class BoutonCopierComponent < ViewComponent::Base
     @classes = classes
     @id_infobulle = "infobulle-copier-#{SecureRandom.uuid}"
     @options = options
-    @aria = (options.delete(:aria) || {}).dup
-    @aria[:describedby] = [ @aria[:describedby], @id_infobulle ].compact.join(" ")
+    @aria = (options.delete(:aria) || {}).merge(describedby: @id_infobulle)
   end
 end

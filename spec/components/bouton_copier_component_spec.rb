@@ -33,15 +33,15 @@ describe BoutonCopierComponent, type: :component do
                              text: I18n.t("actions.copie"), visible: :hidden)
   end
 
-  context "quand un aria-describedby est passé" do
-    let(:options) { { aria: { describedby: "libelle-campagne" } } }
+  context "quand des attributs aria sont passés" do
+    let(:options) { { aria: { label: "Copier l'URL de ma campagne", describedby: "autre-id" } } }
 
-    it "le conserve en plus de l'infobulle" do
+    it "les conserve sauf aria-describedby, que le DSFR réserve à l'id seul de l'infobulle" do
       render_inline(component)
 
-      ids = page.find("button.copier-coller")["aria-describedby"].split
-      expect(ids.first).to eq("libelle-campagne")
-      expect(page).to have_css("##{ids.last}.fr-tooltip", visible: :hidden)
+      bouton = page.find("button.copier-coller")
+      expect(bouton["aria-label"]).to eq("Copier l'URL de ma campagne")
+      expect(page).to have_css("##{bouton['aria-describedby']}.fr-tooltip", visible: :hidden)
     end
   end
 

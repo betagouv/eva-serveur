@@ -61,4 +61,10 @@
   align-items: center;
   gap: 0.5rem;
   margin-top: 1rem;
+
+  .fr-tags-group > li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
 }

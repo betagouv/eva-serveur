@@ -364,6 +364,22 @@ describe 'Admin - Evaluation eva', type: :feature do
             expect(page).to have_no_field(I18n.t("admin.evaluations_eva.commentaire.libelle"))
           end
         end
+
+        it "indique qu'aucun responsable de suivi n'est sélectionné" do
+          visit admin_evaluation_eva_path(evaluation_eva)
+
+          within("#accompagnement_sidebar_section") do
+            expect(page).to have_content(I18n.t("admin.evaluations_eva.aucun_responsable_suivi"))
+          end
+        end
+      end
+
+      it "ne l'indique pas à qui peut choisir un responsable de suivi" do
+        visit admin_evaluation_eva_path(evaluation_eva)
+
+        within("#accompagnement_sidebar_section") do
+          expect(page).to have_no_content(I18n.t("admin.evaluations_eva.aucun_responsable_suivi"))
+        end
       end
     end
 

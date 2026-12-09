@@ -85,20 +85,8 @@ body.logged_out {
     align-self: stretch;
 
     .separateur-ligne {
-      display: flex;
-      height: 0;
-      flex-direction: column;
-      justify-content: flex-end;
-      align-items: flex-start;
       flex: 1 0 0;
-
-      svg,
-      img {
-        height: 1px;
-        width: 100%;
-        max-width: 169px;
-        fill: #ddd;
-      }
+      border-top: 1px solid var(--border-default-grey);
     }
 
     .separateur-texte {
@@ -129,6 +117,13 @@ body.logged_out {
       .nouvelle-session__body {
         max-width: $dsfr-grille-5-colonnes;
       }
+    }
+  }
+
+  @media (max-width: $dsfr-breakpoint-md-max) {
+    .nouvelle-session__container {
+      padding: $dsfr-spacing-4w $dsfr-spacing-1v;
+      align-self: stretch;
     }
   }
 

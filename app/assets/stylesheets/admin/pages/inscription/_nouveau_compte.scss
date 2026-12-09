@@ -62,18 +62,8 @@
   align-self: stretch;
 
   .separateur-ligne {
-    display: flex;
-    height: 0;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: flex-start;
     flex: 1 0 0;
-
-    svg {
-      height: 1px;
-      width: 100%;
-      fill: #ddd;
-    }
+    border-top: 1px solid var(--border-default-grey);
   }
 
   .separateur-texte {

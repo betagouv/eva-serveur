@@ -164,6 +164,7 @@ describe Ability do
       expect(subject).not_to be_able_to(:renseigner_qualification, Evaluation)
       expect(subject).not_to be_able_to(:renseigner_date_revue, Evaluation)
       expect(subject).not_to be_able_to(:ajouter_responsable_suivi, Evaluation)
+      expect(subject).not_to be_able_to(:renseigner_commentaire, Evaluation)
     end
   end
 
@@ -270,6 +271,7 @@ describe Ability do
         expect(subject).to be_able_to(:renseigner_suivi_groupe, Beneficiaire)
         expect(subject).to be_able_to(:supprimer_responsable_suivi, evaluation)
         expect(subject).to be_able_to(:ajouter_responsable_suivi, evaluation)
+        expect(subject).to be_able_to(:renseigner_commentaire, evaluation)
         expect(subject).to be_able_to(:mise_en_action, evaluation)
         expect(subject).to be_able_to(:renseigner_qualification, evaluation)
         expect(subject).to be_able_to(:renseigner_date_revue, evaluation)
@@ -435,6 +437,8 @@ describe Ability do
       expect(subject).not_to be_able_to(:update, evaluation_conseiller)
       expect(subject).to be_able_to(:supprimer_responsable_suivi, evaluation_conseiller)
       expect(subject).to be_able_to(:ajouter_responsable_suivi, evaluation_conseiller)
+      expect(subject).to be_able_to(:renseigner_commentaire, evaluation_conseiller)
+      expect(subject).not_to be_able_to(:renseigner_commentaire, evaluation_autre_conseiller)
       expect(subject).not_to be_able_to(%i[read destroy], evaluation_superadmin)
       expect(subject).not_to be_able_to(%i[read], campagne_collegue)
       expect(subject).not_to be_able_to(:read, Evenement.new)
@@ -516,6 +520,7 @@ describe Ability do
       it do
         expect(subject).to be_able_to(:read, evaluation_suivie.beneficiaire)
         expect(subject).to be_able_to(:update, evaluation_suivie.beneficiaire)
+        expect(subject).to be_able_to(:renseigner_commentaire, evaluation_suivie)
       end
     end
 

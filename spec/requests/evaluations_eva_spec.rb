@@ -30,6 +30,33 @@ describe 'Evaluation eva', type: :request do
       end
     end
 
+    describe "#renseigner_commentaire" do
+      let(:evaluation) { create :evaluation, :eva, campagne: ma_campagne }
+
+      before { Bullet.enable = false }
+
+      after { Bullet.enable = true }
+
+      it "enregistre le commentaire et revient sur la restitution" do
+        patch renseigner_commentaire_admin_evaluation_eva_path(evaluation),
+              params: { evaluation_eva: { commentaire: "Orienté vers une formation" } }
+
+        expect(evaluation.reload.commentaire).to eq("Orienté vers une formation")
+        expect(response).to redirect_to(admin_evaluation_eva_path(evaluation))
+      end
+
+      it "refuse un compte qui ne peut pas renseigner le commentaire" do
+        autre_compte = create :compte, :structure_avec_admin
+        autre_campagne = create :campagne, compte: autre_compte, privee: true
+        evaluation_autre = create :evaluation, :eva, campagne: autre_campagne
+
+        patch renseigner_commentaire_admin_evaluation_eva_path(evaluation_autre),
+              params: { evaluation_eva: { commentaire: "Intrusion" } }
+
+        expect(evaluation_autre.reload.commentaire).to be_nil
+      end
+    end
+
     describe '#mise_en_action' do
       let!(:evaluation) { create :evaluation, :eva, :avec_mise_en_action, campagne: ma_campagne }
 

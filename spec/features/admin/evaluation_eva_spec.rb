@@ -274,7 +274,7 @@ describe 'Admin - Evaluation eva', type: :feature do
       it "masque la recherche d'un responsable tant qu'il y en a un", :js do
         visit admin_evaluation_eva_path(evaluation_eva)
 
-        within("#responsable_de_suivi_sidebar_section") do
+        within("#accompagnement_sidebar_section") do
           expect(page).to have_css("button[aria-label='#{libelle_retirer}']")
           expect(page).to have_no_button(action_choisir)
         end
@@ -285,7 +285,7 @@ describe 'Admin - Evaluation eva', type: :feature do
         page.execute_script("window.pageNonRechargee = true")
         espionne_fetch
 
-        within("#responsable_de_suivi_sidebar_section") do
+        within("#accompagnement_sidebar_section") do
           find("button[aria-label='#{libelle_retirer}']").click
 
           expect(page).to have_no_css(".fr-tag")
@@ -302,7 +302,7 @@ describe 'Admin - Evaluation eva', type: :feature do
           "window.fetch = () => Promise.resolve(new Response(null, { status: 500 }))"
         )
 
-        within("#responsable_de_suivi_sidebar_section") do
+        within("#accompagnement_sidebar_section") do
           find("button[aria-label='#{libelle_retirer}']").click
 
           expect(page).to have_content(I18n.t('tag.erreur_suppression'))
@@ -318,7 +318,7 @@ describe 'Admin - Evaluation eva', type: :feature do
           "window.fetch = () => Promise.resolve(new Response(null, { status: 500 }))"
         )
 
-        within("#responsable_de_suivi_sidebar_section") do
+        within("#accompagnement_sidebar_section") do
           find("button[aria-label='#{libelle_retirer}']").click
           expect(page).to have_content(I18n.t('tag.erreur_suppression'))
 
@@ -326,6 +326,43 @@ describe 'Admin - Evaluation eva', type: :feature do
 
           expect(page).to have_css("button[aria-label='#{libelle_retirer}']")
           expect(page).to have_content(I18n.t('tag.erreur_suppression'), count: 1)
+        end
+      end
+    end
+
+    context "bloc accompagnement" do
+      let(:evaluation_eva) { create(:evaluation, :eva, campagne: ma_campagne) }
+
+      it "enregistre un commentaire" do
+        visit admin_evaluation_eva_path(evaluation_eva)
+
+        within("#accompagnement_sidebar_section") do
+          expect(page).to have_content(I18n.t("active_admin.sidebars.accompagnement"))
+          fill_in I18n.t("admin.evaluations_eva.commentaire.libelle"),
+                  with: "Orienté vers une formation"
+          click_button I18n.t("admin.evaluations_eva.commentaire.enregistrer")
+        end
+
+        expect(evaluation_eva.reload.commentaire).to eq("Orienté vers une formation")
+        within("#accompagnement_sidebar_section") do
+          expect(page).to have_field(I18n.t("admin.evaluations_eva.commentaire.libelle"),
+                                     with: "Orienté vers une formation")
+        end
+      end
+
+      context "pour un compte qui ne peut que consulter" do
+        let(:mon_compte) { create :compte_charge_mission_regionale, :structure_avec_admin }
+        let(:evaluation_eva) do
+          create(:evaluation, :eva, campagne: create(:campagne), commentaire: "Suivi CIP")
+        end
+
+        it "affiche le commentaire sans pouvoir le modifier" do
+          visit admin_evaluation_eva_path(evaluation_eva)
+
+          within("#accompagnement_sidebar_section") do
+            expect(page).to have_content("Suivi CIP")
+            expect(page).to have_no_field(I18n.t("admin.evaluations_eva.commentaire.libelle"))
+          end
         end
       end
     end

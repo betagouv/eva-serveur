@@ -3,10 +3,9 @@
   <div class="fr-collapse filtres-liste__menu" id="<%= menu %>">
     <div class="fr-input-group" data-filtre-recherche="<%= menu %>-recherche"
          data-url="<%= url %>" data-champs="<%= champs %>" data-ordre="<%= ordre %>"
-         data-affichage="<%= affichage %>" data-libelle="<%= selection&.public_send(affichage) %>"
-         data-placeholder="<%= placeholder %>">
+         data-affichage="<%= affichage %>" data-libelle="<%= selection&.public_send(affichage) %>">
       <label class="fr-label" for="<%= menu %>-recherche">
-        <%= placeholder %>
+        <%= libelle_champ %>
         <span class="fr-hint-text"><%= t("admin.filtres_liste.aide_recherche") %></span>
       </label>
       <div data-autocomplete></div>

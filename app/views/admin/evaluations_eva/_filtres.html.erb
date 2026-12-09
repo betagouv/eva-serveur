@@ -16,14 +16,14 @@
                                                          url: admin_structures_path(format: :json),
                                                          champs: "nom_or_code_postal", ordre: "lower_nom_asc",
                                                          affichage: "display_name", selection: filtre_selectionne(:structures),
-                                                         placeholder: t(".rechercher_structure"),
+                                                         libelle_champ: t(".rechercher_structure"),
                                                          cle: "campagne_compte_structure_id_eq" %>
     <% end %>
     <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".campagne"), menu: "filtre-campagne",
                                                        url: admin_campagnes_path(format: :json),
                                                        champs: "libelle_or_code", ordre: "libelle_asc",
                                                        affichage: "libelle", selection: filtre_selectionne(:campagnes),
-                                                       placeholder: t(".rechercher_campagne"),
+                                                       libelle_champ: t(".rechercher_campagne"),
                                                        cle: "campagne_id_eq" %>
 
     <div class="filtres-liste__filtre">
@@ -46,7 +46,7 @@
                                                        url: admin_comptes_path(format: :json),
                                                        champs: "email_or_nom_or_prenom", ordre: "email_asc",
                                                        affichage: "display_name", selection: filtre_selectionne(:responsables),
-                                                       placeholder: t(".rechercher_responsable"),
+                                                       libelle_champ: t(".rechercher_responsable"),
                                                        cle: "responsable_suivi_id_eq" %>
 
     <div class="filtres-liste__filtre">

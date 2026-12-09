@@ -80,6 +80,27 @@ describe 'Admin - Campagne', type: :feature do
                                                          valeur: livraison.libelle))
       end
 
+      it "affiche les colonnes dans l'ordre de la maquette" do
+        visit admin_campagnes_path
+
+        titres = all("#campagnes thead th").map do |th|
+          th.first(".fr-cell__title", minimum: 0)&.text || th.text.strip
+        end
+        attendus = %i[libelle code nombre_evaluations date_derniere_evaluation structure compte
+                      created_at statut].map { |attribut| Campagne.human_attribute_name(attribut) }
+        expect(titres.first(8)).to eq attendus
+      end
+
+      it "donne le texte complet du libellé et du parcours, tronqués à l'affichage" do
+        visit admin_campagnes_path
+
+        within(find("#campagnes tr", text: "Amiens 18 juin")) do
+          expect(page).to have_css(".tableau-campagnes__tronque a[title='Amiens 18 juin']")
+          parcours = ma_campagne.parcours_type.libelle
+          expect(page).to have_css(".tableau-campagnes__tronque[title='#{parcours}']")
+        end
+      end
+
       it "propose le filtre Structure avant Compte" do
         visit admin_campagnes_path
 

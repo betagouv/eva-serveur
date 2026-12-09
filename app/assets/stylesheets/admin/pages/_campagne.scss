@@ -151,3 +151,59 @@
 
   margin: 0;
 }
+
+.tableau-campagnes .fr-table__content {
+  table {
+    min-width: 70rem;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th {
+    white-space: normal;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+  }
+
+  .tableau-campagnes__code,
+  .tableau-campagnes__statut {
+    width: 7.5rem;
+  }
+
+  .tableau-campagnes__nombre {
+    width: 5.5rem;
+  }
+
+  .tableau-campagnes__date {
+    width: 8.75rem;
+  }
+
+  .tableau-campagnes__structure,
+  .tableau-campagnes__compte {
+    width: 13%;
+  }
+
+  .tableau-campagnes__actions {
+    width: 3.5rem;
+  }
+
+  .tableau-campagnes__tronque {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    * {
+      white-space: nowrap;
+    }
+  }
+
+  .tableau-campagnes__deux-lignes {
+    -webkit-box-orient: vertical;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+}

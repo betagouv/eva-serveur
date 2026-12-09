@@ -11,3 +11,18 @@
     }
   }
 }
+
+.fr-table__footer--start .fr-table__detail,
+.fr-table__footer--middle .fr-pagination,
+.fr-table__footer--middle .fr-pagination__link {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.fr-table__footer--end {
+  margin-top: 1rem;
+
+  .fr-btn {
+    margin-bottom: 0;
+  }
+}

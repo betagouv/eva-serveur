@@ -61,6 +61,9 @@ ActiveAdmin.register EvaluationEva do
                               url: supprimer_responsable_suivi_admin_evaluation_eva_path(resource),
                               taille: :sm,
                               data: { affiche_apres_suppression: "ajout-responsable-suivi" }))
+    elsif cannot?(:ajouter_responsable_suivi, Evaluation)
+      para I18n.t("admin.evaluations_eva.aucun_responsable_suivi"),
+           class: "fr-text--sm fr-mb-0 accompagnement__aucun-responsable"
     end
     if can?(:ajouter_responsable_suivi, Evaluation)
       attributs = { id: "ajout-responsable-suivi", class: "ajout-responsable-suivi" }

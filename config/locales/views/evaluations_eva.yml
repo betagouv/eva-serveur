@@ -3,6 +3,7 @@ fr:
     evaluations_eva:
       action_items:
         exporter: Exporter (pdf)
+      aucun_responsable_suivi: Aucun responsable sélectionné
       commentaire:
         libelle: Commentaire
         enregistrer: Enregistrer

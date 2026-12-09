@@ -2,6 +2,9 @@ class AbilityUtilisateur
   include CanCan::Ability
   attr_reader :compte
 
+  DROITS_ACCOMPAGNEMENT = %i[supprimer_responsable_suivi ajouter_responsable_suivi
+                             renseigner_commentaire].freeze
+
   def initialize(compte)
     @compte = compte
 
@@ -90,16 +93,14 @@ compte_id: compte.id
   end
 
   def droit_responsable_suivi_eva(compte)
-    can :read, EvaluationEva, responsable_suivi_id: compte.id
-    can %i[supprimer_responsable_suivi ajouter_responsable_suivi], EvaluationEva,
-        campagne: { compte_id: compte.id }
-    can %i[supprimer_responsable_suivi ajouter_responsable_suivi], EvaluationEva,
+    can %i[read renseigner_commentaire], EvaluationEva, responsable_suivi_id: compte.id
+    can DROITS_ACCOMPAGNEMENT, EvaluationEva, campagne: { compte_id: compte.id }
+    can DROITS_ACCOMPAGNEMENT, EvaluationEva,
         campagne: { campagne_compte_autorisations: { compte_id: compte.id } }
     return if compte.structure_id.blank?
     return unless compte.validation_acceptee?
 
-    can %i[supprimer_responsable_suivi ajouter_responsable_suivi], EvaluationEva,
-        campagne: campagnes_publique_de_la_structure(compte)
+    can DROITS_ACCOMPAGNEMENT, EvaluationEva, campagne: campagnes_publique_de_la_structure(compte)
   end
 
   def droit_beneficiaire(compte)
@@ -199,9 +200,8 @@ compte_id: compte.id
     cannot(:read, AnnonceGenerale)
     cannot(:read, SourceAide)
     cannot %i[fusionner renseigner_suivi_groupe], Beneficiaire
-    cannot(%i[mise_en_action supprimer_responsable_suivi ajouter_responsable_suivi
-              renseigner_qualification renseigner_date_revue],
-           Evaluation)
+    cannot(%i[mise_en_action renseigner_qualification renseigner_date_revue] +
+           DROITS_ACCOMPAGNEMENT, Evaluation)
     cannot(%i[autoriser_compte revoquer_compte], Campagne)
   end
 

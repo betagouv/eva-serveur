@@ -2,7 +2,7 @@
   display: none;
 }
 
-#responsable_de_suivi_sidebar_section,
+#accompagnement_sidebar_section,
 #acces_prives_sidebar_section {
   .panel_contents {
     display: flex;
@@ -15,7 +15,9 @@
     overflow-wrap: anywhere;
   }
 
-  .champ-recherche {
+  .champ-recherche,
+  .accompagnement__titre,
+  .accompagnement__commentaire {
     width: 100%;
   }
 

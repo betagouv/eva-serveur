@@ -3,6 +3,9 @@ fr:
     evaluations_eva:
       action_items:
         exporter: Exporter (pdf)
+      commentaire:
+        libelle: Commentaire
+        enregistrer: Enregistrer
       blank_slate:
         titre: "Évaluations"
         sous_titre: "Aucune évaluation pour le moment"

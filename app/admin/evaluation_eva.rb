@@ -49,9 +49,12 @@ ActiveAdmin.register EvaluationEva do
     end
   )
 
-  sidebar :responsable_de_suivi, only: :show, class: "fr-mb-2w", if: proc {
-    resource.responsable_suivi.present? || can?(:ajouter_responsable_suivi, Evaluation)
+  sidebar :accompagnement, only: :show, class: "fr-mb-2w", if: proc {
+    resource.responsable_suivi.present? || resource.commentaire.present? ||
+      can?(:ajouter_responsable_suivi, Evaluation) || can?(:renseigner_commentaire, resource)
   } do
+    h3 EvaluationEva.human_attribute_name(:responsable_suivi),
+       class: "fr-text--sm fr-text--bold fr-mb-0 accompagnement__titre"
     if resource.responsable_suivi.present?
       render(TagComponent.new(libelle: resource.responsable_suivi.display_name,
                               supprimable: can?(:supprimer_responsable_suivi, Evaluation),
@@ -64,6 +67,7 @@ ActiveAdmin.register EvaluationEva do
       attributs[:hidden] = "hidden" if resource.responsable_suivi.present?
       div(**attributs) { render "admin/evaluations_eva/recherche_responsable_suivi" }
     end
+    render "admin/evaluations_eva/commentaire"
   end
 
   sidebar :menu, class: "menu-sidebar fr-mb-2w", only: :show do
@@ -148,6 +152,11 @@ ActiveAdmin.register EvaluationEva do
   member_action :ajouter_responsable_suivi, method: :post do
     responsable = Compte.find_by(id: params["responsable_suivi_id"])
     resource.update(responsable_suivi: responsable) if responsable.present?
+    redirect_to admin_evaluation_eva_path(resource)
+  end
+
+  member_action :renseigner_commentaire, method: :patch do
+    resource.update(commentaire: params.dig(:evaluation_eva, :commentaire))
     redirect_to admin_evaluation_eva_path(resource)
   end
 

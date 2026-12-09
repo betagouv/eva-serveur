@@ -77,27 +77,6 @@ body.logged_out {
     font-size: 14px;
   }
 
-  .page-nouvelle-session-separateur {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    align-self: stretch;
-
-    .separateur-ligne {
-      flex: 1 0 0;
-      border-top: 1px solid var(--border-default-grey);
-    }
-
-    .separateur-texte {
-      @include corps-de-texte-sm-regular;
-
-      font-weight: 700;
-      color: $grey-200;
-      margin: 0;
-    }
-  }
-
   .connexion_v2__bouton-full-width,
   a.connexion_v2__bouton-full-width {
     width: 100%;

@@ -10,9 +10,13 @@
     <%= f.button t("admin.evaluations_eva.commentaire.enregistrer"), type: :submit,
                  class: "fr-btn fr-btn--secondary fr-btn--sm" %>
   <% end %>
-<% elsif resource.commentaire.present? %>
+<% else %>
   <div class="accompagnement__commentaire">
     <h3 class="fr-text--sm fr-text--bold fr-mb-0"><%= t("admin.evaluations_eva.commentaire.libelle") %></h3>
-    <%= simple_format(resource.commentaire, class: "fr-text--sm fr-mb-0") %>
+    <% if resource.commentaire.present? %>
+      <%= simple_format(resource.commentaire, class: "fr-text--sm fr-mb-0") %>
+    <% else %>
+      <p class="fr-text--sm fr-mb-0"><%= t("admin.evaluations_eva.commentaire.aucun") %></p>
+    <% end %>
   </div>
 <% end %>

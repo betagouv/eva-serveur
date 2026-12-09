@@ -49,10 +49,7 @@ ActiveAdmin.register EvaluationEva do
     end
   )
 
-  sidebar :accompagnement, only: :show, class: "fr-mb-2w", if: proc {
-    resource.responsable_suivi.present? || resource.commentaire.present? ||
-      can?(:ajouter_responsable_suivi, Evaluation) || can?(:renseigner_commentaire, resource)
-  } do
+  sidebar :accompagnement, only: :show, class: "fr-mb-2w" do
     h3 EvaluationEva.human_attribute_name(:responsable_suivi),
        class: "fr-text--sm fr-text--bold fr-mb-0 accompagnement__titre"
     if resource.responsable_suivi.present?

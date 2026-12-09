@@ -6,6 +6,7 @@ fr:
       aucun_responsable_suivi: Aucun responsable sélectionné
       commentaire:
         libelle: Commentaire
+        aucun: Aucun commentaire
         enregistrer: Enregistrer
       blank_slate:
         titre: "Évaluations"

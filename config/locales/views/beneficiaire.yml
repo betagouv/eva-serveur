@@ -17,7 +17,6 @@ fr:
         rechercher_campagne: Rechercher une campagne
         suivi: Suivi
         periode: Période
-        format_date: jj/mm/aaaa
         tags:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"

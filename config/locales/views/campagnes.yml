@@ -14,7 +14,6 @@ fr:
         periode: Période
         creee_depuis: Créée depuis le
         creee_avant: Créée avant le
-        format_date: jj/mm/aaaa
         tags:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"

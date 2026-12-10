@@ -1,35 +1,51 @@
-.autocomplete__menu--overlay {
-  border-radius: 0 0 0.5rem 0.5rem;
-  border: 1px solid #c5c5c5;
-  font-family: $font-texte;
-  color: $couleur-texte;
-  background-color: $eva_light;
-  overflow: hidden;
-  padding: 0.3rem 0;
-  box-shadow: 0 0 8px rgba(30, 65, 106, 0.25);
+// Les styles d'accessible-autocomplete écrasent ceux de .fr-input
+.autocomplete__input.fr-input {
+  border: 0;
+  padding: $liste-deroulante-espacement-champ;
 
-  .autocomplete__option {
-    font-size: 1rem;
+  @include liste-deroulante-champ;
 
-    &:hover, &--focused {
-      background-color: $blue-france-sun-113-hover;
-      border-color: $blue-france-sun-113-hover;
-    }
+  // autocomplete_recherche.js passe le champ en type="search" : Chrome, Edge et Safari
+  // y ajoutent une croix d'effacement, redessinée ici avec l'icône DSFR close-line.
+  // Firefox n'en ajoute pas
+  // https://developer.mozilla.org/fr/docs/Web/CSS/::-webkit-search-cancel-button
+  &::-webkit-search-cancel-button {
+    appearance: none;
+
+    @include liste-deroulante-croix;
+  }
+
+  &.autocomplete__input--focused {
+    @include liste-deroulante-focus;
   }
 }
 
-// Les styles d'accessible-autocomplete, chargés après le DSFR, écrasent ceux de .fr-input
-.autocomplete__input.fr-input {
-  border: 0;
-  border-radius: 0.25rem 0.25rem 0 0;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  line-height: 1.5rem;
-  background-color: var(--background-contrast-grey);
-  box-shadow: inset 0 -2px 0 0 var(--border-plain-grey);
+// La bibliothèque retire 4px de largeur pour sa propre bordure, que .fr-input n'a pas
+.autocomplete__menu--overlay {
+  width: 100%;
+  padding: 0;
+  overflow: hidden auto;
+  border: $liste-deroulante-bordure solid $liste-deroulante-couleur-bordure-liste;
+  border-top: 0;
+  border-radius: 0 0 $liste-deroulante-arrondi $liste-deroulante-arrondi;
+  background-color: var(--background-overlap-grey);
+  box-shadow: none;
+  color: $couleur-texte;
+  font-family: $font-texte;
 
-  &.autocomplete__input--focused {
-    outline: 2px solid #0a76f6;
-    outline-offset: 2px;
+  .autocomplete__option {
+    padding: 0.375rem 0.375rem 0.375rem $dsfr-spacing-4v;
+    border: 0;
+
+    @include corps-de-texte-sm-base;
+
+    &--odd {
+      background-color: transparent;
+    }
+
+    &:hover,
+    &--focused {
+      @include liste-deroulante-option-survolee;
+    }
   }
 }

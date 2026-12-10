@@ -199,36 +199,6 @@ form {
 
     li.select {
       position: relative;
-
-      .select2-container--default,
-      &.fleche-select {
-        &::after {
-          content: '';
-          color: $eva_main_blue;
-          right: 0.7rem;
-          position: absolute;
-          pointer-events: none;
-          background-image: asset-data-url('fleche_select.svg');
-          height: 1rem;
-          width: 1rem;
-        }
-      }
-
-      .select2-container--default::after {
-        top: 0.5rem;
-      }
-
-      &.fleche-select::after {
-        top: 2.4rem;
-      }
-
-      .select2-selection__arrow {
-        display: none;
-      }
-
-      .select2-selection__clear {
-        margin-right: .7rem;
-      }
     }
 
     &.actions {

@@ -10,8 +10,8 @@ describe NomAnonymisableComponent, type: :component do
       expect(page).to have_css(".nom-anonymisable .fr-icon-eye-off-line[aria-hidden='true']")
     end
 
-    it "affiche Utilisateur anonyme" do
-      expect(page).to have_css(".nom-anonymisable", text: Beneficiaire::NOM_ANONYME)
+    it "affiche Bénéficiaire anonyme" do
+      expect(page).to have_css(".nom-anonymisable", text: "Bénéficiaire anonyme")
     end
   end
 

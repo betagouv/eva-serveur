@@ -82,6 +82,7 @@ Redis must be running for the Sidekiq workers.
 
 ### Langue
 - Le code est écrit en français : noms de classes, de méthodes et de variables, commentaires, descriptions RSpec et messages de commit. Le vocabulaire imposé par Rails et les gems (`create`, `index`, `has_many`, callbacks…) reste en anglais.
+- Dans les textes affichés, une personne évaluée est un « bénéficiaire », jamais un « utilisateur » (ex. « Bénéficiaire anonyme », `Beneficiaire::NOM_ANONYME`). Après un changement de `NOM_ANONYME`, relancer `RenommeBeneficiairesAnonymisesJob` sur chaque environnement.
 
 ### Comments
 - Do not add a comment when the name (constant, method, variable) and the tests already document the code, e.g. the format of an API response illustrated by the specs. Keep comments for a non-obvious "why" that appears neither in the code nor in the tests.

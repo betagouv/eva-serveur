@@ -1,5 +1,5 @@
 class Beneficiaire < ApplicationRecord
-  NOM_ANONYME = "Utilisateur anonyme".freeze
+  NOM_ANONYME = "Bénéficiaire anonyme".freeze
 
   include RechercheSansAccent
 

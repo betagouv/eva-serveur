@@ -50,7 +50,7 @@ ActiveAdmin.register StructureLocale do
   xls(i18n_scope: %i[active_admin xls structure_locale]) do
     whitelist
     column :nom
-    column(:structure_referente) { |structure| structure.structure_referente&.nom }
+    column(:structure_referente) { |structure| nom_structure_referente(structure) }
     column :siret
     column :code_postal
     column :region
@@ -78,14 +78,25 @@ ActiveAdmin.register StructureLocale do
 
   controller do
     before_action :trouve_campagnes, only: :show
+    helper_method :nom_structure_referente
 
     def trouve_campagnes
       @campagnes = Campagne.de_la_structure(resource)
     end
 
     def scoped_collection
-      collection = end_of_association_chain.avec_nombre_evaluations_et_date_derniere_evaluation
-      request.format.xls? ? collection.includes(:opco) : collection
+      end_of_association_chain.avec_nombre_evaluations_et_date_derniere_evaluation
+    end
+
+    def xls_collection
+      super.includes(:opco).load.tap do |structures|
+        @noms_structures_referentes = Structure.where(id: structures.filter_map(&:parent_id))
+                                               .pluck(:id, :nom).to_h
+      end
+    end
+
+    def nom_structure_referente(structure)
+      @noms_structures_referentes[structure.parent_id]
     end
 
     def create

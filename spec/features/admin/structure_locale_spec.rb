@@ -92,18 +92,25 @@ describe 'Admin - Structure locale', type: :feature do
           expect(valeur_colonne(:opco)).to eq 'OPCO Export'
         end
 
-        it "charge les OPCO sans requête par structure" do
-          create_list :structure_locale, 2, :eva_pro
-          requetes_opco = []
+        def nombre_requetes_export
+          requetes = 0
           callback = lambda do |_name, _start, _finish, _id, payload|
-            requetes_opco << payload[:sql] if payload[:name] == "Opco Load"
+            requetes += 1 unless payload[:cached] || %w[SCHEMA TRANSACTION].include?(payload[:name])
           end
           ActiveSupport::Notifications.subscribed(callback, "sql.active_record") do
             visit admin_structures_locales_path(format: :xls)
           end
+          requetes
+        end
 
-          # activeadmin-xls relit la première structure (collection.first) pour les entêtes
-          expect(requetes_opco.size).to eq 2
+        it "ne fait pas de requête par structure exportée" do
+          nombre_requetes_initial = nombre_requetes_export
+          2.times do
+            create :structure_locale, :eva_pro,
+                   structure_referente: create(:structure_administrative)
+          end
+
+          expect(nombre_requetes_export).to eq nombre_requetes_initial
         end
       end
     end

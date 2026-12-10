@@ -9,11 +9,12 @@
                                      class: "tableau-campagnes") do |tableau| %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:libelle), tri: "libelle", multiline: true,
                        classe: "tableau-campagnes__libelle") do |campagne| %>
-      <p class="tableau-campagnes__tronque fr-mb-0">
-        <%= link_to campagne.libelle, admin_campagne_path(campagne), title: campagne.libelle %>
+      <p class="fr-mb-0">
+        <%= render TexteTronqueComponent.new(texte: campagne.libelle, lien: admin_campagne_path(campagne)) %>
       </p>
-      <% parcours = parcours_type_libelle(campagne) %>
-      <p class="tableau-campagnes__tronque fr-mt-1w fr-mb-0" title="<%= parcours %>"><%= parcours %></p>
+      <p class="fr-mt-1w fr-mb-0">
+        <%= render TexteTronqueComponent.new(texte: parcours_type_libelle(campagne)) %>
+      </p>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:code), tri: "code", classe: "tableau-campagnes__code") do |campagne| %>
       <%= campagne.code %>
@@ -30,17 +31,16 @@
     <% if current_compte.anlci? || current_compte.administratif? %>
       <% tableau.colonne(titre: Campagne.human_attribute_name(:structure), tri: "lower_structures.nom",
                          multiline: true, classe: "tableau-campagnes__structure") do |campagne| %>
-        <% nom_structure = campagne.structure&.display_name %>
-        <span class="tableau-campagnes__deux-lignes" title="<%= nom_structure %>"><%= nom_structure %></span>
+        <% if campagne.structure %>
+          <%= render TexteTronqueComponent.new(texte: campagne.structure.display_name, lignes: 2) %>
+        <% end %>
       <% end %>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:compte),
                        classe: "tableau-campagnes__compte") do |campagne| %>
       <% if campagne.compte %>
-        <% nom_compte = campagne.compte.display_name %>
-        <p class="tableau-campagnes__tronque fr-mb-0" title="<%= nom_compte %>">
-          <%= link_to_if can?(:read, campagne.compte), nom_compte, admin_compte_path(campagne.compte) %>
-        </p>
+        <% lien_compte = admin_compte_path(campagne.compte) if can?(:read, campagne.compte) %>
+        <%= render TexteTronqueComponent.new(texte: campagne.compte.display_name, lien: lien_compte) %>
       <% end %>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:created_at), tri: "created_at", classe: "tableau-campagnes__creation") do |campagne| %>

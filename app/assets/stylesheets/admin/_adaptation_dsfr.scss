@@ -218,6 +218,10 @@ button.fr-link--close:not(.disabled):hover {
   line-height: normal !important;
 }
 
+.fr-cell--sort .fr-btn {
+  align-self: center;
+}
+
 .fr-btn {
 
   &:-moz-focusring,

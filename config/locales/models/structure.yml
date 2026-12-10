@@ -115,10 +115,13 @@ fr:
     xls:
       structure_locale:
         nom: Nom
+        structure_referente: Structure référente
+        siret: SIRET
         code_postal: Code postal
         region: Région
         type_structure: Type de structure
         usage: Usage
+        opco: Opérateur de compétences
         nombre_evaluations: Nombre d'évaluations
         date_derniere_evaluation: Date de dernière évaluation
         created_at: Date de création

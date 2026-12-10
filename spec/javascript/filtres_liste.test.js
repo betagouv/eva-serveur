@@ -38,6 +38,11 @@ beforeEach(() => {
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_compte_structure_id_eq]" value="" />
       </div>
+      <div data-filtre-recherche="filtre-type-recherche" data-affichage="libelle" data-libelle=""
+           data-options='[{"id":"GRETA","libelle":"GRETA"},{"id":"ecole","libelle":"École de la 2e chance"},{"id":"mission_locale","libelle":"Mission locale"}]'>
+        <div data-autocomplete></div>
+        <input type="hidden" name="q[type_structure_eq]" value="" />
+      </div>
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
     </form>
@@ -121,4 +126,20 @@ test("applique la structure choisie, sans envoyer la campagne vide", () => {
 
   expect(soumissions[0].get("q[evaluations_campagne_compte_structure_id_eq]")).toBe("3");
   expect(soumissions[0].has("q[evaluations_campagne_id_eq]")).toBe(false);
+});
+
+function typeStructure() { return optionsAutocomplete["filtre-type-recherche"]; }
+
+test("cherche dans les options fournies, sans tenir compte des accents ni de la casse", () => {
+  let resultats;
+  typeStructure().source("ECOLE", (options) => { resultats = options; });
+
+  expect(global.fetch).not.toHaveBeenCalled();
+  expect(resultats.map(typeStructure().templates.suggestion)).toEqual([ "École de la 2e chance" ]);
+});
+
+test("applique l'option choisie", () => {
+  typeStructure().onConfirm({ id: "mission_locale", libelle: "Mission locale" });
+
+  expect(soumissions[0].get("q[type_structure_eq]")).toBe("mission_locale");
 });

@@ -13,6 +13,17 @@
       .then(afficheResultats);
   }
 
+  function normalise(texte) {
+    return texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  }
+
+  function chercheDansOptions(filtre, recherche, afficheResultats) {
+    var options = JSON.parse(filtre.dataset.options);
+    afficheResultats(options.filter(function(option) {
+      return normalise(option[filtre.dataset.affichage]).includes(normalise(recherche));
+    }));
+  }
+
   function initialiseFiltreRecherche(formulaire, filtre) {
     var champId = filtre.querySelector("input[type=hidden]");
     var affiche = function(resultat) { return resultat ? resultat[filtre.dataset.affichage] : ""; };
@@ -22,7 +33,8 @@
       defaultValue: filtre.dataset.libelle,
       minLength: 2,
       source: function(recherche, afficheResultats) {
-        cherche(filtre, recherche, afficheResultats);
+        if (filtre.dataset.options) chercheDansOptions(filtre, recherche, afficheResultats);
+        else cherche(filtre, recherche, afficheResultats);
       },
       templates: { inputValue: affiche, suggestion: affiche },
       onConfirm: function(resultat) {

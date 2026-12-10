@@ -170,6 +170,7 @@
 
   th {
     white-space: normal;
+    height: 5rem;
   }
 
   td {
@@ -202,10 +203,19 @@
 
   .tableau-campagnes__statut {
     width: 6.5rem;
+
+    > div {
+      display: flex;
+    }
+
+    .fr-badge {
+      max-width: none;
+    }
   }
 
   .tableau-campagnes__actions {
     width: 3rem;
+    padding-inline: 0.5rem;
   }
 
   .tableau-campagnes__tronque {

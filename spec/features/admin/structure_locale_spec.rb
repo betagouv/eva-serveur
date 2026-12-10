@@ -56,28 +56,54 @@ describe 'Admin - Structure locale', type: :feature do
       end
 
       describe 'export xls' do
-        let!(:structure) { create :structure_locale, :eva_pro }
+        let(:opco) { create :opco, nom: 'OPCO Export' }
+        let(:structure_referente) { create :structure_administrative, nom: 'Référente' }
+        let!(:structure) do
+          create :structure_locale, :eva_pro, opco: opco, siret: '85170326400024',
+                                              structure_referente: structure_referente
+        end
+        let(:feuille) { Spreadsheet.open(StringIO.new(page.body)).worksheet(0) }
+
+        before { visit admin_structures_locales_path(format: :xls) }
+
+        def valeur_colonne(colonne)
+          entete = I18n.t!(colonne, scope: %i[active_admin xls structure_locale])
+          ligne = feuille.rows.find { |l| l.to_a.include?(structure.nom) }
+          ligne[feuille.row(0).to_a.index(entete)]
+        end
 
         it "traduit les entêtes de colonnes" do
-          visit admin_structures_locales_path(format: :xls)
-
-          feuille = Spreadsheet.open(StringIO.new(page.body)).worksheet(0)
-          entetes = %i[nom code_postal region type_structure usage nombre_evaluations
-                       date_derniere_evaluation created_at].map do |colonne|
+          entetes = %i[nom structure_referente siret code_postal region type_structure usage
+                       opco nombre_evaluations date_derniere_evaluation
+                       created_at].map do |colonne|
             I18n.t!(colonne, scope: %i[active_admin xls structure_locale])
           end
           expect(feuille.row(0).to_a).to eq entetes
         end
 
         it "contient l'usage traduit" do
-          visit admin_structures_locales_path(format: :xls)
-
-          feuille = Spreadsheet.open(StringIO.new(page.body)).worksheet(0)
-          entete_usage = I18n.t!("active_admin.xls.structure_locale.usage")
-          colonne_usage = feuille.row(0).to_a.index(entete_usage)
-          ligne = feuille.rows.find { |l| l.to_a.include?(structure.nom) }
-          expect(ligne[colonne_usage])
+          expect(valeur_colonne(:usage))
             .to eq I18n.t("activerecord.attributes.structure.usage.evapro")
+        end
+
+        it "contient le nom de la structure référente, le SIRET et le nom de l'OPCO" do
+          expect(valeur_colonne(:structure_referente)).to eq 'Référente'
+          expect(valeur_colonne(:siret)).to eq '85170326400024'
+          expect(valeur_colonne(:opco)).to eq 'OPCO Export'
+        end
+
+        it "charge les OPCO sans requête par structure" do
+          create_list :structure_locale, 2, :eva_pro
+          requetes_opco = []
+          callback = lambda do |_name, _start, _finish, _id, payload|
+            requetes_opco << payload[:sql] if payload[:name] == "Opco Load"
+          end
+          ActiveSupport::Notifications.subscribed(callback, "sql.active_record") do
+            visit admin_structures_locales_path(format: :xls)
+          end
+
+          # activeadmin-xls relit la première structure (collection.first) pour les entêtes
+          expect(requetes_opco.size).to eq 2
         end
       end
     end

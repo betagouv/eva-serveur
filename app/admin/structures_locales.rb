@@ -50,6 +50,8 @@ ActiveAdmin.register StructureLocale do
   xls(i18n_scope: %i[active_admin xls structure_locale]) do
     whitelist
     column :nom
+    column(:structure_referente) { |structure| structure.structure_referente&.nom }
+    column :siret
     column :code_postal
     column :region
     column :type_structure do |structure|
@@ -58,6 +60,7 @@ ActiveAdmin.register StructureLocale do
     column :usage do |structure|
       traduction_usage(structure.usage)
     end
+    column(:opco) { |structure| structure.opco&.nom }
     column :nombre_evaluations
     column :date_derniere_evaluation
     column :created_at
@@ -81,7 +84,8 @@ ActiveAdmin.register StructureLocale do
     end
 
     def scoped_collection
-      end_of_association_chain.avec_nombre_evaluations_et_date_derniere_evaluation
+      collection = end_of_association_chain.avec_nombre_evaluations_et_date_derniere_evaluation
+      request.format.xls? ? collection.includes(:opco) : collection
     end
 
     def create

@@ -95,7 +95,7 @@ describe 'Admin - Campagne', type: :feature do
         visit admin_campagnes_path
 
         within(find("#campagnes tr", text: "Amiens 18 juin")) do
-          expect(page).to have_css("a.texte-tronque[aria-describedby]", text: "Amiens 18 juin")
+          expect(page).to have_css("a.texte-tronque[data-info-bulle]", text: "Amiens 18 juin")
           expect(page).to have_css(".fr-tooltip", text: "Amiens 18 juin", visible: :all)
           expect(page).to have_css(".fr-tooltip", text: ma_campagne.parcours_type.libelle,
 visible: :all)

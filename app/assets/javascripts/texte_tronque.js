@@ -6,6 +6,12 @@ function marqueTextesTronques(racine) {
   racine.querySelectorAll(".texte-tronque").forEach((element) => {
     const tronque = estTronque(element);
     element.toggleAttribute("data-tronque", tronque);
+    // Relier l'info-bulle à un texte entier ferait lire ce texte deux fois aux lecteurs d'écran.
+    if (tronque) {
+      element.setAttribute("aria-describedby", element.dataset.infoBulle);
+    } else {
+      element.removeAttribute("aria-describedby");
+    }
     if (element.tagName === "A") return;
 
     if (tronque) {

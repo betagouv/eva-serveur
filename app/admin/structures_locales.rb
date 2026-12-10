@@ -47,7 +47,7 @@ ActiveAdmin.register StructureLocale do
 
   index download_links: %i[xls json]
 
-  xls do
+  xls(i18n_scope: %i[active_admin xls structure_locale]) do
     whitelist
     column :nom
     column :code_postal
@@ -60,7 +60,7 @@ ActiveAdmin.register StructureLocale do
     end
     column :nombre_evaluations
     column :date_derniere_evaluation
-    column "Date de création", &:created_at
+    column :created_at
   end
 
   show do

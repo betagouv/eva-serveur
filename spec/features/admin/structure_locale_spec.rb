@@ -58,11 +58,23 @@ describe 'Admin - Structure locale', type: :feature do
       describe 'export xls' do
         let!(:structure) { create :structure_locale, :eva_pro }
 
+        it "traduit les entêtes de colonnes" do
+          visit admin_structures_locales_path(format: :xls)
+
+          feuille = Spreadsheet.open(StringIO.new(page.body)).worksheet(0)
+          entetes = %i[nom code_postal region type_structure usage nombre_evaluations
+                       date_derniere_evaluation created_at].map do |colonne|
+            I18n.t!(colonne, scope: %i[active_admin xls structure_locale])
+          end
+          expect(feuille.row(0).to_a).to eq entetes
+        end
+
         it "contient l'usage traduit" do
           visit admin_structures_locales_path(format: :xls)
 
           feuille = Spreadsheet.open(StringIO.new(page.body)).worksheet(0)
-          colonne_usage = feuille.row(0).to_a.index("Usage")
+          entete_usage = I18n.t!("active_admin.xls.structure_locale.usage")
+          colonne_usage = feuille.row(0).to_a.index(entete_usage)
           ligne = feuille.rows.find { |l| l.to_a.include?(structure.nom) }
           expect(ligne[colonne_usage])
             .to eq I18n.t("activerecord.attributes.structure.usage.evapro")

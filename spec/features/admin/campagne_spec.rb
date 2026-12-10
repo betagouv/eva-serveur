@@ -91,13 +91,14 @@ describe 'Admin - Campagne', type: :feature do
         expect(titres.first(8)).to eq attendus
       end
 
-      it "donne le texte complet du libellé et du parcours, tronqués à l'affichage" do
+      it "donne le texte complet du libellé et du parcours dans une info-bulle" do
         visit admin_campagnes_path
 
         within(find("#campagnes tr", text: "Amiens 18 juin")) do
-          expect(page).to have_css(".tableau-campagnes__tronque a[title='Amiens 18 juin']")
-          parcours = ma_campagne.parcours_type.libelle
-          expect(page).to have_css(".tableau-campagnes__tronque[title='#{parcours}']")
+          expect(page).to have_css("a.texte-tronque[aria-describedby]", text: "Amiens 18 juin")
+          expect(page).to have_css(".fr-tooltip", text: "Amiens 18 juin", visible: :all)
+          expect(page).to have_css(".fr-tooltip", text: ma_campagne.parcours_type.libelle,
+visible: :all)
         end
       end
 
@@ -105,7 +106,7 @@ describe 'Admin - Campagne', type: :feature do
         visit admin_campagnes_path
 
         within(find("#campagnes tr", text: "Amiens 18 juin")) do
-          expect(page).to have_css(".tableau-campagnes__compte .tableau-campagnes__tronque",
+          expect(page).to have_css(".tableau-campagnes__compte .texte-tronque",
                                    text: compte_connecte.display_name)
           expect(page).to have_css("td.tableau-campagnes__derniere-evaluation", exact_text: "-")
         end

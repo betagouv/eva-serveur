@@ -4,6 +4,10 @@
 
   @import "../../bootstrap_grid";
 
+  &.index #main_content_wrapper {
+    flex-grow: 1;
+  }
+
   td.col,
   th.col {
     padding: .625rem .75rem;
@@ -150,4 +154,67 @@
   @include titre-h1;
 
   margin: 0;
+}
+
+.tableau-campagnes {
+  min-width: 100%;
+  width: 0;
+}
+
+.tableau-campagnes .fr-table__content {
+  table {
+    min-width: 70rem;
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th {
+    white-space: normal;
+    height: 5rem;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+  }
+
+  .tableau-campagnes__code {
+    width: 8rem;
+  }
+
+  .tableau-campagnes__nombre {
+    width: 7rem;
+  }
+
+  .tableau-campagnes__derniere-evaluation {
+    width: 10rem;
+  }
+
+  .tableau-campagnes__structure {
+    width: 9rem;
+  }
+
+  .tableau-campagnes__compte {
+    width: 8.25rem;
+  }
+
+  .tableau-campagnes__creation {
+    width: 8.5rem;
+  }
+
+  .tableau-campagnes__statut {
+    width: 6.5rem;
+
+    > div {
+      display: flex;
+    }
+
+    .fr-badge {
+      max-width: none;
+    }
+  }
+
+  .tableau-campagnes__actions {
+    width: 3rem;
+    padding-inline: 0.5rem;
+  }
 }

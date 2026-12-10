@@ -18,6 +18,22 @@ describe TableauComponent, type: :component do
     expect(page).to have_css("tbody tr[data-id='12'] td", text: "Alice")
   end
 
+  it "applique la classe d'une colonne à son en-tête et à ses cellules, pour en fixer la largeur" do
+    render_inline(described_class.new(collection: collection)) do |tableau|
+      tableau.colonne(titre: "Nom", classe: "col-nom", &:nom)
+    end
+
+    expect(page).to have_css("table > colgroup > col.col-nom")
+    expect(page).to have_css("thead th.col-nom", text: "Nom")
+    expect(page).to have_css("tbody td.col-nom", count: 2)
+  end
+
+  it "n'ajoute pas de groupe de colonnes quand aucune colonne n'a de classe" do
+    rendu
+
+    expect(page).not_to have_css("colgroup")
+  end
+
   describe "sans résultat" do
     let(:collection) { [] }
 

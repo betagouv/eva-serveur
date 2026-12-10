@@ -1,0 +1,25 @@
+.texte-tronque {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+// Le DSFR remet le retour à la ligne dans tout le contenu d'une .fr-cell--multiline.
+.fr-table__content .fr-cell--multiline .texte-tronque:not(.texte-tronque--2-lignes) {
+  white-space: nowrap;
+}
+
+.texte-tronque--2-lignes {
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+}
+
+.texte-tronque:not([data-tronque]) + .fr-tooltip {
+  display: none;
+}

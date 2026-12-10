@@ -21,6 +21,7 @@
 //= require recherche_structure
 //= require vendor/clipboard.min
 //= require bouton_copier
+//= require texte_tronque
 //= require actioncable
 //= require telecharge_pdf
 //= require export_pdf_modal

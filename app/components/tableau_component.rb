@@ -18,9 +18,9 @@ class TableauComponent < ViewComponent::Base
     @params = params
   end
 
-  def colonne(titre: nil, td_class: "", multiline: false, tri: nil, &block)
+  def colonne(titre: nil, td_class: "", multiline: false, tri: nil, classe: nil, &block)
     @colonnes << { titre: titre, td_class: td_class, multiline: multiline, tri: tri,
-                   block: block }
+                   classe: classe, block: block }
   end
 
   def before_render

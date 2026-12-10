@@ -37,9 +37,26 @@ describe AnonymisationBeneficiairesJob, type: :job do
   it "anonymise les bénéficiaires même supprimés" do
     date_anonymisation = Time.zone.local(2025, 1, 2, 12, 0, 0)
     Timecop.freeze(date_anonymisation) do
-      beneficiaire = create :beneficiaire, nom: 'nom', deleted_at: date_anonymisation - 1.days
-      ancienne_evaluation = create :evaluation, created_at: Time.zone.local(2020, 1, 1),
-                                                beneficiaire: beneficiaire
+      beneficiaire = create :beneficiaire, nom: 'nom'
+      create :evaluation, created_at: Time.zone.local(2020, 1, 1), beneficiaire: beneficiaire
+      beneficiaire.destroy
+
+      described_class.perform_now
+
+      beneficiaire = Beneficiaire.with_deleted.find(beneficiaire.id)
+
+      expect(beneficiaire.anonymise_le).to eq date_anonymisation
+      expect(beneficiaire.nom).to eq Beneficiaire::NOM_ANONYME
+    end
+  end
+
+  it "anonymise les bénéficiaires dont les évaluations anciennes sont supprimées" do
+    date_anonymisation = Time.zone.local(2025, 1, 2, 12, 0, 0)
+    Timecop.freeze(date_anonymisation) do
+      beneficiaire = create :beneficiaire, nom: 'nom'
+      evaluation = create :evaluation, created_at: Time.zone.local(2020, 1, 1),
+                                       beneficiaire: beneficiaire
+      evaluation.destroy
 
       described_class.perform_now
 

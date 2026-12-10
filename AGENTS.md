@@ -86,6 +86,9 @@ Redis must be running for the Sidekiq workers.
 ### Comments
 - Do not add a comment when the name (constant, method, variable) and the tests already document the code, e.g. the format of an API response illustrated by the specs. Keep comments for a non-obvious "why" that appears neither in the code nor in the tests.
 
+### Texte tronqué
+- Un texte tronqué à l'affichage (« … », sur une ou plusieurs lignes) doit rester lisible en entier dans une info-bulle DSFR : utiliser `TexteTronqueComponent` (option `lien:` pour un lien, `lignes:` pour tronquer sur plusieurs lignes) plutôt qu'un `text-overflow: ellipsis` ou un `line-clamp` écrit à la main, et jamais un attribut `title`. L'info-bulle et l'arrêt clavier n'apparaissent que si le texte est réellement tronqué.
+
 ### Tests
 - Always reference displayed text through its translation (`I18n.t("…")`) instead of hardcoding the string: a hardcoded copy breaks on any wording change and usually misses the narrow non-breaking spaces (U+202F) of the locales.
 - JavaScript tests (Jest) do not load the locales: stub `I18n.t` so it returns the key (plus interpolation options such as `count` when relevant) and assert on the key, never on a copy of the message. Text displayed by JavaScript must therefore come from `I18n.t` (translations are served by i18n-js), not be hardcoded in the script.

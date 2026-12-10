@@ -80,6 +80,38 @@ describe 'Admin - Campagne', type: :feature do
                                                          valeur: livraison.libelle))
       end
 
+      it "affiche les colonnes dans l'ordre de la maquette" do
+        visit admin_campagnes_path
+
+        titres = all("#campagnes thead th").map do |th|
+          th.first(".fr-cell__title", minimum: 0)&.text || th.text.strip
+        end
+        attendus = %i[libelle code nombre_evaluations date_derniere_evaluation structure compte
+                      created_at statut].map { |attribut| Campagne.human_attribute_name(attribut) }
+        expect(titres.first(8)).to eq attendus
+      end
+
+      it "donne le texte complet du libellé et du parcours dans une info-bulle" do
+        visit admin_campagnes_path
+
+        within(find("#campagnes tr", text: "Amiens 18 juin")) do
+          expect(page).to have_css("a.texte-tronque[data-info-bulle]", text: "Amiens 18 juin")
+          expect(page).to have_css(".fr-tooltip", text: "Amiens 18 juin", visible: :all)
+          expect(page).to have_css(".fr-tooltip", text: ma_campagne.parcours_type.libelle,
+visible: :all)
+        end
+      end
+
+      it "tronque le compte sur une ligne et marque l'absence de dernière évaluation" do
+        visit admin_campagnes_path
+
+        within(find("#campagnes tr", text: "Amiens 18 juin")) do
+          expect(page).to have_css(".tableau-campagnes__compte .texte-tronque",
+                                   text: compte_connecte.display_name)
+          expect(page).to have_css("td.tableau-campagnes__derniere-evaluation", exact_text: "-")
+        end
+      end
+
       it "propose le filtre Structure avant Compte" do
         visit admin_campagnes_path
 
@@ -133,7 +165,7 @@ describe 'Admin - Campagne', type: :feature do
         expect(page).to have_css("#campagnes thead th",
                                  text: Campagne.human_attribute_name(:nombre_evaluations))
         within(find("#campagnes tr", text: 'Amiens 18 juin')) do
-          expect(page).to have_css("td.fr-cell--right", exact_text: '1')
+          expect(page).to have_css("td.tableau-campagnes__nombre", exact_text: '1')
         end
       end
     end

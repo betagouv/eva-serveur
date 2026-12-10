@@ -47,9 +47,11 @@ ActiveAdmin.register StructureLocale do
 
   index download_links: %i[xls json]
 
-  xls do
+  xls(i18n_scope: %i[active_admin xls structure_locale]) do
     whitelist
     column :nom
+    column(:structure_referente) { |structure| nom_structure_referente(structure) }
+    column :siret
     column :code_postal
     column :region
     column :type_structure do |structure|
@@ -58,9 +60,10 @@ ActiveAdmin.register StructureLocale do
     column :usage do |structure|
       traduction_usage(structure.usage)
     end
+    column(:opco) { |structure| structure.opco&.nom }
     column :nombre_evaluations
     column :date_derniere_evaluation
-    column "Date de création", &:created_at
+    column :created_at
   end
 
   show do
@@ -75,6 +78,7 @@ ActiveAdmin.register StructureLocale do
 
   controller do
     before_action :trouve_campagnes, only: :show
+    helper_method :nom_structure_referente
 
     def trouve_campagnes
       @campagnes = Campagne.de_la_structure(resource)
@@ -82,6 +86,17 @@ ActiveAdmin.register StructureLocale do
 
     def scoped_collection
       end_of_association_chain.avec_nombre_evaluations_et_date_derniere_evaluation
+    end
+
+    def xls_collection
+      super.includes(:opco).load.tap do |structures|
+        @noms_structures_referentes = Structure.where(id: structures.filter_map(&:parent_id))
+                                               .pluck(:id, :nom).to_h
+      end
+    end
+
+    def nom_structure_referente(structure)
+      @noms_structures_referentes[structure.parent_id]
     end
 
     def create

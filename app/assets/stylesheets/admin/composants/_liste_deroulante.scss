@@ -1,0 +1,79 @@
+// Style commun à toutes les listes déroulantes : Select2 (formulaires et filtres ActiveAdmin)
+// et accessible-autocomplete (filtres des listes et sidebar).
+// Les valeurs partagées se changent ici ; _select2.scss et _autocomplete.scss gardent
+// seulement ce qui est propre à leur bibliothèque.
+
+$liste-deroulante-barre: 0.125rem;
+$liste-deroulante-bordure: 0.0625rem;
+$liste-deroulante-arrondi: $dsfr-radius-sm;
+$liste-deroulante-espacement-champ: $dsfr-spacing-2v $dsfr-spacing-4v;
+$liste-deroulante-taille-icone: $dsfr-icon-size-sm;
+$liste-deroulante-position-icone: $dsfr-spacing-3v;
+$liste-deroulante-ecart-icones: $dsfr-spacing-2v;
+$liste-deroulante-position-croix: $liste-deroulante-position-icone + $liste-deroulante-taille-icone + $liste-deroulante-ecart-icones;
+$liste-deroulante-retrait-option: $dsfr-spacing-8v;
+$liste-deroulante-position-coche: $dsfr-spacing-2v;
+$liste-deroulante-couleur-barre: var(--border-plain-grey);
+$liste-deroulante-couleur-focus: $focus-525;
+$liste-deroulante-couleur-bordure-liste: var(--border-default-grey);
+
+@mixin liste-deroulante-barre($couleur) {
+  box-shadow: inset 0 (-$liste-deroulante-barre) 0 0 $couleur;
+}
+
+@mixin liste-deroulante-champ {
+  border-radius: $liste-deroulante-arrondi $liste-deroulante-arrondi 0 0;
+  background-color: var(--background-contrast-grey);
+
+  @include corps-de-texte-md-base;
+  @include liste-deroulante-barre($liste-deroulante-couleur-barre);
+}
+
+@mixin liste-deroulante-etats {
+  li.error & {
+    @include liste-deroulante-barre(var(--border-plain-error));
+  }
+}
+
+@mixin liste-deroulante-focus {
+  outline: $liste-deroulante-barre solid $liste-deroulante-couleur-focus;
+  outline-offset: $liste-deroulante-barre;
+}
+
+@mixin liste-deroulante-centre-verticalement {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@mixin liste-deroulante-icone($url, $couleur: var(--text-title-grey)) {
+  width: $liste-deroulante-taille-icone;
+  height: $liste-deroulante-taille-icone;
+  background-color: $couleur;
+  mask: url($url) center / contain no-repeat;
+}
+
+@mixin liste-deroulante-option {
+  position: relative;
+  padding-left: $liste-deroulante-retrait-option;
+}
+
+@mixin liste-deroulante-option-survolee {
+  background-color: var(--background-overlap-grey-hover);
+  color: $couleur-texte;
+}
+
+@mixin liste-deroulante-coche {
+  content: "";
+  left: $liste-deroulante-position-coche;
+
+  @include liste-deroulante-centre-verticalement;
+  @include liste-deroulante-icone("/dsfr/icons/system/check-line.svg", var(--text-active-blue-france));
+}
+
+@mixin liste-deroulante-croix {
+  cursor: pointer;
+  font-size: 0;
+
+  @include liste-deroulante-icone("/dsfr/icons/system/close-line.svg");
+}

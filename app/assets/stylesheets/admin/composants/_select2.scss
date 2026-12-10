@@ -1,25 +1,112 @@
 .select2.select2-container--default {
-  .select2-selection { 
-    padding-top: 0;
-    padding-bottom: 0;
+  .select2-selection {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-left: 0;
     width: 100%;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0;
   }
 
   .select2-selection__rendered {
     width: 100%;
-    padding-left: 1rem;
+    padding-left: $dsfr-spacing-4v;
   }
 
-  .select2-selection--single .select2-selection__arrow {
-    top: auto;
+  .select2-selection--single {
+    .select2-selection__rendered {
+      padding-right: $liste-deroulante-position-croix + $liste-deroulante-taille-icone + $dsfr-spacing-1v;
+    }
+
+    .select2-selection__arrow {
+      right: $liste-deroulante-position-icone;
+      transition: transform 0.3s;
+
+      @include liste-deroulante-centre-verticalement;
+      @include liste-deroulante-icone("/dsfr/icons/arrows/arrow-down-s-line.svg");
+
+      b {
+        display: none;
+      }
+    }
+
+    .select2-selection__clear {
+      right: $liste-deroulante-position-croix;
+      margin: 0;
+
+      @include liste-deroulante-centre-verticalement;
+      @include liste-deroulante-croix;
+    }
+  }
+
+  &.select2-container--open .select2-selection--single .select2-selection__arrow {
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  &.select2-container--disabled .select2-selection--single .select2-selection__arrow {
+    background-color: var(--text-disabled-grey);
   }
 }
 
 select.opco-select + .select2 .select2-selection__rendered {
   flex-direction: row;
   justify-content: flex-start;
+}
+
+.select2-container--default .select2-selection--single,
+.select2-container--default .select2-selection--single:focus {
+  @include liste-deroulante-barre($liste-deroulante-couleur-barre);
+  @include liste-deroulante-etats;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single {
+  @include liste-deroulante-barre(var(--border-disabled-grey));
+}
+
+.select2-container--default .select2-results__option {
+  @include liste-deroulante-option;
+
+  &[aria-selected="true"]:not(.select2-results__option--highlighted) {
+    background-color: transparent;
+  }
+
+  &[aria-selected="true"]::before {
+    @include liste-deroulante-coche;
+  }
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  @include liste-deroulante-option-survolee;
+}
+
+.select2-container--default .select2-search--dropdown {
+  position: relative;
+  padding: $dsfr-spacing-4v;
+
+  &::after {
+    content: "";
+    right: $dsfr-spacing-4v + $liste-deroulante-position-icone;
+    pointer-events: none;
+
+    @include liste-deroulante-centre-verticalement;
+    @include liste-deroulante-icone("/dsfr/icons/system/search-line.svg");
+  }
+
+  .select2-search__field {
+    height: $dsfr-height-md;
+    padding: $dsfr-spacing-2v ($liste-deroulante-position-icone * 2 + $liste-deroulante-taille-icone) $dsfr-spacing-2v $dsfr-spacing-4v;
+    border: 0;
+    color: var(--text-default-grey);
+
+    @include liste-deroulante-champ;
+
+    &:focus {
+      @include liste-deroulante-focus;
+    }
+  }
+}
+
+.select2-container--default .select2-dropdown {
+  border-color: $liste-deroulante-couleur-bordure-liste;
 }

@@ -16,7 +16,8 @@ class AnonymisationBeneficiairesJob < ApplicationJob
       .with_deleted
       .select("beneficiaires.*")
       .where(anonymise_le: nil)
-      .joins(:evaluations).group("beneficiaires.id").having(
+      .joins("INNER JOIN evaluations ON evaluations.beneficiaire_id = beneficiaires.id")
+      .group("beneficiaires.id").having(
         "MAX(evaluations.created_at) < ?", ANNEES_CONSERVEES.years.ago
       )
   end

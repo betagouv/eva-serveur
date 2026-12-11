@@ -6,3 +6,10 @@ fr:
         option_2: Modifier
         option_3: Supprimer
         option_suppression: "Voulez-vous supprimer ?"
+      filtres_liste:
+        tags:
+          recherche: "Barre de recherche : %{valeur}"
+          filtre_recherche: "Filtre recherche : %{valeur}"
+          filtre_cases: "Filtre cases : %{valeur}"
+          depuis: "Depuis le %{valeur}"
+          avant: "Jusqu’au %{valeur}"

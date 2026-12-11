@@ -160,10 +160,12 @@ describe 'Admin - Evaluation eva', type: :feature do
     describe "barre de filtres" do
       let(:responsable) { create :compte, structure: mon_compte.structure, prenom: "Andrée" }
       let!(:laure) do
-        create :evaluation, :eva, campagne: ma_campagne, created_at: Date.new(2025, 3, 1)
+        create :evaluation, :eva, campagne: ma_campagne, created_at: Date.new(2025, 3, 1),
+                                  debutee_le: Date.new(2025, 3, 1)
       end
       let!(:andre) do
         create :evaluation, :eva, campagne: ma_campagne, created_at: Date.new(2024, 3, 1),
+                                  debutee_le: Date.new(2024, 3, 1),
                                   responsable_suivi: responsable
       end
 
@@ -197,8 +199,8 @@ describe 'Admin - Evaluation eva', type: :feature do
         expect(page).not_to have_content(andre.beneficiaire.code_beneficiaire)
       end
 
-      it "filtre par période de création à partir d'une seule date" do
-        visit admin_evaluations_eva_path(q: { created_at_gteq: "2025-01-01" })
+      it "filtre par période de début à partir d'une seule date" do
+        visit admin_evaluations_eva_path(q: { debutee_le_gteq: "2025-01-01" })
 
         expect(page).to have_content(laure.beneficiaire.code_beneficiaire)
         expect(page).not_to have_content(andre.beneficiaire.code_beneficiaire)
@@ -214,7 +216,7 @@ describe 'Admin - Evaluation eva', type: :feature do
 
       it "retire un filtre au clic sur son tag en gardant le tri et la case Illettrisme" do
         visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id,
-                                              created_at_gteq: "2025-01-01" },
+                                              debutee_le_gteq: "2025-01-01" },
                                          order: "debutee_le_asc", scope: "illettrisme_potentiel")
 
         find(".fr-tag", text: tag(:depuis, "01/01/2025")).click

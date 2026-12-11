@@ -26,20 +26,10 @@
                                                        libelle_champ: t(".rechercher_campagne"),
                                                        cle: "campagne_id_eq" %>
 
-    <div class="filtres-liste__filtre">
-      <%= render "admin/filtres_liste/bouton_filtre", libelle: t(".periode"), menu: "filtre-periode" %>
-      <div class="fr-collapse filtres-liste__menu" id="filtre-periode">
-        <% { created_at_gteq: "admin.date_depuis",
-             created_at_lteq: "admin.date_jusqua" }.each_with_index do |(cle, libelle), index| %>
-          <div class="fr-input-group <%= index.zero? ? "fr-mb-3v" : "fr-mb-0" %>">
-            <label class="fr-label" for="q_<%= cle %>">
-              <%= t(libelle) %>
-            </label>
-            <%= date_field_tag "q[#{cle}]", q[cle], id: "q_#{cle}", class: "fr-input" %>
-          </div>
-        <% end %>
-      </div>
-    </div>
+    <%= render "admin/filtres_liste/filtre_periode", libelle: t(".periode"),
+                                                     libelle_depuis: t("admin.date_depuis"),
+                                                     libelle_avant: t("admin.date_jusqua"),
+                                                     attribut_date: :debutee_le %>
 
     <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".responsable"), menu: "filtre-responsable",
                                                        url: admin_comptes_path(format: :json),

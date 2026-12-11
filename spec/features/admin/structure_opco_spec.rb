@@ -20,7 +20,9 @@ describe 'Admin - Structure Operateur de competence' do
         visit admin_structures_opcos_path
 
         expect(page).not_to have_css("#filters_sidebar_section")
-        expect(page).to have_css("#structures-filtres + .fr-table")
+        expect(page).to have_css(
+          "#structures-filtres + [data-filtres-liste-zone=resultats] > .fr-table"
+        )
         expect(page).to have_button(I18n.t("admin.structures.filtres.region"))
         expect(page).to have_button(I18n.t("admin.structures.filtres.periode"))
         expect(page).not_to have_button(I18n.t("admin.structures.filtres.usage"))

@@ -220,5 +220,5 @@ test("cherche dans les options fournies, sans tenir compte des accents ni de la 
 test("applique l'option choisie", () => {
   typeStructure().onConfirm({ id: "mission_locale", libelle: "Mission locale" });
 
-  expect(soumissions[0].get("q[type_structure_eq]")).toBe("mission_locale");
+  expect(parametresDemandes().get("q[type_structure_eq]")).toBe("mission_locale");
 });

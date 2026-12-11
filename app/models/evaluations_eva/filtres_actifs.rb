@@ -13,8 +13,8 @@ module EvaluationsEva
                relation: structures, attribut: :nom },
              { type: :relation, cle: "campagne_id_eq", tag: :campagne,
                relation: campagnes, attribut: :libelle },
-             { type: :date, cle: "created_at_gteq", tag: :depuis },
-             { type: :date, cle: "created_at_lteq", tag: :avant },
+             { type: :date, cle: "debutee_le_gteq", tag: :depuis },
+             { type: :date, cle: "debutee_le_lteq", tag: :avant },
              { type: :relation, cle: "responsable_suivi_id_eq", tag: :responsable,
                relation: responsables, attribut: :display_name },
              { type: :liste, cle: "statut_suivi_in", tag: :suivi, traduction: "statut_suivi" }

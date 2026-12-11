@@ -18,7 +18,9 @@ describe 'Admin - Structure administrative', type: :feature do
 
       it "remplace le panneau latéral par la barre de filtres, création à droite du titre" do
         expect(page).not_to have_css("#filters_sidebar_section")
-        expect(page).to have_css("#structures-filtres + .fr-table")
+        expect(page).to have_css(
+          "#structures-filtres + [data-filtres-liste-zone=resultats] > .fr-table"
+        )
         %w[usage region periode].each do |filtre|
           expect(page).to have_button(I18n.t("admin.structures.filtres.#{filtre}"))
         end

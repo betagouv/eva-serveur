@@ -1,4 +1,6 @@
 <%= render "admin/structures/filtres", chemin: ->(parametres) { admin_structures_opcos_path(parametres) },
                                      regions: StructureOpco.accessible_by(current_ability).regions,
                                      filtre_usage: false %>
-<%= render "tableau" %>
+<div data-filtres-liste-zone="resultats">
+  <%= render "tableau" %>
+</div>

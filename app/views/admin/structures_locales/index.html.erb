@@ -2,4 +2,6 @@
 <%= render "admin/structures/filtres", chemin: ->(parametres) { admin_structures_locales_path(parametres) },
                                      regions: StructureLocale.accessible_by(current_ability).regions,
                                      filtre_type_structure: true %>
-<%= render "tableau" %>
+<div data-filtres-liste-zone="resultats">
+  <%= render "tableau" %>
+</div>

@@ -13,7 +13,9 @@ describe 'Admin - Structure locale', type: :feature do
 
       it "remplace le panneau latéral par la barre de filtres au-dessus du tableau" do
         expect(page).not_to have_css("#sidebar")
-        expect(page).to have_css("#structures-filtres + .fr-table")
+        expect(page).to have_css(
+          "#structures-filtres + [data-filtres-liste-zone=resultats] > .fr-table"
+        )
         %w[type_structure usage region periode].each do |filtre|
           expect(page).to have_css("button.fr-btn--tertiary",
                                    text: I18n.t("admin.structures.filtres.#{filtre}"))

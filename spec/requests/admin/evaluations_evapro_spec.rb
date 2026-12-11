@@ -68,6 +68,16 @@ describe "Admin Évaluations EvaPro", type: :request do
       )
     end
 
+    it "propose l'export xls sous le tableau, avec les filtres appliqués" do
+      get admin_evaluations_evapro_path(q: { beneficiaire_nom_contient: "lea" })
+
+      pied = Nokogiri::HTML(response.body).at_css(".fr-table__footer")
+      lien = pied.at_css("a", text: I18n.t("active_admin.action_items.telechargement_xls.libelle"))
+      expect(lien["href"]).to eq admin_evaluations_evapro_path(
+        format: :xls, q: { beneficiaire_nom_contient: "lea" }
+      )
+    end
+
     context "quand le compte n'est ni ANLCI ni rattaché à une structure administrative" do
       let(:compte) { create :compte_admin, structure: structure }
 

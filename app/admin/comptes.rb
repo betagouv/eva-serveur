@@ -34,7 +34,7 @@ ActiveAdmin.register Compte do
 
   def filtrer_par_activation_structure(statut_activation)
     scope statut_activation, if: -> { can?(:manage, Compte) } do |scope|
-      scope.where(structure: Structure.send(statut_activation))
+      scope.where(structure_id: statuts_activite.ids(statut_activation))
     end
   end
 
@@ -127,6 +127,10 @@ ActiveAdmin.register Compte do
                         :update_without_password
       end
       object.send(update_method, *attributes)
+    end
+
+    def statuts_activite
+      @statuts_activite ||= Structures::StatutsActivite.new
     end
 
     def options_statistiques

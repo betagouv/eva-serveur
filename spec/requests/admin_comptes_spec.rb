@@ -26,5 +26,18 @@ describe "Admin Comptes", type: :request do
       expect(response.body).to include("#{libelle} (0)")
       expect(response.body).to match(/value="actives"[^>]*checked/)
     end
+
+    it "ne calcule qu'une fois l'activité des structures pour les statistiques" do
+      requetes = []
+      abonnement = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, donnees|
+        requetes << donnees[:sql] if donnees[:sql].include?("COUNT(evaluations.id)")
+      end
+
+      get admin_comptes_path(scope: "actives")
+
+      expect(requetes.size).to eq 1
+    ensure
+      ActiveSupport::Notifications.unsubscribe(abonnement)
+    end
   end
 end

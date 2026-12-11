@@ -19,6 +19,12 @@ class Beneficiaire < ApplicationRecord
     Beneficiaires::StatutSuivi.filtre_par_statuts(all, statuts.flatten)
   }
 
+  scope :nom_contient, lambda { |terme|
+    motif = "%#{sanitize_sql_like(terme.to_s)}%"
+    where("REPLACE(unaccent(beneficiaires.nom), '-', ' ') " \
+          "ILIKE REPLACE(unaccent(:motif), '-', ' ')", motif: motif)
+  }
+
   scope :nom_ou_code_contient, lambda { |terme|
     motif = "%#{sanitize_sql_like(terme.to_s)}%"
     where("REPLACE(unaccent(beneficiaires.nom), '-', ' ') " \

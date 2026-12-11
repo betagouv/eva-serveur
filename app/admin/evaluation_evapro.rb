@@ -9,25 +9,7 @@ ActiveAdmin.register EvaluationEvapro do
 
   config.sort_order = "created_at_desc"
 
-  filter :beneficiaire_id,
-         label: I18n.t("admin.evaluations_evapro.tableau.colonne_par"),
-         as: :search_select_filter,
-         url: proc { admin_beneficiaires_path },
-         fields: %i[nom],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "nom_asc"
-  filter :campagne_compte_structure_id,
-         as: :search_select_filter,
-         url: proc { admin_structures_locales_path },
-         fields: %i[nom code_postal],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "nom_asc",
-         label: proc { StructureLocale.model_name.human },
-         method_model: StructureLocale,
-         if: proc { current_compte.anlci? || current_compte.administratif? }
-  filter :debutee_le
+  config.filters = false
 
   show do
     params[:parties_selectionnees] =
@@ -119,7 +101,8 @@ ActiveAdmin.register EvaluationEvapro do
                   :statistiques,
                   :syntheses_evapro_par_evaluation_id, :taux_risque_pour_xls,
                   :recommandation_risque_pour_xls,
-                  :impact_evapro_pour_xls, :score_cout_pour_xls
+                  :impact_evapro_pour_xls, :score_cout_pour_xls,
+                  :filtres_actifs, :structure_filtree, :filtre_structure?
 
     before_action :remplir_syntheses_evapro_pour_index, only: :index
 
@@ -154,7 +137,35 @@ ActiveAdmin.register EvaluationEvapro do
       @syntheses_evapro_par_evaluation_id ||= SynthesesEvaproPourIndex.pour(collection)
     end
 
+    def filtres_actifs
+      @filtres_actifs ||= FiltresListe::FiltresActifs.new(
+        params[:q]&.to_unsafe_h, cles_tags: "admin.evaluations_evapro.filtres.tags",
+                                 definitions: [
+                                   { type: :recherche, cle: "beneficiaire_nom_contient",
+                                     tag: :recherche },
+                                   { type: :relation, cle: "campagne_compte_structure_id_eq",
+                                     tag: :structure, relation: structures_filtrables,
+                                     attribut: :nom },
+                                   { type: :date, cle: "debutee_le_gteq", tag: :depuis },
+                                   { type: :date, cle: "debutee_le_lteq", tag: :avant }
+                                 ]
+      ).filtres
+    end
+
+    def structure_filtree
+      id = params.dig(:q, :campagne_compte_structure_id_eq)
+      @structure_filtree ||= structures_filtrables.find_by(id: id) if id.present?
+    end
+
+    def filtre_structure?
+      current_compte.anlci? || current_compte.administratif?
+    end
+
     private
+
+    def structures_filtrables
+      filtre_structure? ? StructureLocale.accessible_by(current_ability) : StructureLocale.none
+    end
 
     def genere_pdf(template:, titre:, locals:)
       html_content = String.new(render_to_string(

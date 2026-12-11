@@ -37,12 +37,6 @@ fr:
           legende_info: "Évaluations contenant un diagnostic de difficultés en compétences de base"
           nom: Nom
           date: Date
-        campagnes:
-          titre: Vos campagnes
-          action: Gérer mes campagnes
-          entete-libelle: Libellé
-          entete-code: Code campagne
-          entete-url: URL
       eva_pro:
         bloc_questionnaires_entreprise:
           titre: Vos questionnaires

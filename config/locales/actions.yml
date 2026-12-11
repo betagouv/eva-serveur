@@ -4,7 +4,6 @@ fr:
       label: "ouvrir le menu des actions"
   actions:
     copier_url: "Copier l'URL"
-    copier_url_de: "Copier l'URL de %{libelle}"
     copier_code: "Copier le code"
     copie: "Copié !"
     aucune_action_autorisee: "Aucune action autorisée"

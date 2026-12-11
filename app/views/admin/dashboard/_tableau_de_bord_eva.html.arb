@@ -68,12 +68,6 @@ if actualites.present? && (prise_en_main.terminee?)
   end
 end
 
-if campagnes.present?
-  columns do
-    render partial: "admin/dashboard/eva/campagnes", locals: { campagnes: campagnes }
-  end
-end
-
 if !current_compte.cgu_acceptees?
   render "modal_confirmation_cgu"
 elsif comptes_en_attente.present? && can?(:autoriser, Compte)

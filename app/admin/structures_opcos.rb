@@ -1,13 +1,12 @@
 ActiveAdmin.register StructureOpco do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.structures.titre.nouvelle"
 
   config.sort_order = "created_at_desc"
 
   permit_params :nom, :siret, :opco_id
 
-  filter :nom, filters: [ :contains_unaccent, :eq ]
-  filter :siret
-  filter :created_at
+  config.filters = false
 
   show do
     render partial: "admin/structures/show", locals: { structure: resource }

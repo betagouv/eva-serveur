@@ -9,6 +9,25 @@ fr:
         nombre_structures:
           one: "1 structure"
           other: "%{count} structures"
+      titre:
+        nouvelle: Créer une structure
+      filtres:
+        rechercher: Rechercher une structure
+        lancer_recherche: Rechercher
+        type_structure: Type de structure
+        rechercher_type_structure: Rechercher un type de structure
+        usage: Usage
+        region: Région
+        periode: Période
+        creee_depuis: Créée depuis le
+        creee_avant: Créée avant le
+        tags:
+          recherche: "Recherche : %{valeur}"
+          type_structure: "Type de structure : %{valeur}"
+          usage: "Usage : %{valeur}"
+          region: "Région : %{valeur}"
+          depuis: "Créée depuis le %{valeur}"
+          avant: "Créée avant le %{valeur}"
       show:
         introduction: |
           Ici vous pouvez gérer votre structure et vos collègues ayant accès à eva.

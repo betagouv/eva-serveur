@@ -881,4 +881,15 @@ describe Structure, type: :model do
       end
     end
   end
+
+  describe ".regions" do
+    it "liste les régions renseignées, sans doublon et dans l'ordre alphabétique" do
+      create(:structure_locale).update_columns(region: "Normandie")
+      create(:structure_locale).update_columns(region: "Bretagne")
+      create(:structure_locale).update_columns(region: "Bretagne")
+      create(:structure_locale).update_columns(region: nil)
+
+      expect(StructureLocale.regions).to eq [ "Bretagne", "Normandie" ]
+    end
+  end
 end

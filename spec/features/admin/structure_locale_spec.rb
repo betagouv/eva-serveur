@@ -11,36 +11,119 @@ describe 'Admin - Structure locale', type: :feature do
 
       it { expect(page).to have_content 'Ma structure' }
 
-      describe 'filtre par siret' do
-        let!(:structure_avec_siret) {
-          create :structure_locale, nom: 'Structure SIRET', siret: '85170326400024'
-        }
-        let!(:autre_structure) { create :structure_locale, nom: 'Autre structure' }
-
-        it 'trouve une structure en saisissant le siret avec des espaces' do
-          fill_in 'q[siret_cont]', with: '851 703 264 00024'
-          click_on 'Filtrer'
-
-          expect(page).to have_content 'Structure SIRET'
-          expect(page).not_to have_content 'Autre structure'
+      it "remplace le panneau latéral par la barre de filtres au-dessus du tableau" do
+        expect(page).not_to have_css("#sidebar")
+        expect(page).to have_css("#structures-filtres + .fr-table")
+        %w[type_structure usage region periode].each do |filtre|
+          expect(page).to have_css("button.fr-btn--tertiary",
+                                   text: I18n.t("admin.structures.filtres.#{filtre}"))
         end
       end
 
-      describe 'filtre par usage' do
-        let!(:structure_evapro) {
-          create :structure_locale, nom: 'Structure Eva Pro', usage: AvecUsage::USAGE_EVAPRO
-        }
-        let!(:structure_beneficiaires) {
-          create :structure_locale, nom: 'Structure bénéficiaires',
+      it "cherche le type de structure dans une liste déroulante" do
+        within("#filtre-type-structure") do
+          libelle = I18n.t("admin.structures.filtres.rechercher_type_structure")
+          expect(page).to have_css("label[for='filtre-type-structure-recherche']",
+                                   text: libelle, visible: :all)
+          options = JSON.parse(find("[data-filtre-recherche]", visible: :all)["data-options"])
+          expect(options).to include(
+            { "id" => "GRETA",
+              "libelle" => I18n.t("activerecord.attributes.structure.type_structure.GRETA") }
+          )
+          expect(page).to have_field("q[type_structure_eq]", type: :hidden)
+        end
+      end
+
+      it "propose l'export xls et les statistiques sous le tableau, avec les filtres" do
+        visit admin_structures_locales_path(q: { usage_in: [ AvecUsage::USAGE_EVA ] })
+
+        within("#structures-component .fr-table__footer--end") do
+          expect(page).to have_link(I18n.t("active_admin.action_items.telechargement_xls.libelle"),
+                                    href: /\.xls\?.*usage_in/)
+          expect(page).to have_link(I18n.t("active_admin.resource.index.stats"))
+        end
+      end
+
+      it "place le bouton de création à droite du titre" do
+        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary.fr-btn--sm",
+                                 text: I18n.t("admin.structures.titre.nouvelle"))
+        expect(page).to have_css("#structures thead th", text: "Code postal")
+        click_link I18n.t("admin.structures.titre.nouvelle")
+        expect(page).to have_current_path(new_admin_structure_locale_path)
+      end
+
+      describe "barre de filtres" do
+        let!(:mission_locale) do
+          create :structure_locale, nom: "Mission locale Épinal", type_structure: "mission_locale",
                                     usage: AvecUsage::USAGE_EVA
-        }
+        end
+        let!(:greta) do
+          create :structure_locale, nom: "GRETA Rennes", type_structure: "GRETA",
+                                    usage: AvecUsage::USAGE_EVAPRO
+        end
 
-        it 'ne liste que les structures ayant cet usage' do
-          select I18n.t('activerecord.attributes.structure.usage.evapro'), from: 'q[usage_eq]'
-          click_on 'Filtrer'
+        before do
+          structure.update_columns(usage: AvecUsage::USAGE_EVAPRO, type_structure: "SMA",
+                                   region: "Normandie", created_at: Date.new(2023, 1, 1))
+          mission_locale.update_columns(region: "Grand Est", created_at: Date.new(2025, 3, 1))
+          greta.update_columns(region: "Bretagne", created_at: Date.new(2024, 6, 1))
+          visit admin_structures_locales_path
+        end
 
-          expect(page).to have_content 'Structure Eva Pro'
-          expect(page).not_to have_content 'Structure bénéficiaires'
+        it "recherche par nom, sans tenir compte des accents" do
+          fill_in I18n.t("admin.structures.filtres.rechercher"), with: "epinal"
+          click_button I18n.t("admin.structures.filtres.lancer_recherche")
+
+          expect(page).to have_content "Mission locale Épinal"
+          expect(page).not_to have_content "GRETA Rennes"
+          expect(page).to have_content I18n.t("admin.structures.liste.nombre_structures", count: 1)
+        end
+
+        it "filtre par type de structure, usage, région et période" do
+          {
+            { type_structure_eq: "GRETA" } => "GRETA Rennes",
+            { usage_in: [ AvecUsage::USAGE_EVA ] } => "Mission locale Épinal",
+            { region_in: [ "Grand Est" ] } => "Mission locale Épinal",
+            { created_at_gteq: "2024-01-01", created_at_lteq: "2024-12-31" } => "GRETA Rennes"
+          }.each do |q, attendue|
+            visit admin_structures_locales_path(q: q)
+
+            expect(page).to have_content attendue
+            autres = [ "Mission locale Épinal", "GRETA Rennes", "Ma structure" ] - [ attendue ]
+            autres.each { expect(page).not_to have_css("#structures a", text: it) }
+          end
+        end
+
+        it "cumule les filtres et affiche un message sans résultat" do
+          visit admin_structures_locales_path(q: { usage_in: [ AvecUsage::USAGE_EVA ],
+                                                   region_in: [ "Bretagne" ] })
+
+          expect(page).to have_content I18n.t("components.tableau.aucun_resultat")
+        end
+
+        it "garde les filtres après un tri" do
+          visit admin_structures_locales_path(q: { usage_in: [ AvecUsage::USAGE_EVAPRO ] })
+          within("#structures th", text: StructureLocale.human_attribute_name(:nom)) { click_link }
+
+          expect(page).to have_current_path(/usage_in/)
+          expect(page).to have_content "GRETA Rennes"
+          expect(page).not_to have_content "Mission locale Épinal"
+        end
+
+        it "affiche les filtres en tags et les réinitialise" do
+          visit admin_structures_locales_path(q: { region_in: [ "Grand Est" ] })
+          expect(page).to have_css(".fr-tag", text: I18n.t("admin.structures.filtres.tags.region",
+                                                           valeur: "Grand Est"))
+
+          click_link I18n.t("admin.filtres_liste.reinitialiser")
+
+          expect(page).to have_content "GRETA Rennes"
+          expect(page).not_to have_css(".fr-tag")
+        end
+
+        it "propose les régions des structures locales" do
+          expect(page).to have_field("Grand Est", type: :checkbox, visible: :all)
+          expect(page).to have_field("Bretagne", type: :checkbox, visible: :all)
         end
       end
 
@@ -386,14 +469,14 @@ describe 'Admin - Structure locale', type: :feature do
         create :compte_charge_mission_regionale, structure: structure
       end
 
-      it { expect(page).to have_select 'q[usage_eq]' }
+      it { expect(page).to have_button I18n.t("admin.structures.filtres.usage") }
       it { expect(page).to have_css 'th', text: entete_usage }
     end
 
     context "en tant qu'admin d'une structure" do
       let(:compte) { create :compte_admin, structure: structure }
 
-      it { expect(page).not_to have_select 'q[usage_eq]' }
+      it { expect(page).not_to have_button I18n.t("admin.structures.filtres.usage") }
       it { expect(page).not_to have_css 'th', text: entete_usage }
     end
   end

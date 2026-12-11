@@ -3,6 +3,7 @@ module Structures
   # des évaluations de chaque structure ne sont calculés qu'une fois pour tous les statuts.
   class StatutsActivite
     STATUTS_SELON_EVALUATIONS = %i[non_activees actives inactives abandonnistes].freeze
+    STATUTS = [ :sans_campagne, :pas_vraiment_utilisatrices, *STATUTS_SELON_EVALUATIONS ].freeze
 
     def initialize
       @ids = {}

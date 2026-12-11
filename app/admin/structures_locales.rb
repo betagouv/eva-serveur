@@ -16,15 +16,7 @@ ActiveAdmin.register StructureLocale do
 
   config.filters = false
 
-  scope :all, default: true, if: -> { params[:stats] }
-  scope :sans_campagne, if: -> { params[:stats] }
-  scope :pas_vraiment_utilisatrices, if: -> { params[:stats] }
-  scope :non_activees, if: -> { params[:stats] }
-  scope :actives, if: -> { params[:stats] }
-  scope :inactives, if: -> { params[:stats] }
-  scope :abandonnistes, if: -> { params[:stats] }
-
-  sidebar :aide_filtres, only: :index, if: -> { params[:stats] }
+  filtre_statistiques_structures
 
   index download_links: %i[xls json]
 

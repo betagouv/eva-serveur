@@ -16,25 +16,60 @@ describe "Admin Structures", type: :request do
       expect(response.body).to include('id="structures-component"')
       expect(response.body).to include('id="structures-filtres"')
     end
+
+    it "propose aux superadmins des #{liste} le filtre Statistiques, avec les compteurs" do
+      get public_send(chemin, scope: "actives")
+
+      expect(response.body).to include('id="filtre-statistiques"')
+      %w[all sans_campagne pas_vraiment_utilisatrices non_activees actives inactives
+         abandonnistes].each do |statut|
+        expect(response.body).to include(I18n.t("admin.structures.filtres.statistiques.#{statut}"))
+      end
+      libelle = I18n.t("admin.structures.filtres.statistiques.actives")
+      expect(response.body).to include("#{libelle} (0)")
+      expect(response.body).to match(/value="actives"[^>]*checked/)
+      expect(response.body).not_to include('class="table_tools"')
+    end
+
+    it "sélectionne Tout par défaut dans le filtre Statistiques des #{liste}" do
+      get public_send(chemin)
+
+      expect(response.body).to match(/value="all"[^>]*checked/)
+    end
+
+    it "n'affiche pas le filtre Statistiques des #{liste} hors superadmin" do
+      sign_in create(:compte_admin, structure: create(:structure_locale))
+
+      get public_send(chemin)
+
+      expect(response.body).not_to include('id="filtre-statistiques"')
+    end
   end
 
-  it "garde les scopes du mode statistiques des structures locales" do
-    get admin_structures_locales_path(stats: true)
+  it "filtre les structures locales selon leurs statistiques" do
+    sans_campagne = create :structure_locale, nom: "Structure sans campagne"
+    avec_campagne = create :structure_locale, nom: "Structure avec campagne"
+    create :campagne, compte: create(:compte_admin, structure: avec_campagne)
 
-    expect(response.body).to include('class="scopes')
-    expect(response.body).to include("scope=actives")
+    get admin_structures_locales_path(scope: "sans_campagne")
+
+    expect(response.body).to include(sans_campagne.nom)
+    expect(response.body).not_to include(avec_campagne.nom)
   end
 
-  it "garde le mode statistiques en filtrant les structures locales" do
-    get admin_structures_locales_path(stats: true, scope: "actives")
+  it "ne calcule qu'une fois l'activité des structures pour les statistiques" do
+    requetes = []
+    abonnement = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, donnees|
+      sql = donnees[:sql]
+      if sql.include?("COUNT(evaluations.id)") && !sql.include?("AS nombre_evaluations")
+        requetes << sql
+      end
+    end
 
-    expect(response.body).to include('name="stats"')
-    expect(response.body).to include('name="scope"')
-  end
+    get admin_structures_locales_path(scope: "actives")
 
-  it "n'affiche pas les scopes des statistiques hors du mode statistiques" do
-    get admin_structures_locales_path
-
-    expect(response.body).not_to include('class="table_tools"')
+    expect(requetes.size).to eq 1
+  ensure
+    ActiveSupport::Notifications.unsubscribe(abonnement)
   end
 end

@@ -16,7 +16,7 @@ describe 'Admin - Structure locale', type: :feature do
         expect(page).to have_css(
           "#structures-filtres + [data-filtres-liste-zone=resultats] > .fr-table"
         )
-        %w[type_structure usage region periode].each do |filtre|
+        %w[type_structure usage region periode statistiques.libelle].each do |filtre|
           expect(page).to have_css("button.fr-btn--tertiary",
                                    text: I18n.t("admin.structures.filtres.#{filtre}"))
         end
@@ -36,13 +36,12 @@ describe 'Admin - Structure locale', type: :feature do
         end
       end
 
-      it "propose l'export xls et les statistiques sous le tableau, avec les filtres" do
+      it "propose l'export xls sous le tableau, avec les filtres" do
         visit admin_structures_locales_path(q: { usage_in: [ AvecUsage::USAGE_EVA ] })
 
         within("#structures-component .fr-table__footer--end") do
           expect(page).to have_link(I18n.t("active_admin.action_items.telechargement_xls.libelle"),
                                     href: /\.xls\?.*usage_in/)
-          expect(page).to have_link(I18n.t("active_admin.resource.index.stats"))
         end
       end
 

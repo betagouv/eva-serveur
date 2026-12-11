@@ -30,6 +30,37 @@ module ActiveAdmin
         end
       end
 
+      # Filtre Statistiques des listes de structures, réservé au superadmin : chaque statut
+      # d'activité est un scope ActiveAdmin, choisi par les boutons radio de la barre de filtres.
+      def filtre_statistiques_structures
+        superadmin = -> { current_compte.superadmin? }
+        scope :all, default: true, if: superadmin
+        Structures::StatutsActivite::STATUTS.each do |statut|
+          scope statut, if: superadmin do |structures|
+            structures.where(id: statuts_activite.ids(statut))
+          end
+        end
+        controleur_statistiques_structures
+      end
+
+      def controleur_statistiques_structures
+        controller do
+          helper_method :options_statistiques
+
+          def statuts_activite
+            @statuts_activite ||= Structures::StatutsActivite.new
+          end
+
+          def options_statistiques
+            active_admin_config.scopes.map do |scope|
+              libelle = I18n.t("admin.structures.filtres.statistiques.#{scope.id}")
+              nombre = scope_chain(scope, collection_before_scope).unscope(:select, :group).count
+              [ "#{libelle} (#{nombre})", scope.id ]
+            end
+          end
+        end
+      end
+
       # Le bouton de création quitte l'encart de gestion de la barre latérale pour la droite
       # du titre de la liste, en bouton primaire.
       def bouton_nouveau_dans_titre(cle_libelle)

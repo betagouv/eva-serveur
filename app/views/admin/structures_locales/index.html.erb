@@ -1,4 +1,3 @@
-<%= render "admin/scopes" if params[:stats] %>
 <%= render "admin/structures/filtres", chemin: ->(parametres) { admin_structures_locales_path(parametres) },
                                      regions: StructureLocale.accessible_by(current_ability).regions,
                                      filtre_type_structure: true %>

@@ -7,6 +7,7 @@ ActiveAdmin.register StructureOpco do
   permit_params :nom, :siret, :opco_id
 
   config.filters = false
+  filtre_statistiques_structures
 
   show do
     render partial: "admin/structures/show", locals: { structure: resource }

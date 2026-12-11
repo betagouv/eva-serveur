@@ -39,19 +39,6 @@
   <% tableau.with_actions_pied do %>
     <ul class="fr-btns-group fr-btns-group--right fr-btns-group--inline-md fr-btns-group--icon-left">
       <li>
-        <% if params[:stats] %>
-          <%= render BoutonDsfrComponent.new(admin_structures_locales_path(request.query_parameters.except("stats", "scope")),
-                                             tag: :a, type: :tertiary, size: :sm) do %>
-            <%= t("active_admin.resource.index.sans_stats") %>
-          <% end %>
-        <% else %>
-          <%= render BoutonDsfrComponent.new(admin_structures_locales_path(request.query_parameters.merge(stats: true)),
-                                             tag: :a, type: :tertiary, size: :sm) do %>
-            <%= t("active_admin.resource.index.stats") %>
-          <% end %>
-        <% end %>
-      </li>
-      <li>
         <%= render BoutonDsfrComponent.new(
               url_for(params: request.query_parameters.except(:format, :commit), format: :xls),
               tag: :telechargement, type: :secondary, size: :sm,

@@ -112,8 +112,6 @@ fr:
       blank_slate_link: Créez en une
     resource:
       index:
-        stats: Afficher les statistiques
-        sans_stats: Masquer les statistiques
         rapport: Rapport
         evenements: Évenements
     sidebars:

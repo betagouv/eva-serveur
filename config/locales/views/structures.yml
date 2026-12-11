@@ -21,6 +21,15 @@ fr:
         periode: Période
         creee_depuis: Créée depuis le
         creee_avant: Créée avant le
+        statistiques:
+          libelle: Statistiques
+          all: Tout
+          sans_campagne: Sans campagne
+          pas_vraiment_utilisatrices: Pas vraiment utilisatrices
+          non_activees: Non activées
+          actives: Actives
+          inactives: Inactives
+          abandonnistes: Abandonnistes
         tags:
           recherche: "Recherche : %{valeur}"
           type_structure: "Type de structure : %{valeur}"

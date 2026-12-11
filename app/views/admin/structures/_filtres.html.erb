@@ -3,7 +3,7 @@
 <div id="structures-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
   <%= form_with url: chemin.call({}), method: :get, local: true,
                 class: "filtres-liste__barre", data: { filtres_liste: true } do %>
-    <% params.slice(:order, :stats, :scope).compact_blank.each do |cle, valeur| %>
+    <% params.slice(:order).compact_blank.each do |cle, valeur| %>
       <%= hidden_field_tag cle, valeur, id: nil %>
     <% end %>
 
@@ -31,9 +31,14 @@
 
     <%= render "admin/filtres_liste/filtre_periode", libelle: t("admin.structures.filtres.periode"),
                                                                libelle_depuis: t("admin.structures.filtres.creee_depuis"), libelle_avant: t("admin.structures.filtres.creee_avant") %>
+    <% if current_compte.superadmin? %>
+      <%= render "admin/filtres_liste/filtre_radio", libelle: t("admin.structures.filtres.statistiques.libelle"),
+                                                     menu: "filtre-statistiques", nom: "scope",
+                                                     options: options_statistiques, choisie: current_scope&.id %>
+    <% end %>
   <% end %>
 
   <%= render "admin/filtres_liste/filtres_actifs",
              filtres: Structures::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres,
-             chemin: chemin, parametres: params.permit(:order, :stats, :scope).to_h.compact_blank %>
+             chemin: chemin, parametres: params.permit(:order, :scope).to_h.compact_blank %>
 </div>

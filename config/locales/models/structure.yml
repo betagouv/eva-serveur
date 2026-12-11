@@ -29,7 +29,7 @@ fr:
         created_at: Créée le
         updated_at: Mise à jour le
         nom: Nom de structure
-        code_postal: Code Postal
+        code_postal: Code postal
         siret: SIRET
         statut_siret: Statut SIRET
         statut_siret_true: vérifié

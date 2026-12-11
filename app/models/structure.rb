@@ -109,6 +109,10 @@ allow_blank: true
     is_a?(StructureOpco)
   end
 
+  def self.regions
+    where.not(region: [ nil, "" ]).distinct.order(:region).pluck(:region)
+  end
+
   def self.ransack_unaccent_attributes
     %w[nom]
   end

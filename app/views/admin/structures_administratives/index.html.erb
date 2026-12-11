@@ -1,1 +1,3 @@
+<%= render "admin/structures/filtres", chemin: ->(parametres) { admin_structures_administratives_path(parametres) },
+                                     regions: StructureAdministrative.accessible_by(current_ability).regions %>
 <%= render "tableau" %>

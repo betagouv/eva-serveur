@@ -1,17 +1,12 @@
 ActiveAdmin.register StructureAdministrative do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.structures.titre.nouvelle"
 
   config.sort_order = "created_at_desc"
 
   permit_params :nom, :parent_id, :siret, :usage
 
-  filter :nom, filters: [ :contains_unaccent, :eq ]
-  filter :siret
-  filter :usage,
-         as: :select,
-         collection: ApplicationController.helpers.collection_usages,
-         if: proc { current_compte.anlci? }
-  filter :created_at
+  config.filters = false
 
   show do
     render partial: "admin/structures/show", locals: { structure: resource }

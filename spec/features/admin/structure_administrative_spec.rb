@@ -16,7 +16,18 @@ describe 'Admin - Structure administrative', type: :feature do
 
       it { expect(page).to have_content 'Ma structure' }
 
-      describe 'filtre par usage' do
+      it "remplace le panneau latéral par la barre de filtres, création à droite du titre" do
+        expect(page).not_to have_css("#filters_sidebar_section")
+        expect(page).to have_css("#structures-filtres + .fr-table")
+        %w[usage region periode].each do |filtre|
+          expect(page).to have_button(I18n.t("admin.structures.filtres.#{filtre}"))
+        end
+        expect(page).not_to have_button(I18n.t("admin.structures.filtres.type_structure"))
+        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary.fr-btn--sm",
+                                 text: I18n.t("admin.structures.titre.nouvelle"))
+      end
+
+      describe 'filtres' do
         let!(:structure_evapro) do
           create :structure_administrative, nom: 'Structure Evapro',
                                             usage: AvecUsage::USAGE_EVAPRO
@@ -25,12 +36,20 @@ describe 'Admin - Structure administrative', type: :feature do
           create :structure_administrative, nom: "Structure bénéficiaires", usage: AvecUsage::USAGE_EVA
         end
 
-        it 'ne liste que les structures ayant cet usage' do
-          select I18n.t('activerecord.attributes.structure.usage.evapro'), from: 'q[usage_eq]'
-          click_on 'Filtrer'
+        it 'recherche par nom' do
+          fill_in I18n.t("admin.structures.filtres.rechercher"), with: "evapro"
+          click_button I18n.t("admin.structures.filtres.lancer_recherche")
 
           expect(page).to have_content 'Structure Evapro'
           expect(page).not_to have_content 'Structure bénéficiaires'
+        end
+
+        it 'ne liste que les structures ayant cet usage' do
+          visit admin_structures_administratives_path(q: { usage_in: [ AvecUsage::USAGE_EVAPRO ] })
+
+          expect(page).to have_content 'Structure Evapro'
+          expect(page).not_to have_content 'Structure bénéficiaires'
+          expect(page).to have_content I18n.t("admin.structures.liste.nombre_structures", count: 1)
         end
       end
 

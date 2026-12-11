@@ -7,6 +7,7 @@ module FiltresListe
   #   { type: :relation, cle:, tag:, relation:, attribut: }
   #   { type: :liste, cle:, tag:, traduction: }  # valeurs multiples, un tag par valeur
   #   { type: :liste, cle:, tag:, relation:, attribut: }  # idem, libellés lus en base
+  #   { type: :liste, cle:, tag: }  # idem, la valeur sert de libellé
   #   { type: :date, cle:, tag: }
   class FiltresActifs
     Filtre = Data.define(:libelle, :q)
@@ -59,8 +60,12 @@ module FiltresListe
         definition[:relation].where(id: valeurs)
                              .to_h { [ it.id.to_s, it.public_send(definition[:attribut]) ] }
       else
-        valeurs.to_h { [ it.to_s, I18n.t("#{definition[:traduction]}.#{it}") ] }
+        valeurs.to_h { [ it.to_s, libelle_traduit_ou_brut(it, definition[:traduction]) ] }
       end
+    end
+
+    def libelle_traduit_ou_brut(valeur, traduction)
+      traduction ? I18n.t("#{traduction}.#{valeur}") : valeur.to_s
     end
 
     def filtre_date(cle, definition)

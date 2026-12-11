@@ -1,0 +1,19 @@
+<%# locals: (libelle:, menu:, cle:, options:) %>
+<% choisies = Array(params.dig(:q, cle)).map(&:to_s) %>
+<div class="filtres-liste__filtre">
+  <%= render "admin/filtres_liste/bouton_filtre", libelle: libelle, menu: menu %>
+  <div class="fr-collapse filtres-liste__menu" id="<%= menu %>">
+    <fieldset class="fr-fieldset fr-mb-0">
+      <legend class="fr-sr-only"><%= libelle %></legend>
+      <% options.each_with_index do |(texte, valeur), index| %>
+        <% id = "#{menu}-#{index}" %>
+        <div class="fr-fieldset__element <%= index == options.size - 1 ? "fr-mb-0" : "fr-mb-2w" %>">
+          <div class="fr-checkbox-group">
+            <%= check_box_tag "q[#{cle}][]", valeur, choisies.include?(valeur.to_s), id: id %>
+            <%= label_tag id, texte, class: "fr-label" %>
+          </div>
+        </div>
+      <% end %>
+    </fieldset>
+  </div>
+</div>

@@ -14,6 +14,25 @@ describe 'Admin - Structure Operateur de competence' do
 
         expect(page).to have_content 'Structure AFDAS'
       end
+
+      it "affiche la barre de filtres au-dessus du tableau et la création à droite du titre" do
+        create :structure_opco, nom: 'Structure OPCO EP'
+        visit admin_structures_opcos_path
+
+        expect(page).not_to have_css("#filters_sidebar_section")
+        expect(page).to have_css("#structures-filtres + .fr-table")
+        expect(page).to have_button(I18n.t("admin.structures.filtres.region"))
+        expect(page).to have_button(I18n.t("admin.structures.filtres.periode"))
+        expect(page).not_to have_button(I18n.t("admin.structures.filtres.usage"))
+        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary.fr-btn--sm",
+                                 text: I18n.t("admin.structures.titre.nouvelle"))
+
+        fill_in I18n.t("admin.structures.filtres.rechercher"), with: "afdas"
+        click_button I18n.t("admin.structures.filtres.lancer_recherche")
+
+        expect(page).to have_content 'Structure AFDAS'
+        expect(page).not_to have_content 'Structure OPCO EP'
+      end
     end
 
     describe "show" do

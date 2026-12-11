@@ -2,6 +2,8 @@ ActiveAdmin.register StructureLocale do
   actions :all
 
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.structures.titre.nouvelle"
+  config.remove_action_item(:telechargement_xls)
 
   config.sort_order = "created_at_desc"
 
@@ -12,20 +14,7 @@ ActiveAdmin.register StructureLocale do
     params
   end
 
-  filter :nom, filters: [ :contains_unaccent, :eq ]
-  filter :type_structure,
-         as: :select,
-         collection: ApplicationController.helpers.collection_types_structures
-  filter :usage,
-         as: :select,
-         collection: ApplicationController.helpers.collection_usages,
-         if: proc { current_compte.anlci? }
-  filter :code_postal
-  filter :siret
-  filter :region,
-         as: :select,
-         collection: proc { Structure.distinct.order(:region).pluck(:region) }
-  filter :created_at
+  config.filters = false
 
   scope :all, default: true, if: -> { params[:stats] }
   scope :sans_campagne, if: -> { params[:stats] }
@@ -34,14 +23,6 @@ ActiveAdmin.register StructureLocale do
   scope :actives, if: -> { params[:stats] }
   scope :inactives, if: -> { params[:stats] }
   scope :abandonnistes, if: -> { params[:stats] }
-
-  action_item :stats, only: :index do
-    if params[:stats]
-      link_to t(".sans_stats"), admin_structures_locales_path
-    else
-      link_to t(".stats"), admin_structures_locales_path(stats: true)
-    end
-  end
 
   sidebar :aide_filtres, only: :index, if: -> { params[:stats] }
 

@@ -16,9 +16,11 @@ describe "Admin Structures", type: :request do
       expect(response.body).to include('id="structures-component"')
       expect(response.body).to include('id="structures-filtres"')
     end
+  end
 
-    it "propose aux superadmins des #{liste} le filtre Statistiques, avec les compteurs" do
-      get public_send(chemin, scope: "actives")
+  describe "filtre Statistiques des structures locales" do
+    it "le propose aux superadmins, avec les compteurs" do
+      get admin_structures_locales_path(scope: "actives")
 
       expect(response.body).to include('id="filtre-statistiques"')
       %w[all sans_campagne pas_vraiment_utilisatrices non_activees actives inactives
@@ -31,16 +33,16 @@ describe "Admin Structures", type: :request do
       expect(response.body).not_to include('class="table_tools"')
     end
 
-    it "sélectionne Tout par défaut dans le filtre Statistiques des #{liste}" do
-      get public_send(chemin)
+    it "sélectionne Tout par défaut" do
+      get admin_structures_locales_path
 
       expect(response.body).to match(/value="all"[^>]*checked/)
     end
 
-    it "n'affiche pas le filtre Statistiques des #{liste} hors superadmin" do
+    it "ne l'affiche pas hors superadmin" do
       sign_in create(:compte_admin, structure: create(:structure_locale))
 
-      get public_send(chemin)
+      get admin_structures_locales_path
 
       expect(response.body).not_to include('id="filtre-statistiques"')
     end

@@ -3,7 +3,7 @@ ActiveAdmin.register EvaluationEvapro do
 
   permit_params :campagne_id, :nom, :beneficiaire_id
 
-  includes :beneficiaire, campagne: [ :parcours_type, compte: [ :structure ] ]
+  includes :beneficiaire, campagne: [ compte: [ :structure ] ]
 
   liste_dsfr
 

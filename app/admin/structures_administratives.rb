@@ -7,7 +7,6 @@ ActiveAdmin.register StructureAdministrative do
   permit_params :nom, :parent_id, :siret, :usage
 
   config.filters = false
-  filtre_statistiques_structures
 
   show do
     render partial: "admin/structures/show", locals: { structure: resource }

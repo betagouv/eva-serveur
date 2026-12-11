@@ -72,6 +72,7 @@ Rails.application.routes.draw do
     get '/ui_kit/input', to: 'ui_kit#input'
     get '/ui_kit/lien', to: 'ui_kit#lien'
     get "/ui_kit/ligne_separation", to: "ui_kit#ligne_separation"
+    get "/ui_kit/filtres_liste", to: "ui_kit#filtres_liste"
     get "/ui_kit/listes_deroulantes", to: "ui_kit#listes_deroulantes"
     get '/ui_kit/menu_actions', to: 'ui_kit#menu_actions'
     get '/ui_kit/mesure_chiffre_cle', to: 'ui_kit#mesure_chiffre_cle'

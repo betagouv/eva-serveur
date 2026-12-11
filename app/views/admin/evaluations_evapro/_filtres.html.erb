@@ -1,0 +1,32 @@
+<% q = params[:q] || {} %>
+<div id="evaluations-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
+  <%= form_with url: admin_evaluations_evapro_path, method: :get, local: true,
+                class: "filtres-liste__barre", data: { filtres_liste: true } do %>
+    <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>
+
+    <div class="filtres-liste__recherche">
+      <%= render BarreRechercheComponent.new(champ: "q[beneficiaire_nom_contient]",
+                                             valeur: q[:beneficiaire_nom_contient],
+                                             libelle: t(".rechercher"),
+                                             libelle_bouton: t(".lancer_recherche")) %>
+    </div>
+
+    <% if filtre_structure? %>
+      <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".structure"), menu: "filtre-structure",
+                                                         url: admin_structures_locales_path(format: :json),
+                                                         champs: "nom_or_code_postal", ordre: "nom_asc",
+                                                         affichage: "display_name", selection: structure_filtree,
+                                                         libelle_champ: t(".rechercher_structure"),
+                                                         cle: "campagne_compte_structure_id_eq" %>
+    <% end %>
+
+    <%= render "admin/filtres_liste/filtre_periode", libelle: t(".periode"),
+                                                     libelle_depuis: t("admin.date_depuis"),
+                                                     libelle_avant: t("admin.date_jusqua"),
+                                                     attribut_date: :debutee_le %>
+  <% end %>
+
+  <%= render "admin/filtres_liste/filtres_actifs",
+             filtres: filtres_actifs, chemin: ->(parametres) { admin_evaluations_evapro_path(parametres) },
+             parametres: { order: params[:order] }.compact_blank %>
+</div>

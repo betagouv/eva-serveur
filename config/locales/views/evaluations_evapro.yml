@@ -15,6 +15,17 @@ fr:
         origine_html: "Cette attestation a été établie au nom de %{nom}, à partir des informations enregistrées sur la plateforme Evapro."
         formule_cloture: Fait pour servir et valoir ce que de droit.
         delivrance: Délivrée le %{date}.
+      filtres:
+        rechercher: Rechercher un compte
+        lancer_recherche: Rechercher
+        structure: Structure locale
+        rechercher_structure: Rechercher une structure
+        periode: Période
+        tags:
+          recherche: "Recherche : %{valeur}"
+          structure: "Structure locale : %{valeur}"
+          depuis: "Débutée depuis le %{valeur}"
+          avant: "Débutée avant le %{valeur}"
       index:
         texte: "Cette page présente toutes les évaluations réalisées au sein de votre structure, qu'elles soient terminées ou en cours."
       tableau:

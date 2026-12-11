@@ -15,6 +15,18 @@ class EvaluationEvapro < Evaluation
 
   enum :completude, NIVEAUX_COMPLETUDE.zip(NIVEAUX_COMPLETUDE).to_h
 
+  scope :beneficiaire_nom_contient, lambda { |terme|
+    where(beneficiaire_id: Beneficiaire.nom_contient(terme).select(:id))
+  }
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[beneficiaire_nom_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[beneficiaire_nom_contient]
+  end
+
   def classe_restitution
     Restitution::GlobaleEvapro
   end

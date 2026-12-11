@@ -59,7 +59,7 @@ module ActiveAdmin
 
         div id: "titlebar_right" do
           text_node helpers.render(
-            BoutonDsfrComponent.new(helpers.new_resource_path, tag: :a, type: :primary)
+            BoutonDsfrComponent.new(helpers.new_resource_path, tag: :a, size: :sm)
                                .with_content(I18n.t(cle_libelle))
           )
         end

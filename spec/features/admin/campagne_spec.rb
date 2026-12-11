@@ -34,7 +34,7 @@ describe 'Admin - Campagne', type: :feature do
       end
 
       it "place le bouton de création à droite du titre" do
-        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary",
+        expect(page).to have_css("#titlebar_right a.fr-btn.fr-btn--primary.fr-btn--sm",
                                  text: I18n.t("admin.campagnes.titre.nouvelle"))
       end
 

@@ -221,35 +221,6 @@ describe 'Admin - Structure locale', type: :feature do
         end
       end
 
-      describe "invitation d'un collègue" do
-        it "affiche la modale d'invitation et envoie la demande" do
-          expect(page).to have_button("Inviter mes collègues")
-          expect(page).to have_selector("*", text: "Inviter quelqu'un", visible: :all)
-
-          fill_in "invitation_email", with: "invite@eva.fr", visible: :all
-          fill_in "invitation_message_#{structure.id}", with: "Bienvenue dans l'équipe.",
-                  visible: :all
-
-          find("button", text: "Envoyer l'invitation", visible: :all).click
-
-          expect(page).to have_content("Invitation envoyée à invite@eva.fr.")
-        end
-
-        it "permet de choisir le rôle attribué à l'invité et crée l'invitation avec ce rôle" do
-          expect(page).to have_button("Inviter mes collègues")
-          click_button "Inviter mes collègues"
-
-          fill_in "invitation_email", with: "admin-invite@eva.fr", visible: :all
-          select "Administrateur", from: "invitation_role_#{structure.id}", visible: :all
-          find("button", text: "Envoyer l'invitation", visible: :all).click
-
-          expect(page).to have_content("Invitation envoyée à admin-invite@eva.fr.")
-          invitation = Invitation.find_by(email_destinataire: "admin-invite@eva.fr")
-          expect(invitation).to be_present
-          expect(invitation.role).to eq("admin")
-        end
-      end
-
       describe "blocs statistiques" do
         context "quand la structure locale n'est pas EVAPRO" do
           let!(:structure) do

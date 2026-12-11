@@ -59,6 +59,7 @@ beforeEach(() => {
       </div>
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
+      <input type="radio" name="statistiques" value="actives" />
     </form>
     <input type="checkbox" name="scope" value="illettrisme_potentiel" form="formulaire-filtres" />
     <div data-filtres-liste-zone="actifs"></div>
@@ -88,6 +89,13 @@ test("applique le filtre dès qu'une case rattachée au formulaire hors de celui
 
   expect(soumissions).toHaveLength(1);
   expect(parametresDemandes().get("scope")).toEqual("illettrisme_potentiel");
+});
+
+test("applique le filtre dès qu'un bouton radio est choisi", () => {
+  document.querySelector("input[type=radio]").checked = true;
+  change("input[type=radio]");
+
+  expect(parametresDemandes().get("statistiques")).toBe("actives");
 });
 
 test("applique le filtre dès qu'une date est choisie", () => {

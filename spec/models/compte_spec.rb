@@ -628,4 +628,25 @@ describe Compte do
         .only_deleted.find(autorisation.id).deleted_at).not_to be_nil
     end
   end
+
+  describe ".nom_prenom_ou_email_contient" do
+    let!(:compte) { create :compte, prenom: "Hélène", nom: "Dupré", email: "contact@exemple.fr" }
+    let!(:autre) { create :compte, prenom: "Paul", nom: "Martin", email: "paul@ailleurs.fr" }
+
+    it "trouve un compte par son prénom, sans tenir compte des accents ni de la casse" do
+      expect(described_class.nom_prenom_ou_email_contient("HELENE")).to eq [ compte ]
+    end
+
+    it "trouve un compte par son nom" do
+      expect(described_class.nom_prenom_ou_email_contient("dupre")).to eq [ compte ]
+    end
+
+    it "trouve un compte par son email" do
+      expect(described_class.nom_prenom_ou_email_contient("exemple.fr")).to eq [ compte ]
+    end
+
+    it "trouve un compte par son prénom suivi de son nom" do
+      expect(described_class.nom_prenom_ou_email_contient("helene dupre")).to eq [ compte ]
+    end
+  end
 end

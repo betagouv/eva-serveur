@@ -76,6 +76,19 @@ class Compte < ApplicationRecord
   accepts_nested_attributes_for :structure
 
   scope :de_la_structure, ->(structure) { structure ? where(structure: structure) : none }
+  scope :nom_prenom_ou_email_contient, lambda { |terme|
+    motif = "%#{sanitize_sql_like(terme.to_s)}%"
+    where("unaccent(concat_ws(' ', comptes.prenom, comptes.nom)) ILIKE unaccent(:motif) " \
+          "OR unaccent(comptes.email) ILIKE unaccent(:motif)", motif: motif)
+  }
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[nom_prenom_ou_email_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[nom_prenom_ou_email_contient]
+  end
 
   def display_name
     nom_complet.presence || email

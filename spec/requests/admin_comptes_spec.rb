@@ -6,19 +6,25 @@ describe "Admin Comptes", type: :request do
   before { sign_in compte }
 
   describe "GET index" do
-    it "affiche le tableau dans le cadre de l'administration, avec ses filtres" do
+    it "affiche le tableau DSFR avec la barre de filtres au-dessus, sans barre latérale" do
       get admin_comptes_path
 
       expect(response.body).to include("<title>Comptes | eva</title>")
-      expect(response.body).to include('id="filters_sidebar_section"')
+      expect(response.body).to include('id="comptes-filtres"')
       expect(response.body).to include('id="comptes-component"')
+      expect(response.body).to include("data-filtres-liste-conteneur")
+      expect(response.body).to include('data-filtres-liste-zone="resultats"')
+      expect(response.body).not_to include('id="filters_sidebar_section"')
+      expect(response.body).not_to include('id="action_items_sidebar_section"')
     end
 
-    it "garde les scopes du mode statistiques, avec leurs compteurs" do
-      get admin_comptes_path(stats: true)
+    it "propose au superadmin le filtre Statistiques, avec les compteurs" do
+      get admin_comptes_path(scope: "actives")
 
-      expect(response.body).to include('class="scopes')
-      expect(response.body).to include("scope=actives")
+      expect(response.body).to include('id="filtre-statistiques"')
+      libelle = I18n.t("admin.comptes.filtres.statistiques.actives")
+      expect(response.body).to include("#{libelle} (0)")
+      expect(response.body).to match(/value="actives"[^>]*checked/)
     end
   end
 end

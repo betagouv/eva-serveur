@@ -10,6 +10,7 @@ ActiveAdmin.register EvaluationEvapro do
   config.sort_order = "created_at_desc"
 
   config.filters = false
+  config.remove_action_item(:telechargement_xls)
 
   show do
     params[:parties_selectionnees] =

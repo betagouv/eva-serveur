@@ -1,8 +1,34 @@
 (function() {
-  function retireChampsVides(formulaire) {
-    formulaire.querySelectorAll("input:not([type=checkbox]):not([type=submit])").forEach(function(champ) {
-      if (champ.value === "") champ.disabled = true;
+  function urlFiltree(formulaire) {
+    var parametres = new URLSearchParams();
+    new FormData(formulaire).forEach(function(valeur, nom) {
+      if (valeur !== "") parametres.append(nom, valeur);
     });
+    var requete = parametres.toString();
+    return formulaire.action.split("?")[0] + (requete ? "?" + requete : "");
+  }
+
+  function remplace(page, selecteur) {
+    var actuel = document.querySelector(selecteur);
+    var nouveau = page.querySelector(selecteur);
+    if (actuel && nouveau) actuel.replaceWith(document.importNode(nouveau, true));
+  }
+
+  function actualise(url, avecFormulaire) {
+    return fetch(url, { headers: { Accept: "text/html" } })
+      .then(function(reponse) { return reponse.text(); })
+      .then(function(html) {
+        var page = new DOMParser().parseFromString(html, "text/html");
+        if (avecFormulaire) {
+          remplace(page, "[data-filtres-liste-conteneur]");
+          initialiseFormulaires();
+        } else {
+          remplace(page, "[data-filtres-liste-zone=actifs]");
+        }
+        remplace(page, "[data-filtres-liste-zone=resultats]");
+        window.history.pushState({ filtresListe: true }, "", url);
+        document.dispatchEvent(new CustomEvent("resultats-actualises"));
+      });
   }
 
   function cherche(filtre, recherche, afficheResultats) {
@@ -55,19 +81,42 @@
     });
   }
 
-  function init() {
+  function initialiseFormulaires() {
     document.querySelectorAll("[data-filtres-liste]").forEach(function(formulaire) {
-      formulaire.addEventListener("submit", function() { retireChampsVides(formulaire); });
-      document.addEventListener("change", function(evenement) {
-        if (evenement.target.form === formulaire &&
-            evenement.target.matches("input[type=checkbox], input[type=date]")) {
-          formulaire.requestSubmit();
-        }
-      });
       formulaire.querySelectorAll("[data-filtre-recherche]").forEach(function(filtre) {
         initialiseFiltreRecherche(formulaire, filtre);
       });
     });
+  }
+
+  function estFiltre(formulaire) {
+    return formulaire && formulaire.matches("[data-filtres-liste]");
+  }
+
+  var ecouteursInstalles = false;
+
+  function init() {
+    initialiseFormulaires();
+    if (ecouteursInstalles) return;
+    ecouteursInstalles = true;
+    document.addEventListener("submit", function(evenement) {
+      if (!estFiltre(evenement.target)) return;
+      evenement.preventDefault();
+      actualise(urlFiltree(evenement.target), false);
+    });
+    document.addEventListener("change", function(evenement) {
+      if (estFiltre(evenement.target.form) &&
+          evenement.target.matches("input[type=checkbox], input[type=date]")) {
+        evenement.target.form.requestSubmit();
+      }
+    });
+    document.addEventListener("click", function(evenement) {
+      var lien = evenement.target.closest("[data-filtres-liste-lien]");
+      if (!lien) return;
+      evenement.preventDefault();
+      actualise(lien.href, true);
+    });
+    window.addEventListener("popstate", function() { window.location.reload(); });
     fermeMenusAuClicExterieur();
   }
 

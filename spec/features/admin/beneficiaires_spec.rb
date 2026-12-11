@@ -199,7 +199,9 @@ describe 'Admin - Bénéficiaires', type: :feature do
       visit admin_beneficiaires_path
 
       expect(page).not_to have_css("#filters_sidebar_section")
-      expect(page).to have_css("#beneficiaires-filtres + #beneficiaires-selection")
+      expect(page).to have_css(
+        "#beneficiaires-filtres + [data-filtres-liste-zone=resultats] > #beneficiaires-selection"
+      )
       %w[campagne suivi periode].each do |filtre|
         expect(page).to have_css("button.fr-btn--tertiary",
                                  text: I18n.t("admin.beneficiaires.filtres.#{filtre}"))

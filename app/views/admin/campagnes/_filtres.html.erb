@@ -1,5 +1,5 @@
 <% q = params[:q] || {} %>
-<div id="campagnes-filtres" class="filtres-liste fr-mb-2w">
+<div id="campagnes-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
   <%= form_with url: admin_campagnes_path, method: :get, local: true,
                 class: "filtres-liste__barre", data: { filtres_liste: true } do %>
     <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>

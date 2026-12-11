@@ -24,7 +24,9 @@ describe 'Admin - Campagne', type: :feature do
 
       it "remplace le panneau de recherche par la barre de filtres au-dessus du tableau" do
         expect(page).not_to have_css("#filters_sidebar_section")
-        expect(page).to have_css("#campagnes-filtres + .fr-table")
+        expect(page).to have_css(
+          "#campagnes-filtres + [data-filtres-liste-zone=resultats] > .fr-table"
+        )
         %w[compte periode].each do |filtre|
           expect(page).to have_css("button.fr-btn--tertiary",
                                    text: I18n.t("admin.campagnes.filtres.#{filtre}"))

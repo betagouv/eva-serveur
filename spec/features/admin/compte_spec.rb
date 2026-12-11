@@ -19,10 +19,38 @@ describe 'Admin - Compte', type: :feature do
 
     it { expect(page).to have_content 'moi@structure' }
 
-    it "propose le téléchargement XLS dans l'encart de gestion" do
-      within("#action_items_sidebar_section") do
+    it "propose le téléchargement XLS sous le tableau" do
+      within("#comptes-component") do
         lien = find_link(I18n.t("active_admin.action_items.telechargement_xls.libelle"))
         expect(lien[:href]).to eq admin_comptes_path(format: :xls)
+      end
+    end
+
+    it "propose la création d'un compte à côté du titre" do
+      within("#title_bar") do
+        click_link I18n.t("admin.comptes.titre.nouveau")
+      end
+
+      expect(page).to have_current_path(new_admin_compte_path)
+    end
+
+    it "recherche un compte par son nom, sans tenir compte des accents" do
+      fill_in I18n.t("admin.comptes.filtres.rechercher"), with: "collegue"
+      click_button I18n.t("admin.comptes.filtres.lancer_recherche")
+
+      expect(page).to have_content "collegue@structure"
+      expect(page).not_to have_content "moi@structure"
+      expect(page).to have_link I18n.t("admin.comptes.filtres.tags.recherche", valeur: "collegue")
+    end
+
+    it "filtre les comptes par accès" do
+      create :compte_conseiller, structure: ma_structure, email: "attente@structure",
+                                 statut_validation: :en_attente
+      visit admin_comptes_path(q: { statut_validation_in: [ "en_attente" ] })
+
+      within("#comptes-component") do
+        expect(page).to have_content "attente@structure"
+        expect(page).not_to have_content "collegue@structure"
       end
     end
   end

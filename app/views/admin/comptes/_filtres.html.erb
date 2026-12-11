@@ -1,0 +1,50 @@
+<% q = params[:q] || {} %>
+<% filtre_structure = current_compte.anlci? || current_compte.administratif? %>
+<% filtres_superadmin = can?(:manage, Compte) %>
+<div id="comptes-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
+  <%= form_with url: admin_comptes_path, method: :get, local: true,
+                class: "filtres-liste__barre", data: { filtres_liste: true } do %>
+    <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>
+
+    <div class="filtres-liste__recherche">
+      <%= render BarreRechercheComponent.new(champ: "q[nom_prenom_ou_email_contient]", valeur: q[:nom_prenom_ou_email_contient],
+                                             libelle: t(".rechercher"),
+                                             libelle_bouton: t(".lancer_recherche")) %>
+    </div>
+
+    <%= render "admin/filtres_liste/filtre_cases", libelle: t(".acces"), menu: "filtre-acces",
+                                                   cle: "statut_validation_in",
+                                                   options: Compte.statuts_validation.keys.map { [ Compte.human_enum_name(:statut_validation, it), it ] } %>
+    <% if filtre_structure %>
+      <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".structure"), menu: "filtre-structure",
+                                                         url: admin_structures_path(format: :json),
+                                                         champs: "nom_or_code_postal", ordre: "lower_nom_asc",
+                                                         affichage: "display_name",
+                                                         selection: Structure.find_by(id: q[:structure_id_eq].presence),
+                                                         libelle_champ: t(".rechercher_structure"),
+                                                         cle: "structure_id_eq" %>
+    <% end %>
+    <%= render "admin/filtres_liste/filtre_cases", libelle: t(".role"), menu: "filtre-role",
+                                                   cle: "role_in", options: collection_roles %>
+    <%= render "admin/filtres_liste/filtre_periode", libelle: t(".periode"),
+                                                     libelle_depuis: t(".cree_depuis"), libelle_avant: t(".cree_avant") %>
+    <% if filtres_superadmin %>
+      <%= render "admin/filtres_liste/filtre_recherche", libelle: t(".type_structure"),
+                                                         menu: "filtre-type-structure", affichage: "libelle",
+                                                         options: collection_types_structures.map { |libelle, id| { id:, libelle: } },
+                                                         libelle_champ: t(".rechercher_type_structure"),
+                                                         cle: "structure_type_structure_eq" %>
+      <%= render "admin/filtres_liste/filtre_cases", libelle: t(".region"), menu: "filtre-region",
+                                                     cle: "structure_region_in",
+                                                     options: Structure.regions.map { [ it, it ] } %>
+      <%= render "admin/filtres_liste/filtre_radio", libelle: t(".statistiques.libelle"), menu: "filtre-statistiques",
+                                                     nom: "scope", options: options_statistiques,
+                                                     choisie: current_scope&.id %>
+    <% end %>
+  <% end %>
+
+  <%= render "admin/filtres_liste/filtres_actifs",
+             filtres: Comptes::FiltresActifs.new(params[:q]&.to_unsafe_h, structures: Structure.all).filtres,
+             chemin: ->(parametres) { admin_comptes_path(parametres) },
+             parametres: params.permit(:order, :scope).to_h.compact_blank %>
+</div>

@@ -10,6 +10,39 @@ fr:
         nombre_comptes:
           one: "1 compte"
           other: "%{count} comptes"
+      titre:
+        nouveau: Créer un compte
+      filtres:
+        rechercher: Rechercher un compte
+        lancer_recherche: Rechercher
+        acces: Accès
+        structure: Structure
+        rechercher_structure: Rechercher une structure
+        role: Rôle
+        periode: Période
+        cree_depuis: Créé depuis le
+        cree_avant: Créé avant le
+        type_structure: Type de structure
+        rechercher_type_structure: Rechercher un type de structure
+        region: Région
+        statistiques:
+          libelle: Statistiques
+          all: Tout
+          sans_campagne: Sans campagne
+          pas_vraiment_utilisatrices: Pas vraiment utilisatrices
+          non_activees: Non activées
+          actives: Actives
+          inactives: Inactives
+          abandonnistes: Abandonnistes
+        tags:
+          recherche: "Recherche : %{valeur}"
+          acces: "Accès : %{valeur}"
+          structure: "Structure : %{valeur}"
+          role: "Rôle : %{valeur}"
+          depuis: "Créé depuis le %{valeur}"
+          avant: "Créé avant le %{valeur}"
+          type_structure: "Type de structure : %{valeur}"
+          region: "Région : %{valeur}"
       action_items:
         voir_campagnes:
           zero: Aucune campagne

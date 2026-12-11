@@ -28,48 +28,17 @@ ActiveAdmin.register Compte do
     "#{table}.prenom #{clause.order}, #{table}.nom #{clause.order}"
   end
 
-  filter :email
-  filter :nom, filters: [ :contains_unaccent, :eq ]
-  filter :prenom, filters: [ :contains_unaccent, :eq ]
-  filter :statut_validation,
-         as: :select,
-         collection: Compte.statuts_validation.map { |v, id|
-                       [ Compte.human_enum_name(:statut_validation, v), id ]
-                     }
+  bouton_nouveau_dans_titre "admin.comptes.titre.nouveau"
+  config.remove_action_item(:telechargement_xls)
+  config.filters = false
 
-  filter :structure_id,
-         as: :search_select_filter,
-         url: proc { admin_structures_path },
-         fields: %i[nom code_postal],
-         display_name: "display_name",
-         minimum_input_length: 2,
-         order_by: "lower_nom_asc",
-         if: proc { current_compte.anlci? || current_compte.administratif? }
-  filter :role,
-         as: :select,
-         collection: proc { collection_roles }
-  filter :created_at
-
-  filter :structure_type_structure_eq,
-         as: :select,
-         collection: ApplicationController.helpers.collection_types_structures,
-         label: I18n.t("type_structure", count: 1, scope: "activerecord.attributes.structure"),
-         if: proc { can? :manage, Compte }
-
-  filter :structure_region_eq,
-         as: :select,
-         collection: proc { Structure.distinct.order(:region).pluck(:region) },
-         label: I18n.t("region", scope: "activerecord.attributes.structure"),
-         if: proc { can? :manage, Compte }
-
-  def filtrer_par_activation_structure(statut_activation, options = {})
-    options.merge!({ if: -> { params[:stats] && can?(:manage, Compte) } })
-    scope statut_activation, options do |scope|
+  def filtrer_par_activation_structure(statut_activation)
+    scope statut_activation, if: -> { can?(:manage, Compte) } do |scope|
       scope.where(structure: Structure.send(statut_activation))
     end
   end
 
-  scope :all, { default: true, if: -> { params[:stats] && can?(:manage, Compte) } }
+  scope :all, { default: true, if: -> { can?(:manage, Compte) } }
   filtrer_par_activation_structure(:sans_campagne)
   filtrer_par_activation_structure(:pas_vraiment_utilisatrices)
   filtrer_par_activation_structure(:non_activees)
@@ -78,19 +47,6 @@ ActiveAdmin.register Compte do
   filtrer_par_activation_structure(:abandonnistes)
 
   index download_links: -> { %i[json xls] }
-
-  action_item :stats, only: :index, if: -> { can? :manage, Compte } do
-    if params[:stats]
-      link_to t(".sans_stats"), admin_comptes_path
-    else
-      link_to t(".stats"), admin_comptes_path(stats: true)
-    end
-  end
-
-  sidebar :aide_filtres,
-          partial: "admin/structures_locales/aide_filtres_sidebar",
-          only: :index,
-          if: -> { params[:stats] && can?(:manage, Compte) }
 
   form partial: "form"
 
@@ -147,7 +103,7 @@ ActiveAdmin.register Compte do
 
     helper_method :peut_modifier_mot_de_passe?, :collection_roles, :roles_avec_description,
                   :structure_par_defaut, :champ_structure, :structures_filles,
-                  :compte_a_des_campagnes?
+                  :compte_a_des_campagnes?, :options_statistiques
 
     def destroy
       destroy! do |format|
@@ -171,6 +127,14 @@ ActiveAdmin.register Compte do
                         :update_without_password
       end
       object.send(update_method, *attributes)
+    end
+
+    def options_statistiques
+      active_admin_config.scopes.map do |scope|
+        libelle = I18n.t("admin.comptes.filtres.statistiques.#{scope.id}")
+        nombre = scope_chain(scope, collection_before_scope).count
+        [ "#{libelle} (#{nombre})", scope.id ]
+      end
     end
 
     def peut_modifier_mot_de_passe?

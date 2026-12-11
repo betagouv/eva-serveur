@@ -106,7 +106,7 @@
     });
     document.addEventListener("change", function(evenement) {
       if (estFiltre(evenement.target.form) &&
-          evenement.target.matches("input[type=checkbox], input[type=date]")) {
+          evenement.target.matches("input[type=checkbox], input[type=radio], input[type=date]")) {
         evenement.target.form.requestSubmit();
       }
     });

@@ -19,7 +19,6 @@ describe "Admin Évaluations EvaPro", type: :request do
                                  beneficiaire: create(:beneficiaire, nom: "Paul Récent"),
                                  debutee_le: Date.new(2026, 6, 10)
     sign_in compte
-    Bullet.enable = false
   end
 
   describe "GET index" do
@@ -77,6 +76,10 @@ describe "Admin Évaluations EvaPro", type: :request do
 
     context "quand le compte n'est ni ANLCI ni rattaché à une structure administrative" do
       let(:compte) { create :compte_admin, structure: structure }
+
+      # La colonne Structure, masquée pour ce compte, est la seule à lire la campagne préchargée
+      before { Bullet.enable = false }
+      after { Bullet.enable = true }
 
       it "ne propose pas le filtre Structure locale" do
         get admin_evaluations_evapro_path

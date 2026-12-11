@@ -26,6 +26,7 @@ if (typeof document !== "undefined") {
   document.addEventListener("DOMContentLoaded", () => {
     marqueTextesTronques(document);
     window.addEventListener("resize", () => marqueTextesTronques(document));
+    document.addEventListener("resultats-actualises", () => marqueTextesTronques(document));
   });
 }
 

@@ -1,6 +1,6 @@
 <% q = params[:q] || {} %>
 <% statuts_choisis = Array(q[:statut_suivi_in]) %>
-<div id="evaluations-filtres" class="filtres-liste fr-mb-2w">
+<div id="evaluations-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
   <%= form_with url: admin_evaluations_eva_path, method: :get, local: true, id: "evaluations-filtres-formulaire",
                 class: "filtres-liste__barre", data: { filtres_liste: true } do %>
     <%= hidden_field_tag :order, params[:order], id: nil if params[:order].present? %>

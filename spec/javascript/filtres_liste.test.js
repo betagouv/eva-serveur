@@ -5,10 +5,20 @@
 const { init } = require("../../app/assets/javascripts/filtres_liste.js");
 
 let soumissions;
+let pageRecue;
 let optionsAutocomplete;
 
 function formulaire() {
   return document.querySelector("[data-filtres-liste]");
+}
+
+function parametresDemandes() {
+  const appel = global.fetch.mock.calls.find((a) => a[1]?.headers?.Accept === "text/html");
+  return new URL(appel[0], "http://localhost").searchParams;
+}
+
+function attendLesPromesses() {
+  return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 function change(selecteur) {
@@ -17,14 +27,18 @@ function change(selecteur) {
 
 beforeEach(() => {
   soumissions = [];
+  pageRecue = "";
+  window.history.replaceState(null, "", "/admin/beneficiaires");
   optionsAutocomplete = {};
   global.I18n = { t: (cle) => cle };
   global.initialiseAutocomplete = (options) => { optionsAutocomplete[options.id] = options; };
   global.fetch = jest.fn(() => Promise.resolve({
-    json: () => Promise.resolve([ { id: 7, libelle: "Parcours complet", code: "PC" } ])
+    json: () => Promise.resolve([ { id: 7, libelle: "Parcours complet", code: "PC" } ]),
+    text: () => Promise.resolve(pageRecue)
   }));
   document.body.innerHTML = `
-    <form data-filtres-liste>
+    <div data-filtres-liste-conteneur>
+    <form data-filtres-liste action="/admin/beneficiaires">
       <input type="search" name="q[nom_ou_code_contient]" value="" />
       <div data-filtre-recherche="filtre-campagne-recherche" data-url="/admin/campagnes.json"
            data-champs="libelle_or_code" data-ordre="libelle_asc" data-affichage="libelle"
@@ -47,11 +61,15 @@ beforeEach(() => {
       <input type="date" name="q[created_at_gteq]" value="" />
     </form>
     <input type="checkbox" name="scope" value="illettrisme_potentiel" form="formulaire-filtres" />
+    <div data-filtres-liste-zone="actifs"></div>
+    </div>
+    <div data-filtres-liste-zone="resultats"><p>Ancien tableau</p></div>
   `;
   formulaire().id = "formulaire-filtres";
-  formulaire().requestSubmit = () => {
-    formulaire().dispatchEvent(new Event("submit", { cancelable: true }));
-    soumissions.push(new FormData(formulaire()));
+  HTMLFormElement.prototype.requestSubmit = function() {
+    const evenement = new Event("submit", { bubbles: true, cancelable: true });
+    this.dispatchEvent(evenement);
+    soumissions.push({ annulee: evenement.defaultPrevented });
   };
   init();
 });
@@ -61,7 +79,7 @@ test("applique le filtre dès qu'un statut de suivi est coché", () => {
   change("input[type=checkbox]");
 
   expect(soumissions).toHaveLength(1);
-  expect(soumissions[0].getAll("q[statut_suivi_in][]")).toEqual([ "reporte" ]);
+  expect(parametresDemandes().getAll("q[statut_suivi_in][]")).toEqual([ "reporte" ]);
 });
 
 test("applique le filtre dès qu'une case rattachée au formulaire hors de celui-ci est cochée", () => {
@@ -69,22 +87,23 @@ test("applique le filtre dès qu'une case rattachée au formulaire hors de celui
   change("input[name=scope]");
 
   expect(soumissions).toHaveLength(1);
-  expect(soumissions[0].get("scope")).toEqual("illettrisme_potentiel");
+  expect(parametresDemandes().get("scope")).toEqual("illettrisme_potentiel");
 });
 
 test("applique le filtre dès qu'une date est choisie", () => {
   document.querySelector("input[type=date]").value = "2025-01-01";
   change("input[type=date]");
 
-  expect(soumissions[0].get("q[created_at_gteq]")).toBe("2025-01-01");
+  expect(parametresDemandes().get("q[created_at_gteq]")).toBe("2025-01-01");
 });
 
 test("n'envoie pas les champs vides", () => {
   document.querySelector("input[type=date]").value = "2025-01-01";
   change("input[type=date]");
 
-  expect(soumissions[0].has("q[nom_ou_code_contient]")).toBe(false);
-  expect(soumissions[0].has("q[evaluations_campagne_id_eq]")).toBe(false);
+  expect(parametresDemandes().has("q[nom_ou_code_contient]")).toBe(false);
+  expect(parametresDemandes().has("q[evaluations_campagne_id_eq]")).toBe(false);
+  expect(document.querySelector("input[name='q[nom_ou_code_contient]']").disabled).toBe(false);
 });
 
 function campagne() { return optionsAutocomplete["filtre-campagne-recherche"]; }
@@ -118,14 +137,74 @@ test("interroge la liste des structures par nom ou code postal", () => {
 test("applique la campagne choisie", () => {
   campagne().onConfirm({ id: 7, libelle: "Parcours complet" });
 
-  expect(soumissions[0].get("q[evaluations_campagne_id_eq]")).toBe("7");
+  expect(parametresDemandes().get("q[evaluations_campagne_id_eq]")).toBe("7");
 });
 
 test("applique la structure choisie, sans envoyer la campagne vide", () => {
   structure().onConfirm({ id: 3, display_name: "Mission locale" });
 
-  expect(soumissions[0].get("q[evaluations_campagne_compte_structure_id_eq]")).toBe("3");
-  expect(soumissions[0].has("q[evaluations_campagne_id_eq]")).toBe(false);
+  expect(parametresDemandes().get("q[evaluations_campagne_compte_structure_id_eq]")).toBe("3");
+  expect(parametresDemandes().has("q[evaluations_campagne_id_eq]")).toBe(false);
+});
+
+const PAGE_FILTREE = `
+  <div data-filtres-liste-conteneur>
+    <form data-filtres-liste action="/admin/beneficiaires">
+      <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" checked />
+    </form>
+    <div data-filtres-liste-zone="actifs">
+      <a href="/admin/beneficiaires" data-filtres-liste-lien>Reporté</a>
+    </div>
+  </div>
+  <div data-filtres-liste-zone="resultats"><p>Nouveau tableau</p></div>
+`;
+
+test("applique le filtre sans recharger la page", async () => {
+  pageRecue = PAGE_FILTREE;
+  const actualisations = jest.fn();
+  document.addEventListener("resultats-actualises", actualisations);
+  document.querySelector("input[type=checkbox]").checked = true;
+  change("input[type=checkbox]");
+  await attendLesPromesses();
+
+  expect(soumissions[0].annulee).toBe(true);
+  expect(document.querySelector("[data-filtres-liste-zone=resultats]").textContent).toContain("Nouveau tableau");
+  expect(document.querySelector("[data-filtres-liste-zone=actifs]").textContent).toContain("Reporté");
+  expect(window.location.search).toContain("statut_suivi_in");
+  expect(actualisations).toHaveBeenCalled();
+});
+
+test("garde le formulaire en place pendant la saisie des filtres", async () => {
+  pageRecue = PAGE_FILTREE;
+  const formulaireAvant = formulaire();
+  formulaire().requestSubmit();
+  await attendLesPromesses();
+
+  expect(formulaire()).toBe(formulaireAvant);
+});
+
+test("retire un filtre actif sans recharger la page", async () => {
+  pageRecue = PAGE_FILTREE;
+  formulaire().requestSubmit();
+  await attendLesPromesses();
+  pageRecue = `
+    <div data-filtres-liste-conteneur>
+      <form data-filtres-liste action="/admin/beneficiaires">
+        <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
+      </form>
+      <div data-filtres-liste-zone="actifs"></div>
+    </div>
+    <div data-filtres-liste-zone="resultats"><p>Tableau complet</p></div>
+  `;
+
+  const clic = new MouseEvent("click", { bubbles: true, cancelable: true });
+  document.querySelector("[data-filtres-liste-lien]").dispatchEvent(clic);
+  await attendLesPromesses();
+
+  expect(clic.defaultPrevented).toBe(true);
+  expect(document.querySelector("input[type=checkbox]").checked).toBe(false);
+  expect(document.querySelector("[data-filtres-liste-zone=resultats]").textContent).toContain("Tableau complet");
+  expect(window.location.search).toBe("");
 });
 
 function typeStructure() { return optionsAutocomplete["filtre-type-recherche"]; }

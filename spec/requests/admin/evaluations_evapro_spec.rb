@@ -19,11 +19,8 @@ describe "Admin Évaluations EvaPro", type: :request do
                                  beneficiaire: create(:beneficiaire, nom: "Paul Récent"),
                                  debutee_le: Date.new(2026, 6, 10)
     sign_in compte
-    # N+1 sur structure.opco dans la colonne de droite, retirée à l'étape suivante
     Bullet.enable = false
   end
-
-  after { Bullet.enable = true }
 
   describe "GET index" do
     it "affiche la barre de filtres au-dessus du tableau, sans panneau de filtres à droite" do
@@ -86,6 +83,25 @@ describe "Admin Évaluations EvaPro", type: :request do
 
         expect(response.body).to include('id="evaluations-filtres"')
         expect(response.body).not_to include('id="filtre-structure"')
+      end
+
+      it "propose « Inviter mes collègues » en bouton primaire, à droite du titre" do
+        get admin_evaluations_evapro_path
+
+        selecteur = "#titlebar_right button[aria-controls='fr-modal-invitation-#{structure.id}']"
+        bouton = Nokogiri::HTML(response.body).at_css(selecteur)
+        expect(bouton.text.strip).to eq I18n.t("admin.structures.modal_invitation.inviter")
+        expect(bouton["class"]).not_to include("fr-btn--secondary")
+      end
+    end
+
+    context "quand le compte est rattaché à une structure administrative" do
+      let(:compte) { create :compte_admin, structure: create(:structure_administrative) }
+
+      it "ne propose pas d'inviter des collègues" do
+        get admin_evaluations_evapro_path
+
+        expect(response.body).not_to include("fr-modal-invitation")
       end
     end
   end

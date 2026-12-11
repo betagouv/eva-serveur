@@ -41,6 +41,13 @@ ActiveAdmin.register EvaluationEvapro do
     ).with_content(I18n.t("admin.evaluations_evapro.action_items.telecharger_attestation.libelle"))
   end
 
+  contenu_dans_titre do
+    structure = current_compte.structure
+    if structure.is_a?(StructureLocale) || structure.is_a?(StructureOpco)
+      render "admin/structures/modal_invitation", structure: structure, type_bouton: :primary
+    end
+  end
+
   action_item :exporter, only: :show,
               if: proc { resource.restitution_pro(restitution_globale).pourcentage_risque } do
     render BoutonDsfrComponent.new(
@@ -61,12 +68,6 @@ ActiveAdmin.register EvaluationEvapro do
       }
   end
 
-  sidebar " ", only: :index do
-    render partial: "sidebar_structure",
-      locals: {
-        structure: current_compte.structure
-      }
-  end
 
   xls(i18n_scope: %i[active_admin xls evaluation_evapro], header_format: { weight: :bold }) do
     whitelist

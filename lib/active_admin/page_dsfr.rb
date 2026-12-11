@@ -67,10 +67,15 @@ module ActiveAdmin
         config.remove_action_item(:new)
         config.bouton_nouveau_dans_titre = cle_libelle
       end
+
+      # Pour une action autre que la création, réservée à bouton_nouveau_dans_titre
+      def contenu_dans_titre(&bloc)
+        config.contenu_dans_titre = bloc
+      end
     end
 
     module Ressource
-      attr_accessor :bouton_nouveau_dans_titre
+      attr_accessor :bouton_nouveau_dans_titre, :contenu_dans_titre
     end
   end
 end

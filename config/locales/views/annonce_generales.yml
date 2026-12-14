@@ -1,7 +1,17 @@
 fr:
   admin:
     annonce_generales:
+      titre:
+        nouvelle: Nouvelle annonce générale
+      index:
+        nombre_annonces:
+          one: "1 annonce générale"
+          other: "%{count} annonces générales"
       filtres:
+        rechercher: Rechercher une annonce
+        lancer_recherche: Rechercher
+        affichage: Affichage
+        periode: Période
         affichages:
           "true": "Oui"
           "false": "Non"

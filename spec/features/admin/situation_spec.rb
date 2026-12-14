@@ -9,6 +9,40 @@ describe 'Admin - Situation', type: :feature do
     before { visit admin_situations_path }
 
     it { expect(page).to have_content 'Situation Tri' }
+
+    context "quand on recherche une situation" do
+      before do
+        create :situation, libelle: 'Situation Inventaire', nom_technique: 'inventaire'
+        visit admin_situations_path
+        fill_in I18n.t("admin.situations.filtres.rechercher"), with: "tri"
+        click_button I18n.t("admin.situations.filtres.lancer_recherche")
+      end
+
+      it "affiche seulement les situations correspondantes" do
+        expect(page).to have_content 'Situation Tri'
+        expect(page).not_to have_content 'Situation Inventaire'
+      end
+
+      it "compte seulement les situations correspondantes" do
+        expect(page).to have_content I18n.t("admin.situations.index.nombre_situations", count: 1)
+      end
+
+      it "affiche la recherche en tag" do
+        expect(page).to have_link I18n.t("admin.situations.filtres.tags.recherche", valeur: "tri")
+      end
+
+      it "vide la recherche avec le lien de réinitialisation" do
+        click_link I18n.t("admin.filtres_liste.reinitialiser")
+
+        expect(page).to have_content 'Situation Inventaire'
+      end
+    end
+
+    it "ouvre la création depuis le bouton de l'en-tête" do
+      click_link I18n.t("admin.situations.titre.nouvelle")
+
+      expect(page).to have_current_path new_admin_situation_path
+    end
   end
 
   describe '#show' do

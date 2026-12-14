@@ -7,6 +7,8 @@ fr:
         nombre_situations:
           one: "1 situation"
           other: "%{count} situations"
+      tableau:
+        non_applicable: N/A
       filtres:
         rechercher: Rechercher par libellé, nom technique ou description
         lancer_recherche: Rechercher

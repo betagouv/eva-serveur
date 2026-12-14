@@ -1,4 +1,4 @@
-<div id="<%= @id %>" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
+<div id="<%= @id %>" class="filtres-liste fr-mb-3w" data-filtres-liste-conteneur>
   <%= form_with url: @url, method: :get, local: true, id: id_formulaire,
                 class: "filtres-liste__barre", data: { filtres_liste: true } do %>
     <% @parametres_soumis.each do |nom, valeur| %>

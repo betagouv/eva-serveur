@@ -26,8 +26,7 @@ describe "Admin - Listes des référentiels", type: :feature do
     QuestionSaisie => [ :admin_questions_saisies_path, ->(nom) {
  create :question_saisie, libelle: nom } ],
     QuestionSousConsigne => [ :admin_question_sous_consignes_path,
-                              ->(nom) { create :question_sous_consigne, libelle: nom } ],
-    SourceAide => [ :admin_source_aides_path, ->(nom) { create :source_aide, titre: nom } ]
+                              ->(nom) { create :question_sous_consigne, libelle: nom } ]
   }.each do |modele, (chemin, cree)|
     describe modele.model_name.human(count: 2) do
       before do

@@ -1,0 +1,31 @@
+require "rails_helper"
+
+describe "Admin Questionnaires", type: :request do
+  let(:compte) { create :compte_superadmin }
+
+  before { sign_in compte }
+
+  describe "GET index" do
+    it "affiche le tableau DSFR avec la barre de filtres au-dessus, sans barre latérale" do
+      get admin_questionnaires_path
+
+      expect(response.body).to include('id="questionnaires-filtres"')
+      expect(response.body).to include("data-filtres-liste-conteneur")
+      expect(response.body).to include('data-filtres-liste-zone="resultats"')
+      expect(response.body).to include('id="filtre-question"')
+      expect(response.body).not_to include('id="filters_sidebar_section"')
+      expect(response.body).not_to include('id="action_items_sidebar_section"')
+    end
+  end
+
+  describe "GET questions en JSON, pour le filtre Question" do
+    it "renvoie le libellé affiché des questions trouvées" do
+      question = create :question_saisie, libelle: "Ma question"
+
+      get admin_questions_path(format: :json, q: { libelle_or_nom_technique_i_cont: "ma quest" })
+
+      attendu = a_hash_including("id" => question.id, "display_name" => question.display_name)
+      expect(response.parsed_body).to include(attendu)
+    end
+  end
+end

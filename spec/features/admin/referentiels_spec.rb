@@ -8,6 +8,8 @@ describe "Admin - Listes des référentiels", type: :feature do
 
   after { Bullet.enable = true }
 
+  let(:barres_de_filtres) { { Questionnaire => "#questionnaires-filtres" } }
+
   {
     Questionnaire => [ :admin_questionnaires_path, ->(nom) {
  create :questionnaire, libelle: nom } ],
@@ -33,7 +35,7 @@ describe "Admin - Listes des référentiels", type: :feature do
         visit public_send(chemin)
 
         expect(page).to have_css("h2#page_title", text: modele.model_name.human(count: 2))
-        expect(page).to have_css("#filters_sidebar_section")
+        expect(page).to have_css(barres_de_filtres.fetch(modele, "#filters_sidebar_section"))
         expect(page).to have_css(".fr-table table")
         expect(page).to have_content("Recherché alpha")
         expect(page).to have_content("Autre bravo")

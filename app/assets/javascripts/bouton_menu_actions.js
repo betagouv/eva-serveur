@@ -17,30 +17,33 @@ function deplace_menu(bouton_menu, menu) {
     menu.style.top = posY + 'px';
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const celules = document.querySelectorAll('td.col-actions');
+function ajoute_bouton_menu(colonne_action) {
+    const bouton_menu = document.createElement('button');
+    bouton_menu.className = 'bouton bouton-menu';
+    bouton_menu.tabIndex = -1;
+    bouton_menu.setAttribute('aria-label', I18n.t('components.bouton_menu_actions.label'));
+    colonne_action.insertBefore(bouton_menu, colonne_action.firstChild);
 
-    for (const colonne_action of celules) {
-        const bouton = document.createElement('button');
-        bouton.className = 'bouton bouton-menu';
-        bouton.tabIndex = -1;
-        bouton.setAttribute('aria-label', I18n.t('components.bouton_menu_actions.label'));
-
-        colonne_action.insertBefore(bouton, colonne_action.firstChild);
-    }
-    let boutons = document.getElementsByClassName('bouton-menu')
-    Array.from(boutons).forEach((bouton_menu) => {
-        let menu = trouve_le_menu(bouton_menu);
-        bouton_menu.addEventListener('click', (event) => {
-            event.preventDefault();
-            deplace_menu(bouton_menu, menu);
-            menu.classList.toggle('montrer');
-        });
-        menu.querySelector("a").addEventListener('focus', () => {
-            deplace_menu(bouton_menu, menu);
-        });
-        bouton_menu.parentElement.addEventListener("mouseleave", () => {
-            menu.classList.remove('montrer');
-        });
+    const menu = trouve_le_menu(bouton_menu);
+    bouton_menu.addEventListener('click', (event) => {
+        event.preventDefault();
+        deplace_menu(bouton_menu, menu);
+        menu.classList.toggle('montrer');
     });
-});
+    menu.querySelector("a").addEventListener('focus', () => {
+        deplace_menu(bouton_menu, menu);
+    });
+    colonne_action.addEventListener("mouseleave", () => {
+        menu.classList.remove('montrer');
+    });
+}
+
+function initialise_menus_actions() {
+    document.querySelectorAll('td.col-actions').forEach((colonne_action) => {
+        if (colonne_action.querySelector(':scope > .bouton-menu')) return;
+        ajoute_bouton_menu(colonne_action);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initialise_menus_actions);
+document.addEventListener('resultats-actualises', initialise_menus_actions);

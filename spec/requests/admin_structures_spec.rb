@@ -48,6 +48,35 @@ describe "Admin Structures", type: :request do
     end
   end
 
+  describe "compteurs et tag du filtre Statistiques" do
+    let!(:structure) { create :structure_locale }
+
+    before do
+      campagne = create :campagne, compte: create(:compte_admin, structure: structure)
+      create_list :evaluation, 2, campagne: campagne
+    end
+
+    it "compte les structures, pas leurs évaluations" do
+      get admin_structures_locales_path
+
+      tout = I18n.t("admin.structures.filtres.statistiques.all")
+      non_activees = I18n.t("admin.structures.filtres.statistiques.non_activees")
+      expect(response.body).to include("#{tout} (#{StructureLocale.count})")
+      expect(response.body).to include("#{non_activees} (1)")
+    end
+
+    it "affiche la statistique choisie en tag, retirée avec la réinitialisation" do
+      get admin_structures_locales_path(scope: "non_activees")
+
+      libelle = I18n.t("admin.structures.filtres.tags.statistiques",
+                       valeur: I18n.t("admin.structures.filtres.statistiques.non_activees"))
+      page = Capybara.string(response.body)
+      expect(page.find("a.fr-tag--dismiss", text: libelle)[:href]).not_to include("scope=")
+      reinitialiser = page.find_link(I18n.t("admin.filtres_liste.reinitialiser"))
+      expect(reinitialiser[:href]).not_to include("scope=")
+    end
+  end
+
   it "filtre les structures locales selon leurs statistiques" do
     sans_campagne = create :structure_locale, nom: "Structure sans campagne"
     avec_campagne = create :structure_locale, nom: "Structure avec campagne"

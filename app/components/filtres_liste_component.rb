@@ -8,7 +8,7 @@ class FiltresListeComponent < ViewComponent::Base
     @url = url
     @recherche = recherche
     @q = (q.respond_to?(:to_unsafe_h) ? q.to_unsafe_h : (q || {}).to_h).with_indifferent_access
-    @parametres_conserves = parametres_conserves.compact_blank
+    @parametres_conserves = parametres_conserves.to_h.with_indifferent_access.compact_blank
     @parametres_soumis = parametres_soumis.compact_blank
     @filtres_actifs = filtres_actifs
   end
@@ -45,6 +45,10 @@ class FiltresListeComponent < ViewComponent::Base
                                 valeur: @q[@recherche[:champ]],
                                 libelle: @recherche[:libelle],
                                 libelle_bouton: @recherche[:libelle_bouton])
+  end
+
+  def parametres_reinitialises
+    @parametres_conserves.except(*@filtres_actifs.flat_map(&:parametres_retires))
   end
 
   def lien_liste(parametres)

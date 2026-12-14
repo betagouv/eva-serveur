@@ -46,4 +46,21 @@ describe Structures::FiltresActifs do
       I18n.t("admin.structures.filtres.tags.avant", valeur: "31/12/2025")
     ]
   end
+
+  describe "statistique choisie" do
+    it "la décrit par un tag qui retire la statistique" do
+      filtre = described_class.new({}, statistique: "inactives").filtres.sole
+
+      expect(filtre.libelle).to eq I18n.t(
+        "admin.structures.filtres.tags.statistiques",
+        valeur: I18n.t("admin.structures.filtres.statistiques.inactives")
+      )
+      expect(filtre.q).to eq({})
+      expect(filtre.parametres_retires).to eq [ "scope" ]
+    end
+
+    it "n'ajoute pas de tag pour Tout" do
+      expect(described_class.new({}, statistique: "all").filtres).to be_empty
+    end
+  end
 end

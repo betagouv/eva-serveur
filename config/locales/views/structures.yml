@@ -37,6 +37,7 @@ fr:
           region: "Région : %{valeur}"
           depuis: "Créée depuis le %{valeur}"
           avant: "Créée avant le %{valeur}"
+          statistiques: "Statistiques : %{valeur}"
       show:
         introduction: |
           Ici vous pouvez gérer votre structure et vos collègues ayant accès à eva.

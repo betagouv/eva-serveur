@@ -1,8 +1,10 @@
 module Comptes
   class FiltresActifs
-    def initialize(q, structures:)
+    def initialize(q, structures:, statistique: nil)
       @filtres_actifs = FiltresListe::FiltresActifs.new(
         q, cles_tags: "admin.comptes.filtres.tags",
+           statistique: statistique,
+           traduction_statistiques: "admin.comptes.filtres.statistiques",
            definitions: [
              { type: :recherche, cle: "nom_prenom_ou_email_contient", tag: :recherche },
              { type: :liste, cle: "statut_validation_in", tag: :acces,

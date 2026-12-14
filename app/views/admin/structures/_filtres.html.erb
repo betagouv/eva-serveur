@@ -39,6 +39,9 @@
   <% end %>
 
   <%= render "admin/filtres_liste/filtres_actifs",
-             filtres: Structures::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres,
+             filtres: Structures::FiltresActifs.new(
+               params[:q]&.to_unsafe_h,
+               statistique: (current_scope&.id if filtre_statistiques && current_compte.superadmin?)
+             ).filtres,
              chemin: chemin, parametres: params.permit(:order, :scope).to_h.compact_blank %>
 </div>

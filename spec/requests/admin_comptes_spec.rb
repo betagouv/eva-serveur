@@ -27,6 +27,17 @@ describe "Admin Comptes", type: :request do
       expect(response.body).to match(/value="actives"[^>]*checked/)
     end
 
+    it "affiche la statistique choisie en tag, retirée avec la réinitialisation" do
+      get admin_comptes_path(scope: "actives")
+
+      libelle = I18n.t("admin.comptes.filtres.tags.statistiques",
+                       valeur: I18n.t("admin.comptes.filtres.statistiques.actives"))
+      page = Capybara.string(response.body)
+      expect(page.find("a.fr-tag--dismiss", text: libelle)[:href]).not_to include("scope=")
+      reinitialiser = page.find_link(I18n.t("admin.filtres_liste.reinitialiser"))
+      expect(reinitialiser[:href]).not_to include("scope=")
+    end
+
     it "ne calcule qu'une fois l'activité des structures pour les statistiques" do
       requetes = []
       abonnement = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, donnees|

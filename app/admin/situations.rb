@@ -1,12 +1,11 @@
 ActiveAdmin.register Situation do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.situations.titre.nouvelle"
 
   permit_params :libelle, :nom_technique, :questionnaire_id, :questionnaire_entrainement_id,
                 :description, :illustration
 
-  filter :libelle
-  filter :nom_technique
-  filter :description
+  config.filters = false
 
   includes :questionnaire, :questionnaire_entrainement, illustration_attachment: :blob
 

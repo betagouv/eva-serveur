@@ -28,4 +28,29 @@ RSpec.describe Situation, type: :model do
       end
     end
   end
+
+  describe ".libelle_nom_technique_ou_description_contient" do
+    let!(:situation) do
+      create :situation, libelle: "Café de la place", nom_technique: "cafe_de_la_place",
+                         description: "Évaluation de la littératie"
+    end
+    let!(:autre) do
+      create :situation, libelle: "Tri", nom_technique: "tri", description: "Trier des objets"
+    end
+
+    it "trouve une situation par son libellé, sans tenir compte des accents ni de la casse" do
+      expect(described_class.libelle_nom_technique_ou_description_contient("CAFE"))
+        .to eq [ situation ]
+    end
+
+    it "trouve une situation par son nom technique" do
+      expect(described_class.libelle_nom_technique_ou_description_contient("de_la_place"))
+        .to eq [ situation ]
+    end
+
+    it "trouve une situation par sa description" do
+      expect(described_class.libelle_nom_technique_ou_description_contient("litteratie"))
+        .to eq [ situation ]
+    end
+  end
 end

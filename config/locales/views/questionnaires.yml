@@ -4,3 +4,18 @@ fr:
       action_items:
         exporter_questionnaire: Exporter le questionnaire
         exporter_questions: Exporter le contenu des questions
+      titre:
+        nouveau: Ajouter un questionnaire
+        importer: Importer un questionnaire en XLS
+      tableau:
+        nombre_questionnaires:
+          one: "1 questionnaire"
+          other: "%{count} questionnaires"
+      filtres:
+        rechercher: Rechercher un questionnaire
+        lancer_recherche: Rechercher
+        question: Question
+        rechercher_question: Rechercher une question
+        tags:
+          recherche: "Recherche : %{valeur}"
+          question: "Question : %{valeur}"

@@ -10,19 +10,58 @@ describe 'Admin - Questionnaire', type: :feature do
 
     it { expect(page).to have_content 'Numératie et Litératie' }
 
+    it "propose l'ajout et l'import d'un questionnaire à côté du titre" do
+      within("#title_bar") do
+        chemin_import = admin_import_xls_path(model: "questionnaire",
+                                              redirect_to: admin_questionnaires_path)
+        expect(page).to have_link I18n.t("admin.questionnaires.titre.importer"), href: chemin_import
+        click_link I18n.t("admin.questionnaires.titre.nouveau")
+      end
+
+      expect(page).to have_current_path(new_admin_questionnaire_path)
+    end
+
+    it "affiche le nombre de questionnaires sous le tableau" do
+      create :questionnaire, libelle: "Autre"
+      visit admin_questionnaires_path
+
+      nombre = I18n.t("admin.questionnaires.tableau.nombre_questionnaires", count: 2)
+      expect(page).to have_content nombre
+    end
+
+    it "recherche dans le libellé, sans tenir compte des accents" do
+      create :questionnaire, libelle: "Sécurité"
+      visit admin_questionnaires_path
+
+      fill_in I18n.t("admin.questionnaires.filtres.rechercher"), with: "litera"
+      click_button I18n.t("admin.questionnaires.filtres.lancer_recherche")
+
+      within("#referentiel-component") do
+        expect(page).to have_content "Numératie et Litératie"
+        expect(page).not_to have_content "Sécurité"
+      end
+      tag = I18n.t("admin.questionnaires.filtres.tags.recherche", valeur: "litera")
+      expect(page).to have_link tag
+    end
+
     context "avec filtre par question" do
       let(:question_associee) { create(:question_saisie, libelle: "Question filtre") }
       let!(:questionnaire_filtre) do
         create(:questionnaire, libelle: "Questionnaire filtré", questions: [ question_associee ])
       end
-      let!(:questionnaire_hors_filtre) {
- create(:questionnaire, libelle: "Questionnaire non filtré") }
+      let!(:questionnaire_hors_filtre) do
+        create(:questionnaire, libelle: "Questionnaire non filtré")
+      end
 
-      it "charge l'index sans erreur 500 et applique le filtre" do
+      it "n'affiche que les questionnaires contenant la question, avec un tag pour le retirer" do
         visit admin_questionnaires_path(q: { questions_id_eq: question_associee.id })
 
         expect(page).to have_content("Questionnaire filtré")
         expect(page).not_to have_content("Questionnaire non filtré")
+
+        click_link I18n.t("admin.questionnaires.filtres.tags.question",
+                          valeur: question_associee.display_name)
+        expect(page).to have_content("Questionnaire non filtré")
       end
     end
   end

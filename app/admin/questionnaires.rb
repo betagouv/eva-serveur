@@ -4,16 +4,19 @@ ActiveAdmin.register Questionnaire do
   permit_params :libelle, :nom_technique,
                 questionnaires_questions_attributes: %i[id question_id _destroy]
 
-  filter :libelle, filters: [ :contains_unaccent, :eq ]
-  filter :questions_id,
-         as: :search_select_filter,
-         label: "Question",
-         url: proc { admin_questions_path },
-         fields: %i[libelle nom_technique],
-         display_name: "display_name",
-         method_model: Question,
-         minimum_input_length: 2,
-         order_by: "libelle_asc"
+  config.filters = false
+  config.remove_action_item(:new)
+
+  contenu_dans_titre do
+    safe_join([
+      render(BoutonDsfrComponent.new(
+        admin_import_xls_path(model: "questionnaire", redirect_to: admin_questionnaires_path),
+        tag: :a, type: :secondary, size: :sm
+      ).with_content(t("admin.questionnaires.titre.importer"))),
+      render(BoutonDsfrComponent.new(new_admin_questionnaire_path, tag: :a, size: :sm)
+                                .with_content(t("admin.questionnaires.titre.nouveau")))
+    ])
+  end
 
   member_action :export_questions, method: :get
 
@@ -33,11 +36,6 @@ ActiveAdmin.register Questionnaire do
       type: :secondary,
       size: :sm
     ).with_content(t("admin.questionnaires.action_items.exporter_questions"))
-  end
-
-  action_item :import_xls, only: :index do
-    link_to "Importer un questionnaire en XLS",
-            admin_import_xls_path(model: "questionnaire", redirect_to: admin_questionnaires_path)
   end
 
   member_action :export, method: :get do

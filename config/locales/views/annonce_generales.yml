@@ -1,0 +1,12 @@
+fr:
+  admin:
+    annonce_generales:
+      filtres:
+        affichages:
+          "true": "Oui"
+          "false": "Non"
+        tags:
+          recherche: "Recherche : %{valeur}"
+          affichage: "Affichage : %{valeur}"
+          depuis: "Créée depuis le %{valeur}"
+          avant: "Créée avant le %{valeur}"

@@ -1,0 +1,7 @@
+fr:
+  admin:
+    source_aides:
+      filtres:
+        tags:
+          recherche: "Recherche : %{valeur}"
+          categorie: "Catégorie : %{valeur}"

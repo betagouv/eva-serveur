@@ -32,4 +32,19 @@ RSpec.describe SourceAide, type: :model do
       expect(described_class.new(url: "pas une url").domaine).to eq "pas une url"
     end
   end
+
+  describe ".titre_ou_description_contient" do
+    let!(:source) do
+      create :source_aide, titre: "Présenter l'évaluation", description: "Guide de démarrage"
+    end
+    let!(:autre) { create :source_aide, titre: "Vidéo", description: "Restituer les résultats" }
+
+    it "trouve une source par son titre, sans tenir compte des accents ni de la casse" do
+      expect(described_class.titre_ou_description_contient("EVALUATION")).to eq [ source ]
+    end
+
+    it "trouve une source par sa description" do
+      expect(described_class.titre_ou_description_contient("demarrage")).to eq [ source ]
+    end
+  end
 end

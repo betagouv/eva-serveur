@@ -4,6 +4,20 @@ class SourceAide < ApplicationRecord
 
   validates :titre, :description, :url, :categorie, :type_document, presence: true
 
+  scope :titre_ou_description_contient, lambda { |terme|
+    motif = "%#{sanitize_sql_like(terme.to_s)}%"
+    where("unaccent(source_aides.titre) ILIKE unaccent(:motif) " \
+          "OR unaccent(source_aides.description) ILIKE unaccent(:motif)", motif: motif)
+  }
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[titre_ou_description_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[titre_ou_description_contient]
+  end
+
   def display_name
     titre
   end

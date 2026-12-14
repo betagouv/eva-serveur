@@ -1,7 +1,16 @@
 fr:
   admin:
     source_aides:
+      titre:
+        nouvelle: Nouvelle source d'aide
+      index:
+        nombre_sources_aide:
+          one: "1 source d'aide"
+          other: "%{count} sources d'aide"
       filtres:
+        rechercher: Rechercher par titre ou description
+        lancer_recherche: Rechercher
+        categorie: Catégorie
         tags:
           recherche: "Recherche : %{valeur}"
           categorie: "Catégorie : %{valeur}"

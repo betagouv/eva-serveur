@@ -1,47 +1,36 @@
 <%# locals: (chemin:, regions:, filtre_type_structure: false, filtre_usage: true, filtre_statistiques: false) %>
-<% q = params[:q] || {} %>
-<div id="structures-filtres" class="filtres-liste fr-mb-2w" data-filtres-liste-conteneur>
-  <%= form_with url: chemin.call({}), method: :get, local: true,
-                class: "filtres-liste__barre", data: { filtres_liste: true } do %>
-    <% params.slice(:order).compact_blank.each do |cle, valeur| %>
-      <%= hidden_field_tag cle, valeur, id: nil %>
-    <% end %>
-
-    <div class="filtres-liste__recherche">
-      <%= render BarreRechercheComponent.new(champ: "q[nom_contains_unaccent]", valeur: q[:nom_contains_unaccent],
-                                             libelle: t("admin.structures.filtres.rechercher"),
-                                             libelle_bouton: t("admin.structures.filtres.lancer_recherche")) %>
-    </div>
-
-    <% if filtre_type_structure %>
-      <%= render "admin/filtres_liste/filtre_recherche", libelle: t("admin.structures.filtres.type_structure"),
-                                                         menu: "filtre-type-structure", affichage: "libelle",
-                                                         options: collection_types_structures.map { |libelle, id| { id:, libelle: } },
-                                                         libelle_champ: t("admin.structures.filtres.rechercher_type_structure"),
-                                                         cle: "type_structure_eq" %>
-    <% end %>
-    <% if filtre_usage && current_compte.anlci? %>
-      <%= render "admin/filtres_liste/filtre_cases", libelle: t("admin.structures.filtres.usage"),
-                                                     menu: "filtre-usage", cle: "usage_in",
-                                                     options: collection_usages %>
-    <% end %>
-    <%= render "admin/filtres_liste/filtre_cases", libelle: t("admin.structures.filtres.region"),
-                                                   menu: "filtre-region", cle: "region_in",
-                                                   options: regions.map { [ it, it ] } %>
-
-    <%= render "admin/filtres_liste/filtre_periode", libelle: t("admin.structures.filtres.periode"),
-                                                               libelle_depuis: t("admin.structures.filtres.creee_depuis"), libelle_avant: t("admin.structures.filtres.creee_avant") %>
-    <% if filtre_statistiques && current_compte.superadmin? %>
-      <%= render "admin/filtres_liste/filtre_radio", libelle: t("admin.structures.filtres.statistiques.libelle"),
-                                                     menu: "filtre-statistiques", nom: "scope",
-                                                     options: options_statistiques, choisie: current_scope&.id %>
-    <% end %>
+<%= render FiltresListeComponent.new(
+      id: "structures-filtres",
+      url: chemin.call({}),
+      q: params[:q],
+      recherche: { champ: "nom_contains_unaccent", libelle: t("admin.structures.filtres.rechercher"),
+                   libelle_bouton: t("admin.structures.filtres.lancer_recherche") },
+      parametres_conserves: params.permit(:order, :scope).to_h,
+      parametres_soumis: params.permit(:order).to_h,
+      filtres_actifs: Structures::FiltresActifs.new(
+        params[:q]&.to_unsafe_h,
+        statistique: (current_scope&.id if filtre_statistiques && current_compte.superadmin?)
+      ).filtres
+    ) do |filtres| %>
+  <% if filtre_type_structure %>
+    <% filtres.with_filtre_recherche(libelle: t("admin.structures.filtres.type_structure"),
+                                     menu: "filtre-type-structure", affichage: "libelle",
+                                     options: collection_types_structures.map { |libelle, id| { id:, libelle: } },
+                                     libelle_champ: t("admin.structures.filtres.rechercher_type_structure"),
+                                     champ: "type_structure_eq") %>
   <% end %>
-
-  <%= render "admin/filtres_liste/filtres_actifs",
-             filtres: Structures::FiltresActifs.new(
-               params[:q]&.to_unsafe_h,
-               statistique: (current_scope&.id if filtre_statistiques && current_compte.superadmin?)
-             ).filtres,
-             chemin: chemin, parametres: params.permit(:order, :scope).to_h.compact_blank %>
-</div>
+  <% if filtre_usage && current_compte.anlci? %>
+    <% filtres.with_filtre_cases_a_cocher(libelle: t("admin.structures.filtres.usage"), menu: "filtre-usage",
+                                          champ: "usage_in", options: collection_usages) %>
+  <% end %>
+  <% filtres.with_filtre_cases_a_cocher(libelle: t("admin.structures.filtres.region"), menu: "filtre-region",
+                                        champ: "region_in", options: regions.map { [ it, it ] }) %>
+  <% filtres.with_filtre_periode(libelle: t("admin.structures.filtres.periode"),
+                                 libelle_depuis: t("admin.structures.filtres.creee_depuis"),
+                                 libelle_avant: t("admin.structures.filtres.creee_avant")) %>
+  <% if filtre_statistiques && current_compte.superadmin? %>
+    <% filtres.with_filtre_boutons_radio(libelle: t("admin.structures.filtres.statistiques.libelle"),
+                                         menu: "filtre-statistiques", nom: "scope",
+                                         options: options_statistiques, choisie: current_scope&.id) %>
+  <% end %>
+<% end %>

@@ -6,14 +6,14 @@
       <% filtres.each do |filtre| %>
         <li>
           <%= link_to filtre.libelle,
-                      chemin.call(parametres.merge(q: filtre.q.presence)),
+                      chemin.call(parametres.except(*filtre.parametres_retires).merge(q: filtre.q.presence)),
                       class: "fr-tag fr-tag--sm fr-tag--dismiss fr-mb-0",
                       data: { filtres_liste_lien: true },
                       aria: { label: t("admin.filtres_liste.retirer", libelle: filtre.libelle) } %>
         </li>
       <% end %>
     </ul>
-    <%= render BoutonDsfrComponent.new(chemin.call(parametres),
+    <%= render BoutonDsfrComponent.new(chemin.call(parametres.except(*filtres.flat_map(&:parametres_retires))),
                                        tag: :a, type: :tertiary_no_outline, size: :sm,
                                        data: { filtres_liste_lien: true }) do %>
       <%= t("admin.filtres_liste.reinitialiser") %>

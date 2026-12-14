@@ -1,6 +1,7 @@
 module FiltresListe
   # Décrit en tags les filtres appliqués à une liste : chaque tag porte les paramètres
-  # de recherche (q) de la liste sans ce filtre.
+  # de recherche (q) de la liste sans ce filtre. La statistique choisie (scope ActiveAdmin
+  # hors de q) a aussi son tag, qui retire le paramètre scope.
   #
   # definitions, dans l'ordre d'affichage :
   #   { type: :recherche, cle:, tag: }
@@ -10,19 +11,36 @@ module FiltresListe
   #   { type: :liste, cle:, tag: }  # idem, la valeur sert de libellé
   #   { type: :date, cle:, tag: }
   class FiltresActifs
-    Filtre = Data.define(:libelle, :q)
+    Filtre = Data.define(:libelle, :q, :parametres_retires) do
+      def initialize(libelle:, q:, parametres_retires: [])
+        super
+      end
+    end
 
-    def initialize(q, cles_tags:, definitions:)
+    def initialize(q, cles_tags:, definitions:, statistique: nil, traduction_statistiques: nil)
       @q = (q || {}).to_h.transform_keys(&:to_s)
       @cles_tags = cles_tags
       @definitions = definitions
+      @statistique = statistique.to_s
+      @traduction_statistiques = traduction_statistiques
     end
 
     def filtres
-      @definitions.flat_map { |definition| Array(filtre_pour(definition)) }.compact
+      filtres = @definitions.flat_map { |definition| Array(filtre_pour(definition)) }.compact
+      filtres << filtre_statistique if statistique_choisie?
+      filtres
     end
 
     private
+
+    def statistique_choisie?
+      @statistique.present? && @statistique != "all"
+    end
+
+    def filtre_statistique
+      valeur = I18n.t("#{@traduction_statistiques}.#{@statistique}")
+      Filtre.new(I18n.t("#{@cles_tags}.statistiques", valeur: valeur), @q, [ "scope" ])
+    end
 
     def filtre_pour(definition)
       send(:"filtre_#{definition[:type]}", definition[:cle].to_s, definition)

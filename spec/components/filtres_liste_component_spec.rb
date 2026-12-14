@@ -219,4 +219,22 @@ describe FiltresListeComponent, type: :component do
       expect(tag[:href]).to eq("/admin/campagnes?order=libelle_asc&scope=actives")
     end
   end
+
+  context "quand un filtre actif retire un paramètre de la liste" do
+    let(:parametres_conserves) { { order: "libelle_asc", scope: "inactives" } }
+    let(:parametres_soumis) { { order: "libelle_asc" } }
+    let(:filtres_actifs) do
+      [ FiltresListe::FiltresActifs::Filtre.new("Statistiques : Inactives", {}, [ "scope" ]) ]
+    end
+
+    it "retire ce paramètre avec son tag" do
+      tag = page.find("a.fr-tag--dismiss", text: "Statistiques : Inactives")
+      expect(tag[:href]).to eq("/admin/campagnes?order=libelle_asc")
+    end
+
+    it "retire ce paramètre en réinitialisant les filtres" do
+      expect(page).to have_link(I18n.t("admin.filtres_liste.reinitialiser"),
+                                href: "/admin/campagnes?order=libelle_asc")
+    end
+  end
 end

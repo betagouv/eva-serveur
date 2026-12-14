@@ -53,4 +53,22 @@ describe Comptes::FiltresActifs do
     expect(libelles({ "created_at_gteq" => "2026-01-15" }))
       .to eq [ I18n.t("admin.comptes.filtres.tags.depuis", valeur: date) ]
   end
+
+  describe "statistique choisie" do
+    it "la décrit par un tag qui retire la statistique" do
+      filtre = described_class.new({}, structures: Structure.all, statistique: "actives")
+                              .filtres.sole
+
+      expect(filtre.libelle).to eq I18n.t(
+        "admin.comptes.filtres.tags.statistiques",
+        valeur: I18n.t("admin.comptes.filtres.statistiques.actives")
+      )
+      expect(filtre.parametres_retires).to eq [ "scope" ]
+    end
+
+    it "n'ajoute pas de tag pour Tout" do
+      expect(described_class.new({}, structures: Structure.all, statistique: "all").filtres)
+        .to be_empty
+    end
+  end
 end

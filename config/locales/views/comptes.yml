@@ -43,6 +43,7 @@ fr:
           avant: "Créé avant le %{valeur}"
           type_structure: "Type de structure : %{valeur}"
           region: "Région : %{valeur}"
+          statistiques: "Statistiques : %{valeur}"
       action_items:
         voir_campagnes:
           zero: Aucune campagne

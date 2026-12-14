@@ -1,8 +1,10 @@
 module Structures
   class FiltresActifs
-    def initialize(q)
+    def initialize(q, statistique: nil)
       @filtres_actifs = FiltresListe::FiltresActifs.new(
         q, cles_tags: "admin.structures.filtres.tags",
+           statistique: statistique,
+           traduction_statistiques: "admin.structures.filtres.statistiques",
            definitions: [
              { type: :recherche, cle: "nom_contains_unaccent", tag: :recherche },
              { type: :liste, cle: "type_structure_eq", tag: :type_structure,

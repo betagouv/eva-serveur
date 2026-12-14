@@ -35,8 +35,8 @@ fr:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"
           campagne: "Campagne : %{valeur}"
-          depuis: "Créée depuis le %{valeur}"
-          avant: "Créée avant le %{valeur}"
+          depuis: "Débutée depuis le %{valeur}"
+          avant: "Débutée avant le %{valeur}"
           responsable: "Responsable : %{valeur}"
           suivi: "Suivi : %{valeur}"
       tableau:

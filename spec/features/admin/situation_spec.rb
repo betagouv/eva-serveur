@@ -43,6 +43,13 @@ describe 'Admin - Situation', type: :feature do
 
       expect(page).to have_current_path new_admin_situation_path
     end
+
+    it "affiche N/A pour les questionnaires non renseignés" do
+      within "#referentiel" do
+        expect(page).to have_content I18n.t("admin.situations.tableau.non_applicable"),
+                                     count: 2
+      end
+    end
   end
 
   describe '#show' do

@@ -1,5 +1,6 @@
 ActiveAdmin.register Opco do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.opcos.titre.nouveau"
 
   permit_params :nom, :financeur, :logo, :telephone, :url, :email, :url_contact,
                 :visuel_offre_services, :supprimer_visuel_offre_services, :url_offre_services,
@@ -8,8 +9,9 @@ ActiveAdmin.register Opco do
                   :id, :parcours_type_id, :_destroy
                 ]
 
-  filter :nom
-  filter :financeur
+  config.filters = false
+
+  includes logo_attachment: :blob
 
   show do
     render partial: "show"

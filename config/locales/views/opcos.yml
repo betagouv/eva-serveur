@@ -1,7 +1,16 @@
 fr:
   admin:
     opcos:
+      titre:
+        nouveau: Créer un opérateur de compétences
+      index:
+        nombre_opcos:
+          one: "1 opérateur de compétences"
+          other: "%{count} opérateurs de compétences"
       filtres:
+        rechercher: Rechercher un opérateur
+        lancer_recherche: Rechercher
+        financeur: Financeur
         financeurs:
           "true": "Oui"
           "false": "Non"

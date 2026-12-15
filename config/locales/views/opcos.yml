@@ -1,0 +1,10 @@
+fr:
+  admin:
+    opcos:
+      filtres:
+        financeurs:
+          "true": "Oui"
+          "false": "Non"
+        tags:
+          recherche: "Recherche : %{valeur}"
+          financeur: "Financeur : %{valeur}"

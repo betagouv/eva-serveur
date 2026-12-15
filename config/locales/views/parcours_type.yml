@@ -4,7 +4,16 @@ fr:
       form:
         hint_actif: Activez pour le faire apparaitre dans le formulaire de création de campagne
         hint_position: Détermine l'ordre d'affichage à la création de campagne
+      titre:
+        nouveau: Créer un parcours type
+      index:
+        nombre_parcours_type:
+          one: "1 parcours type"
+          other: "%{count} parcours type"
       filtres:
+        rechercher: Rechercher un parcours type
+        lancer_recherche: Rechercher
+        periode: Période
         tags:
           recherche: "Recherche : %{valeur}"
           type_de_programme: "Type de programme : %{valeur}"

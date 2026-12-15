@@ -9,8 +9,6 @@ describe "Admin - Listes des référentiels", type: :feature do
   after { Bullet.enable = true }
 
   {
-    ParcoursType => [ :admin_parcours_type_index_path, ->(nom) {
- create :parcours_type, libelle: nom } ],
     Questionnaire => [ :admin_questionnaires_path, ->(nom) {
  create :questionnaire, libelle: nom } ],
     QuestionQcm => [ :admin_question_qcms_path, ->(nom) { create :question_qcm, libelle: nom } ],

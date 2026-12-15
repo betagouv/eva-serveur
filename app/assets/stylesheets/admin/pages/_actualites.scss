@@ -2,8 +2,14 @@
   &.index {
     .actualites {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 1.25rem;
+    }
+
+    // Le .fr-table annule l'espacement de texte du DSFR ; ce pied de liste n'est pas dans
+    // un .fr-table, on l'annule ici pour que la pagination n'ait pas de marge basse.
+    .fr-table__footer {
+      --text-spacing: 0;
     }
   }
 }

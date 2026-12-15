@@ -1,15 +1,12 @@
 ActiveAdmin.register ParcoursType do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.parcours_type.titre.nouveau"
 
   permit_params :libelle, :actif, :position, :nom_technique,
                 :duree_moyenne, :description, :type_de_programme,
                 situations_configurations_attributes: %i[id situation_id questionnaire_id _destroy]
 
-  filter :libelle, filters: [ :contains_unaccent, :eq ]
-  filter :nom_technique
-  filter :type_de_programme, as: :select
-  filter :description, filters: [ :contains_unaccent, :eq ]
-  filter :created_at
+  config.filters = false
 
   form partial: "form"
 

@@ -3,6 +3,10 @@ class Opco < ApplicationRecord
   validate :doit_avoir_au_moins_un_parcours_type
   validate :url_offre_services_doit_etre_une_url_http_ou_https
   scope :financeurs, -> { where(financeur: true) }
+  scope :nom_contient, lambda { |terme|
+    where("unaccent(opcos.nom) ILIKE unaccent(:motif)",
+          motif: "%#{sanitize_sql_like(terme.to_s)}%")
+  }
   before_validation :normalise_idcc
   has_many :opco_parcours_types, dependent: :destroy
   has_many :parcours_types, through: :opco_parcours_types
@@ -24,6 +28,14 @@ class Opco < ApplicationRecord
   attr_accessor :supprimer_visuel_offre_services, :idcc_texte
 
   after_update :supprime_visuel_offre_services
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[nom_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[nom_contient]
+  end
 
   def display_name
     nom

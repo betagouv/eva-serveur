@@ -9,6 +9,15 @@ RSpec.describe Opco, type: :model do
   it { is_expected.to have_many(:opco_parcours_types).dependent(:destroy) }
   it { is_expected.to have_many(:parcours_types).through(:opco_parcours_types) }
 
+  describe ".nom_contient" do
+    let!(:opco) { create(:opco, nom: "Opco Santé") }
+    let!(:autre) { create(:opco, nom: "Uniformation") }
+
+    it "trouve un opérateur par son nom, sans tenir compte des accents ni de la casse" do
+      expect(described_class.nom_contient("SANTE")).to eq [ opco ]
+    end
+  end
+
   describe "validation parcours_types" do
     it "est invalide sans parcours type associé" do
       opco = build(:opco)

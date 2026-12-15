@@ -18,12 +18,12 @@ fr:
       filtres:
         rechercher: Rechercher un compte
         lancer_recherche: Rechercher
-        structure: Structure locale
+        structure: Structure
         rechercher_structure: Rechercher une structure
         periode: Période
         tags:
           recherche: "Recherche : %{valeur}"
-          structure: "Structure locale : %{valeur}"
+          structure: "Structure : %{valeur}"
           depuis: "Débutée depuis le %{valeur}"
           avant: "Débutée avant le %{valeur}"
       index:

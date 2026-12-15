@@ -37,8 +37,9 @@
       description: Supprime définitivement les comptes supprimés sans évaluation et leurs campagnes (job exécuté chaque jour)
       enabled: true
     redimensionne_illustrations_job:
+      cron: "0 5 * * *"
       class: RedimensionneIllustrationsJob
-      description: Redimensionne les illustrations des questions
+      description: Génère les variantes d'images manquantes (questions, OPCO…), par exemple après un changement de SECRET_KEY_BASE (job exécuté chaque jour)
       enabled: true
     recyclage_navigateur_pdf_job:
       cron: "0 4 * * *"

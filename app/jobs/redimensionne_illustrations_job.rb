@@ -2,10 +2,8 @@ class RedimensionneIllustrationsJob < ApplicationJob
   queue_as :default
 
   def perform
-    Question.find_each do |question|
-      next unless question.illustration.attached?
-
-      RedimensionneIllustrationJob.perform_later(question)
+    VariantesNommees.new.chaque do |piece_jointe, nom|
+      RedimensionneIllustrationJob.perform_later(piece_jointe.record, piece_jointe.name, nom.to_s)
     end
   end
 end

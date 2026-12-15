@@ -1,0 +1,8 @@
+fr:
+  admin:
+    actualites:
+      filtres:
+        tags:
+          recherche: "Recherche : %{valeur}"
+          depuis: "Créée depuis le %{valeur}"
+          avant: "Créée avant le %{valeur}"

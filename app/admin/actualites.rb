@@ -1,11 +1,13 @@
 ActiveAdmin.register Actualite do
+  liste_dsfr
+  bouton_nouveau_dans_titre "active_admin.resources.actualite.new_model"
+
   permit_params :titre, :contenu, :categorie, :illustration
 
-  filter :titre, filters: [ :contains_unaccent, :eq ]
-  filter :contenu, filters: [ :contains_unaccent, :eq ]
-  filter :created_at
+  config.filters = false
+  config.per_page = 12
 
-  includes :illustration_attachment
+  includes illustration_attachment: :blob
 
   config.sort_order = "created_at_desc"
 
@@ -21,10 +23,6 @@ ActiveAdmin.register Actualite do
       f.action :submit
       annulation_formulaire(f)
     end
-  end
-
-  index download_links: false do
-    render partial: "actualites", locals: { actualites: actualites }
   end
 
   show do

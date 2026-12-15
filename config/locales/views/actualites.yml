@@ -1,7 +1,14 @@
 fr:
   admin:
     actualites:
+      index:
+        nombre_actualites:
+          one: "1 actualité"
+          other: "%{count} actualités"
       filtres:
+        rechercher: Rechercher une actualité
+        lancer_recherche: Rechercher
+        periode: Période
         tags:
           recherche: "Recherche : %{valeur}"
           depuis: "Créée depuis le %{valeur}"

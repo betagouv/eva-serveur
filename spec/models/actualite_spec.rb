@@ -10,6 +10,18 @@ describe Actualite do
     it { is_expected.to validate_length_of(:titre).is_at_most(100) }
   end
 
+  describe ".titre_ou_contenu_contient" do
+    let!(:par_titre) { create :actualite, titre: "Évaluation sécurité", contenu: "Bientôt" }
+    let!(:par_contenu) { create :actualite, titre: "Nouveauté", contenu: "Parcours Sécurité" }
+    let!(:autre) { create :actualite, titre: "Congés", contenu: "Fermeture estivale" }
+
+    it "trouve les actualités dont le titre ou le contenu contient la saisie, " \
+       "sans tenir compte des accents ni de la casse" do
+      expect(described_class.titre_ou_contenu_contient("SECURITE"))
+        .to contain_exactly(par_titre, par_contenu)
+    end
+  end
+
   describe '#recentes_sauf_moi' do
     let!(:actualite1) { create :actualite, titre: 'titre1' }
     let!(:actualite2) { create :actualite, titre: 'titre2' }

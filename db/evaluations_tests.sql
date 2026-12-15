@@ -741,7 +741,10 @@ Sur votre tableau de bord, il est désormais possible de lancer une campagne dir
 
 **Restitutions** 
 Vous l''avez peut-être remarqué ces dernières semaines, vos boutons d''actions (comme "Modifier" ou "Supprimer") se trouvent désormais en marge de vos pages, sur la droite. 
-Enfin, l''entête "Détails" des évaluations a été revue pour être plus lisible et plus concise. Nous avons également revu le bouton d''export en PDF afin de le rendre bien plus visible qu''avant.', 2, '2021-09-29 15:47:53.411762', '2021-09-29 15:48:13.6313');
+Enfin, l''entête "Détails" des évaluations a été revue pour être plus lisible et plus concise. Nous avons également revu le bouton d''export en PDF afin de le rendre bien plus visible qu''avant.', 2, '2021-09-29 15:47:53.411762', '2021-09-29 15:48:13.6313'),
+	('f6535ecd-441c-4252-aca1-7a94f6b0de88', 'Nouveau service : EVAPRO !', 'Actualité de démonstration 1.', 2, '2026-11-20 10:00:00', '2026-11-20 10:00:00'),
+	('5975aa4b-f38f-4ca1-b94c-4a8d301242be', 'Les nouvelles vidéos tutos sont en ligne !', 'Actualité de démonstration 2.', 2, '2026-11-25 10:00:00', '2026-11-25 10:00:00'),
+	('b2a5f4ab-4b74-4b6d-ae7f-fbb9e4d17ef8', 'Il y a du nouveau dans l’accès aux résultats !', 'Actualité de démonstration 3.', 2, '2026-12-01 10:00:00', '2026-12-01 10:00:00');
 
 
 --
@@ -84744,6 +84747,18 @@ INSERT INTO public.active_storage_attachments (name, record_type, created_at, id
 	('illustration', 'Situation', '2022-12-02 15:55:03', 'e918f29f-7e0a-4d60-8b7d-01505997bfe2', 'c05271f1-860c-4e22-8525-eda392f6afc2', 'e05619a7-ea29-49ba-8aeb-962c01b34d3b'),
 	('illustration', 'Situation', '2022-12-02 15:56:22', '1b32d419-0a8c-47b3-9471-35debd26981d', 'e03d3eef-ce00-4b19-bcc2-e242f5d9b974', '56950c03-d386-4918-bc41-11800078fd8e'),
 	('illustration', 'Actualite', '2026-09-17 07:37:32', 'd4e8f1a2-6b3c-4f95-8d7e-1a2b3c4d5e6f', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'f9229368-7c0e-4329-97f3-33fce9d50ee5'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', 'b1c951ca-b09c-4f7b-87bf-d84a37e355c5', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '8e25ff05-f81a-49cc-a72a-78035eb09c3c'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '989888c5-3254-4e0d-9727-57f5d9cfbfda', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'df657e51-7ab4-45e5-94f5-58e7bdd0891d'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '1ea2fd19-7992-4100-bf13-81959813b381', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '415460ea-9412-4317-aebf-c94af1e0b4e7'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '3a004ccb-cea5-4157-a5cb-c01f9e2ca6a4', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'c2e95931-f59b-4f98-be9c-98a5bd701735'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '79171e22-61a3-4fc1-9b3a-c69b005d105d', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '1895a9c4-eb3e-4dfa-b96f-944a1ebae079'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '2095d098-35f1-4387-b6eb-76bce322da57', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'eb302128-0311-4667-a5a2-d3fdb6fdd70c'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '29bca631-5520-4699-ac5f-b0f3d2c7646e', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '6227a79b-d219-4995-b897-bce1aeeedcaf'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '96455441-8d82-45bf-95d8-3fd88cc2d76c', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'fe556e23-0385-43fa-b8bb-9d06553af607'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '15960b4b-0986-40a5-bc81-9d5358ba9555', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '2ed876ce-e73e-47d8-9690-e53331d02d23'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '25840b20-3a64-4686-882e-c29b4acedd48', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'f6535ecd-441c-4252-aca1-7a94f6b0de88'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '8f0f85a2-b29d-4f10-b01b-640d71ed5f23', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', '5975aa4b-f38f-4ca1-b94c-4a8d301242be'),
+	('illustration', 'Actualite', '2026-09-17 07:37:32', '47c618e6-aae5-46e5-a23b-0e2248371624', 'c3f1cf73-a3c0-41d0-b031-8093fbb196e0', 'b2a5f4ab-4b74-4b6d-ae7f-fbb9e4d17ef8'),
 	('logo', 'Opco', '2026-10-26 10:15:18.166129', 'f80236d3-4c84-4b9a-8903-0004e167847c', '3328bbe3-22ab-4700-b403-b016216612d0', '29cc877a-722c-40e0-a769-83a5af9d1598'),
 	('visuel_offre_services', 'Opco', '2026-10-26 10:15:18.178919', '42c5c889-2ed5-49ab-a6eb-88923bb0cdd4', 'a295a6ff-d70d-4799-ba44-f927ce6e5035', '29cc877a-722c-40e0-a769-83a5af9d1598'),
 	('logo', 'Opco', '2026-10-26 11:00:28.988354', 'c08b8b62-1245-41c2-9046-843a154f68a4', '5eee818e-40f6-4640-8ef9-ba35b7e6608b', 'd00b2d34-8aad-49c6-b2ed-3b836821f725'),

@@ -3,7 +3,7 @@
     .actualites {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
+      gap: $dsfr-spacing-3w;
     }
 
     // Le .fr-table annule l'espacement de texte du DSFR ; ce pied de liste n'est pas dans

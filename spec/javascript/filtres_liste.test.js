@@ -230,3 +230,96 @@ test("applique l'option choisie", () => {
 
   expect(parametresDemandes().get("q[type_structure_eq]")).toBe("mission_locale");
 });
+
+describe("recherche pendant la saisie", () => {
+  function saisit(texte) {
+    const champ = document.querySelector("input[type=search]");
+    champ.value = texte;
+    champ.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function rechargementsDeListe() {
+    return global.fetch.mock.calls.filter((appel) => appel[1]?.headers?.Accept === "text/html");
+  }
+
+  beforeEach(() => { jest.useFakeTimers(); });
+  afterEach(() => { jest.useRealTimers(); });
+
+  test("met à jour la liste après une pause de 300 ms dans la frappe", () => {
+    saisit("dup");
+    jest.advanceTimersByTime(299);
+    expect(rechargementsDeListe()).toHaveLength(0);
+
+    jest.advanceTimersByTime(1);
+    expect(rechargementsDeListe()).toHaveLength(1);
+    expect(parametresDemandes().get("q[nom_ou_code_contient]")).toBe("dup");
+  });
+
+  test("ne recharge la liste qu'une fois pour des frappes rapprochées", () => {
+    saisit("d");
+    jest.advanceTimersByTime(200);
+    saisit("du");
+    jest.advanceTimersByTime(200);
+    saisit("dup");
+    jest.advanceTimersByTime(300);
+
+    expect(rechargementsDeListe()).toHaveLength(1);
+    expect(parametresDemandes().get("q[nom_ou_code_contient]")).toBe("dup");
+  });
+
+  test("ne crée pas d'entrée d'historique pendant la frappe", async () => {
+    const ajouts = jest.spyOn(window.history, "pushState");
+    saisit("dup");
+    jest.advanceTimersByTime(300);
+    jest.useRealTimers();
+    await attendLesPromesses();
+
+    expect(ajouts).not.toHaveBeenCalled();
+    expect(window.location.search).toContain("dup");
+    ajouts.mockRestore();
+  });
+
+  test("Entrée lance la recherche tout de suite, sans attendre la pause", () => {
+    saisit("dup");
+    formulaire().requestSubmit();
+    jest.advanceTimersByTime(300);
+
+    expect(rechargementsDeListe()).toHaveLength(1);
+  });
+
+  test("le retrait d'un filtre annule la recherche en attente", () => {
+    document.querySelector("[data-filtres-liste-zone=actifs]").innerHTML =
+      '<a href="/admin/beneficiaires" data-filtres-liste-lien>Reporté</a>';
+    saisit("dup");
+    document.querySelector("[data-filtres-liste-lien]")
+      .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
+    jest.advanceTimersByTime(300);
+
+    expect(rechargementsDeListe()).toHaveLength(1);
+    expect(rechargementsDeListe()[0][0]).toBe("http://localhost/admin/beneficiaires");
+  });
+});
+
+describe("annonce du nombre de résultats", () => {
+  function zoneAnnonce() {
+    return document.querySelector("[data-filtres-liste-annonce]");
+  }
+
+  test("prépare une zone lue par les lecteurs d'écran sans être affichée", () => {
+    expect(zoneAnnonce().getAttribute("aria-live")).toBe("polite");
+    expect(zoneAnnonce().classList.contains("fr-sr-only")).toBe(true);
+    expect(zoneAnnonce().textContent).toBe("");
+  });
+
+  test("annonce le nombre de résultats après la mise à jour de la liste", async () => {
+    pageRecue = `
+      <div data-filtres-liste-zone="resultats">
+        <p class="fr-table__detail">2 bénéficiaires sélectionnés</p>
+        <div class="fr-table__footer"><p class="fr-table__detail">3 bénéficiaires</p></div>
+      </div>`;
+    formulaire().requestSubmit();
+    await attendLesPromesses();
+
+    expect(zoneAnnonce().textContent).toBe("3 bénéficiaires");
+  });
+});

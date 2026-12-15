@@ -15,6 +15,21 @@ class ParcoursType < ApplicationRecord
 
   acts_as_paranoid
 
+  scope :libelle_nom_technique_ou_description_contient, lambda { |terme|
+    where("unaccent(parcours_type.libelle) ILIKE unaccent(:motif) " \
+          "OR unaccent(parcours_type.nom_technique) ILIKE unaccent(:motif) " \
+          "OR unaccent(parcours_type.description) ILIKE unaccent(:motif)",
+          motif: "%#{sanitize_sql_like(terme.to_s)}%")
+  }
+
+  def self.ransackable_scopes(_auth_object = nil)
+    %i[libelle_nom_technique_ou_description_contient]
+  end
+
+  def self.ransackable_scopes_skip_sanitize_args
+    %i[libelle_nom_technique_ou_description_contient]
+  end
+
   def self.types_programmes_eva
     %i[diagnostic positionnement]
   end

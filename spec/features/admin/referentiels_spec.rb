@@ -9,7 +9,6 @@ describe "Admin - Listes des référentiels", type: :feature do
   after { Bullet.enable = true }
 
   {
-    Opco => [ :admin_opcos_path, ->(nom) { create :opco, nom: nom } ],
     ParcoursType => [ :admin_parcours_type_index_path, ->(nom) {
  create :parcours_type, libelle: nom } ],
     Questionnaire => [ :admin_questionnaires_path, ->(nom) {

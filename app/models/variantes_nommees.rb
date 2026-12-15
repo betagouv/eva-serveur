@@ -1,21 +1,21 @@
 class VariantesNommees
-  def chaque
+  def pour_chaque_variante
     ActiveStorage::Attachment.joins(:blob).includes(:blob)
                              .where("active_storage_blobs.content_type LIKE 'image/%'")
                              .find_each do |piece_jointe|
       next unless piece_jointe.blob.variable?
 
-      noms(piece_jointe).each { |nom| yield piece_jointe, nom }
+      noms(piece_jointe).each { |nom_variante| yield piece_jointe, nom_variante }
     end
   end
 
   def manquantes
     resultat = []
-    chaque do |piece_jointe, nom|
-      next if piece_jointe.blob.service.exist?(piece_jointe.variant(nom).key)
+    pour_chaque_variante do |piece_jointe, nom_variante|
+      next if piece_jointe.blob.service.exist?(piece_jointe.variant(nom_variante).key)
 
       resultat << "#{piece_jointe.record_type}##{piece_jointe.record_id} " \
-                  "#{piece_jointe.name}/#{nom}"
+                  "#{piece_jointe.name}/#{nom_variante}"
     end
     resultat
   end

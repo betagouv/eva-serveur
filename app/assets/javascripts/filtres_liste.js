@@ -14,8 +14,35 @@
     if (actuel && nouveau) actuel.replaceWith(document.importNode(nouveau, true));
   }
 
-  function actualise(url, avecFormulaire) {
-    return fetch(url, { headers: { Accept: "text/html" } })
+  function zoneAnnonce() {
+    var zone = document.querySelector("[data-filtres-liste-annonce]");
+    if (zone) return zone;
+    zone = document.createElement("p");
+    zone.className = "fr-sr-only";
+    zone.setAttribute("aria-live", "polite");
+    zone.setAttribute("data-filtres-liste-annonce", "");
+    document.body.appendChild(zone);
+    return zone;
+  }
+
+  function annonceNombreResultats() {
+    var nombre = document.querySelector("[data-filtres-liste-zone=resultats] .fr-table__footer .fr-table__detail");
+    if (nombre) zoneAnnonce().textContent = nombre.textContent.trim();
+  }
+
+  var DELAI_SAISIE = 300;
+  var saisieEnAttente = null;
+  var requeteEnCours = null;
+
+  function annuleSaisieEnAttente() {
+    clearTimeout(saisieEnAttente);
+    saisieEnAttente = null;
+  }
+
+  function actualise(url, avecFormulaire, pendantLaSaisie) {
+    if (requeteEnCours) requeteEnCours.abort();
+    requeteEnCours = new AbortController();
+    return fetch(url, { headers: { Accept: "text/html" }, signal: requeteEnCours.signal })
       .then(function(reponse) { return reponse.text(); })
       .then(function(html) {
         var page = new DOMParser().parseFromString(html, "text/html");
@@ -26,9 +53,12 @@
           remplace(page, "[data-filtres-liste-zone=actifs]");
         }
         remplace(page, "[data-filtres-liste-zone=resultats]");
-        window.history.pushState({ filtresListe: true }, "", url);
+        annonceNombreResultats();
+        if (pendantLaSaisie) window.history.replaceState({ filtresListe: true }, "", url);
+        else window.history.pushState({ filtresListe: true }, "", url);
         document.dispatchEvent(new CustomEvent("resultats-actualises"));
-      });
+      })
+      .catch(function(erreur) { if (erreur.name !== "AbortError") throw erreur; });
   }
 
   function cherche(filtre, recherche, afficheResultats) {
@@ -97,12 +127,24 @@
 
   function init() {
     initialiseFormulaires();
+    // Créée dès le chargement : une zone aria-live insérée en même temps que son texte n'est pas lue.
+    if (document.querySelector("[data-filtres-liste]")) zoneAnnonce();
     if (ecouteursInstalles) return;
     ecouteursInstalles = true;
     document.addEventListener("submit", function(evenement) {
       if (!estFiltre(evenement.target)) return;
       evenement.preventDefault();
+      annuleSaisieEnAttente();
       actualise(urlFiltree(evenement.target), false);
+    });
+    document.addEventListener("input", function(evenement) {
+      var champ = evenement.target;
+      if (!estFiltre(champ.form) || !champ.matches("input[type=search]")) return;
+      annuleSaisieEnAttente();
+      saisieEnAttente = setTimeout(function() {
+        saisieEnAttente = null;
+        actualise(urlFiltree(champ.form), false, true);
+      }, DELAI_SAISIE);
     });
     document.addEventListener("change", function(evenement) {
       if (estFiltre(evenement.target.form) &&
@@ -114,6 +156,7 @@
       var lien = evenement.target.closest("[data-filtres-liste-lien]");
       if (!lien) return;
       evenement.preventDefault();
+      annuleSaisieEnAttente();
       actualise(lien.href, true);
     });
     window.addEventListener("popstate", function() { window.location.reload(); });

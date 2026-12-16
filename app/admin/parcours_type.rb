@@ -8,6 +8,14 @@ ActiveAdmin.register ParcoursType do
 
   config.filters = false
 
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= ParcoursTypes::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
+
   form partial: "form"
 
   show do

@@ -38,6 +38,18 @@ describe 'Admin - Situation', type: :feature do
       end
     end
 
+    context "quand la recherche ne trouve aucune situation" do
+      before do
+        fill_in I18n.t("admin.situations.filtres.rechercher"), with: "introuvable"
+        click_button I18n.t("admin.situations.filtres.lancer_recherche")
+      end
+
+      it "rappelle la saisie" do
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                            recherche: "introuvable")
+      end
+    end
+
     it "ouvre la création depuis le bouton de l'en-tête" do
       click_link I18n.t("admin.situations.titre.nouvelle")
 

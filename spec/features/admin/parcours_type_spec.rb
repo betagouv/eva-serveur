@@ -124,6 +124,17 @@ describe 'Admin - Parcours type', type: :feature do
       end
     end
 
+    context "quand les filtres ne trouvent aucun parcours type" do
+      before do
+        visit admin_parcours_type_index_path(q: { type_de_programme_in: [ "positionnement" ],
+                                                  created_at_lteq: "2026-02-01" })
+      end
+
+      it "renvoie aux filtres sélectionnés" do
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.filtres")
+      end
+    end
+
     context "quand on choisit une période" do
       before do
         fill_in I18n.t("admin.date_depuis"), with: "2026-02-01"

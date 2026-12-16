@@ -2,6 +2,7 @@ fr:
   admin:
     actualites:
       index:
+        aucun_resultat: Aucun résultat
         nombre_actualites:
           one: "1 actualité"
           other: "%{count} actualités"

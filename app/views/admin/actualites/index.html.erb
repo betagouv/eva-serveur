@@ -18,12 +18,20 @@
     <% end %>
   </div>
   <div class="fr-table__footer">
-    <div class="fr-table__footer--start">
-      <p class="fr-table__detail"><%= t(".nombre_actualites", count: collection.total_count) %></p>
-    </div>
-    <div class="fr-table__footer--middle">
-      <%= paginate collection, theme: "dsfr" %>
-    </div>
-    <div class="fr-table__footer--end"></div>
+    <% if collection.empty? %>
+      <div class="fr-table__footer--start">
+        <p class="fr-table__detail">
+          <%= FiltresListe::MessageAucunResultat.pour(filtres_actifs) || t(".aucun_resultat") %>
+        </p>
+      </div>
+    <% else %>
+      <div class="fr-table__footer--start">
+        <p class="fr-table__detail"><%= t(".nombre_actualites", count: collection.total_count) %></p>
+      </div>
+      <div class="fr-table__footer--middle">
+        <%= paginate collection, theme: "dsfr" %>
+      </div>
+      <div class="fr-table__footer--end"></div>
+    <% end %>
   </div>
 </div>

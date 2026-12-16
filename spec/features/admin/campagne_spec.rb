@@ -50,6 +50,14 @@ describe 'Admin - Campagne', type: :feature do
         expect(page).not_to have_content "A5RC8"
       end
 
+      it "rappelle la saisie quand la recherche ne trouve aucune campagne" do
+        fill_in I18n.t("admin.campagnes.filtres.rechercher"), with: "zzz"
+        click_button I18n.t("admin.campagnes.filtres.lancer_recherche")
+
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                            recherche: "zzz")
+      end
+
       it "affiche le statut de la campagne dans sa colonne" do
         ma_campagne.update!(privee: true)
         visit admin_campagnes_path

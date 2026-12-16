@@ -9,4 +9,12 @@ ActiveAdmin.register AnnonceGenerale do
   permit_params :texte, :afficher
 
   config.filters = false
+
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= AnnonceGenerales::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
 end

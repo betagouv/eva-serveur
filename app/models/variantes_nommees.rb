@@ -1,6 +1,6 @@
 class VariantesNommees
   def pour_chaque_variante
-    ActiveStorage::Attachment.joins(:blob).includes(:blob)
+    ActiveStorage::Attachment.joins(:blob).includes(:record, blob: :variant_records)
                              .where("active_storage_blobs.content_type LIKE 'image/%'")
                              .find_each do |piece_jointe|
       next unless piece_jointe.blob.variable?
@@ -10,10 +10,9 @@ class VariantesNommees
   end
 
   def manquantes
-    variantes_stockees = VariantesStockees.new
     resultat = []
     pour_chaque_variante do |piece_jointe, nom_variante|
-      next if variantes_stockees.stockee?(piece_jointe.variant(nom_variante).key)
+      next if piece_jointe.variant(nom_variante).key
 
       resultat << "#{piece_jointe.record_type}##{piece_jointe.record_id} " \
                   "#{piece_jointe.name}/#{nom_variante}"

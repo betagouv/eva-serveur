@@ -65,7 +65,6 @@ module EvaServeur
     }
 
     config.active_job.queue_adapter = :sidekiq
-    config.active_storage.track_variants = false
 
     # La configuration suivante est necessaire pour que image_tag puisse afficher des svg issuent d'active storage
     image_svg = ["image/svg+xml"]

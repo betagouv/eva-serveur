@@ -19,5 +19,15 @@ describe VariantesNommees do
 
       expect(described_class.new.manquantes).to be_empty
     end
+
+    it 'retrouve les variantes déjà générées après un changement de SECRET_KEY_BASE' do
+      question.illustration.variant(:defaut).processed
+      opco.logo.variant(:defaut).processed
+
+      allow(ActiveStorage).to receive(:verifier)
+        .and_return(ActiveSupport::MessageVerifier.new('nouveau secret'))
+
+      expect(described_class.new.manquantes).to be_empty
+    end
   end
 end

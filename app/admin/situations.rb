@@ -7,6 +7,14 @@ ActiveAdmin.register Situation do
 
   config.filters = false
 
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Situations::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
+
   includes :questionnaire, :questionnaire_entrainement, illustration_attachment: :blob
 
   form do |f|

@@ -190,6 +190,15 @@ describe 'Admin - Evaluation eva', type: :feature do
         end
       end
 
+      it "rappelle la saisie et les filtres quand aucune évaluation ne correspond" do
+        visit admin_evaluations_eva_path(q: { beneficiaire_nom_ou_code_contient: "introuvable",
+                                              statut_suivi_in: [ "reporte" ] })
+
+        expect(page).to have_content I18n.t(
+          "admin.filtres_liste.aucun_resultat.recherche_et_filtres", recherche: "introuvable"
+        )
+      end
+
       it "filtre par nom de bénéficiaire" do
         visit admin_evaluations_eva_path
         fill_in I18n.t("admin.evaluations_eva.filtres.rechercher"), with: "laure"

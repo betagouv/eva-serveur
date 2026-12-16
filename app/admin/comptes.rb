@@ -103,7 +103,7 @@ ActiveAdmin.register Compte do
 
     helper_method :peut_modifier_mot_de_passe?, :collection_roles, :roles_avec_description,
                   :structure_par_defaut, :champ_structure, :structures_filles,
-                  :compte_a_des_campagnes?, :options_statistiques
+                  :compte_a_des_campagnes?, :options_statistiques, :filtres_actifs
 
     def destroy
       destroy! do |format|
@@ -131,6 +131,12 @@ ActiveAdmin.register Compte do
 
     def statuts_activite
       @statuts_activite ||= Structures::StatutsActivite.new
+    end
+
+    def filtres_actifs
+      @filtres_actifs ||= Comptes::FiltresActifs.new(
+        params[:q]&.to_unsafe_h, structures: Structure.all, statistique: current_scope&.id
+      ).filtres
     end
 
     def options_statistiques

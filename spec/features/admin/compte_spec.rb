@@ -43,6 +43,14 @@ describe 'Admin - Compte', type: :feature do
       expect(page).to have_link I18n.t("admin.comptes.filtres.tags.recherche", valeur: "collegue")
     end
 
+    it "rappelle la saisie quand la recherche ne trouve aucun compte" do
+      fill_in I18n.t("admin.comptes.filtres.rechercher"), with: "introuvable"
+      click_button I18n.t("admin.comptes.filtres.lancer_recherche")
+
+      expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                          recherche: "introuvable")
+    end
+
     it "filtre les comptes par accès" do
       create :compte_conseiller, structure: ma_structure, email: "attente@structure",
                                  statut_validation: :en_attente

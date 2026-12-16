@@ -50,6 +50,19 @@ describe "Admin - Annonce générale", type: :feature do
       end
     end
 
+    context "quand la recherche et un filtre ne trouvent aucune annonce" do
+      before do
+        visit admin_annonce_generales_path(q: { texte_contient: "introuvable",
+                                                created_at_gteq: "2026-02-01" })
+      end
+
+      it "rappelle la saisie et les filtres sélectionnés" do
+        expect(page).to have_content I18n.t(
+          "admin.filtres_liste.aucun_resultat.recherche_et_filtres", recherche: "introuvable"
+        )
+      end
+    end
+
     context "quand on choisit les annonces affichées" do
       let(:oui) { I18n.t("admin.annonce_generales.filtres.affichages.true") }
 

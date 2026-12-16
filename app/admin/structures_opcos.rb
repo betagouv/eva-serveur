@@ -19,6 +19,12 @@ ActiveAdmin.register StructureOpco do
   form partial: "form"
 
   controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Structures::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+
     def create
       @structure_opco = StructureOpco.new(
           permitted_params[:structure_opco]

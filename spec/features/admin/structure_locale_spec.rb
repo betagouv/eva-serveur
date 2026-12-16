@@ -80,6 +80,15 @@ describe 'Admin - Structure locale', type: :feature do
           expect(page).to have_content I18n.t("admin.structures.liste.nombre_structures", count: 1)
         end
 
+        it "rappelle la saisie et les filtres quand aucune structure ne correspond" do
+          visit admin_structures_locales_path(q: { nom_contains_unaccent: "epinal",
+                                                   region_in: [ "Bretagne" ] })
+
+          expect(page).to have_content I18n.t(
+            "admin.filtres_liste.aucun_resultat.recherche_et_filtres", recherche: "epinal"
+          )
+        end
+
         it "filtre par type de structure, usage, région et période" do
           {
             { type_structure_eq: "GRETA" } => "GRETA Rennes",

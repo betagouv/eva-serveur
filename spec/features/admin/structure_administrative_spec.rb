@@ -46,6 +46,14 @@ describe 'Admin - Structure administrative', type: :feature do
           expect(page).not_to have_content 'Structure bénéficiaires'
         end
 
+        it "rappelle la saisie quand la recherche ne trouve aucune structure" do
+          fill_in I18n.t("admin.structures.filtres.rechercher"), with: "introuvable"
+          click_button I18n.t("admin.structures.filtres.lancer_recherche")
+
+          expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                              recherche: "introuvable")
+        end
+
         it 'ne liste que les structures ayant cet usage' do
           visit admin_structures_administratives_path(q: { usage_in: [ AvecUsage::USAGE_EVAPRO ] })
 

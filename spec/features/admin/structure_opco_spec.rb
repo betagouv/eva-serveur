@@ -37,6 +37,14 @@ describe 'Admin - Structure Operateur de competence' do
       end
     end
 
+    describe "index sans résultat" do
+      it "renvoie aux filtres sélectionnés quand aucune structure ne correspond" do
+        visit admin_structures_opcos_path(q: { created_at_gteq: "2099-01-01" })
+
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.filtres")
+      end
+    end
+
     describe "show" do
       let(:structure) { create :structure_opco, :avec_admin, nom: 'Structure AFDAS' }
 

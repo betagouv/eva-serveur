@@ -16,6 +16,11 @@ ActiveAdmin.register StructureAdministrative do
 
   controller do
     before_action :trouve_campagnes, only: :show
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Structures::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
 
     def trouve_campagnes
       @campagnes = Campagne.de_la_structure(resource)

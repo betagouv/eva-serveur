@@ -101,14 +101,32 @@ describe 'Admin - Campagne', type: :feature do
         expect(titres.first(8)).to eq attendus
       end
 
-      it "donne le texte complet du libellé et du parcours dans une info-bulle" do
+      it "donne le texte complet du libellé de la campagne dans une info-bulle" do
         visit admin_campagnes_path
 
         within(find("#campagnes tr", text: "Amiens 18 juin")) do
           expect(page).to have_css("a.texte-tronque[data-info-bulle]", text: "Amiens 18 juin")
           expect(page).to have_css(".fr-tooltip", text: "Amiens 18 juin", visible: :all)
-          expect(page).to have_css(".fr-tooltip", text: ma_campagne.parcours_type.libelle,
-visible: :all)
+        end
+      end
+
+      context "quand le type de parcours est long et contient des guillemets" do
+        before do
+          ma_campagne.parcours_type.update!(libelle: "Parcours « complet » des compétences")
+        end
+
+        it "le type de parcours s'affiche en entier, sans info-bulle" do
+          visit admin_campagnes_path
+
+          ligne = find("#campagnes tr", text: "Amiens 18 juin")
+          expect(ligne).to have_css("p", text: "Parcours « complet » des compétences")
+          expect(ligne).to have_no_css(".fr-tooltip", text: "complet", visible: :all)
+        end
+
+        it "aucun guillemet ne passe seul à la ligne" do
+          visit admin_campagnes_path
+
+          expect(page.html).to include "Parcours «\u00A0complet\u00A0» des compétences"
         end
       end
 

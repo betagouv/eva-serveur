@@ -227,6 +227,15 @@ describe 'Admin - Bénéficiaires', type: :feature do
       expect(page).not_to have_content(laure.code_beneficiaire)
     end
 
+    it "rappelle la saisie quand la recherche ne trouve aucun bénéficiaire" do
+      visit admin_beneficiaires_path
+      fill_in I18n.t("admin.beneficiaires.filtres.rechercher"), with: "introuvable"
+      click_button I18n.t("admin.beneficiaires.filtres.lancer_recherche")
+
+      expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                          recherche: "introuvable")
+    end
+
     it "ne propose pas le filtre Structure à un admin de structure" do
       visit admin_beneficiaires_path
 

@@ -1,6 +1,10 @@
 fr:
   admin:
     filtres_liste:
+      aucun_resultat:
+        filtres: Aucun résultat pour les filtres sélectionnés
+        recherche: "Aucun résultat pour « %{recherche} »"
+        recherche_et_filtres: "Aucun résultat pour « %{recherche} » avec les filtres sélectionnés"
       aide_recherche: Saisissez au moins 2 caractères
       reinitialiser: Réinitialiser les filtres
       retirer: "Retirer le filtre : %{libelle}"

@@ -11,8 +11,8 @@ module FiltresListe
   #   { type: :liste, cle:, tag: }  # idem, la valeur sert de libellé
   #   { type: :date, cle:, tag: }
   class FiltresActifs
-    Filtre = Data.define(:libelle, :q, :parametres_retires) do
-      def initialize(libelle:, q:, parametres_retires: [])
+    Filtre = Data.define(:libelle, :q, :parametres_retires, :recherche) do
+      def initialize(libelle:, q:, parametres_retires: [], recherche: nil)
         super
       end
     end
@@ -50,7 +50,7 @@ module FiltresListe
       valeur = @q[cle]
       return if valeur.blank?
 
-      filtre(definition[:tag], valeur, @q.except(cle))
+      filtre(definition[:tag], valeur, @q.except(cle), recherche: valeur)
     end
 
     def filtre_relation(cle, definition)
@@ -93,8 +93,8 @@ module FiltresListe
       nil
     end
 
-    def filtre(tag, valeur, q)
-      Filtre.new(I18n.t("#{@cles_tags}.#{tag}", valeur: valeur), q)
+    def filtre(tag, valeur, q, recherche: nil)
+      Filtre.new(libelle: I18n.t("#{@cles_tags}.#{tag}", valeur: valeur), q:, recherche:)
     end
   end
 end

@@ -54,6 +54,18 @@ describe "Admin - Opco", type: :feature do
         end
       end
 
+      context "quand la recherche ne trouve aucun opérateur" do
+        before do
+          fill_in I18n.t("admin.opcos.filtres.rechercher"), with: "introuvable"
+          click_button I18n.t("admin.opcos.filtres.lancer_recherche")
+        end
+
+        it "rappelle la saisie à la place des lignes" do
+          expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                              recherche: "introuvable")
+        end
+      end
+
       context "quand on choisit les opérateurs financeurs" do
         let(:oui) { I18n.t("admin.opcos.filtres.financeurs.true") }
 

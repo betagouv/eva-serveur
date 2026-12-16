@@ -11,6 +11,14 @@ ActiveAdmin.register Opco do
 
   config.filters = false
 
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Opcos::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
+
   includes logo_attachment: :blob
 
   show do

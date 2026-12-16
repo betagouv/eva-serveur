@@ -112,7 +112,7 @@ class Question < ApplicationRecord # rubocop:disable Metrics/ClassLength
 
   def self.base_includes_pour_as_json
     [
-      { illustration_attachment: :blob },
+      { illustration_attachment: { blob: { variant_records: { image_attachment: :blob } } } },
       { transcription_consigne: { audio_attachment: :blob } },
       { transcription_intitule: { audio_attachment: :blob } },
       { transcription_modalite_reponse: { audio_attachment: :blob } }

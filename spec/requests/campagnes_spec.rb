@@ -117,6 +117,38 @@ describe 'Campagne request', type: :request do
           campagne.situations_configurations.create situation: situation_inventaire
         end
 
+        context 'en production, où les illustrations sont servies par le CDN' do
+          let(:question4) { create :question_clic_dans_image, :avec_images }
+          let!(:questionnaire) { create :questionnaire, questions: [ question2, question4 ] }
+
+          before do
+            allow(Rails.env).to receive(:production?).and_return(true)
+            allow(ENV).to receive(:fetch).and_call_original
+            allow(ENV).to receive(:fetch).with('PROTOCOLE_SERVEUR').and_return('https')
+            allow(ENV).to receive(:fetch).with('HOTE_STOCKAGE').and_return('stockage.exemple')
+            question2.illustration.variant(:defaut).processed
+            question4.illustration.variant(:defaut).processed
+          end
+
+          it 'précharge les variantes des illustrations' do
+            requetes_variantes = []
+            compte_requetes = lambda do |*, charge|
+              sql = charge[:sql]
+              requetes_variantes << sql if sql.include?('active_storage_variant_records')
+            end
+            ActiveSupport::Notifications.subscribed(compte_requetes, 'sql.active_record') do
+              get '/api/campagnes/ete21'
+            end
+
+            expect(requetes_variantes.size).to eq 1
+
+            expect(response).to be_ok
+            illustrations = response.parsed_body['situations'][0]['questions']
+                                    .pluck('illustration').compact
+            expect(illustrations).to all(end_with('.jpg'))
+          end
+        end
+
         it 'retourne les situations de la campagne' do
           get '/api/campagnes/ete21'
 

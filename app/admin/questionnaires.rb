@@ -1,21 +1,17 @@
 ActiveAdmin.register Questionnaire do
   liste_dsfr
+  bouton_nouveau_dans_titre "admin.questionnaires.titre.nouveau"
 
   permit_params :libelle, :nom_technique,
                 questionnaires_questions_attributes: %i[id question_id _destroy]
 
   config.filters = false
-  config.remove_action_item(:new)
 
   contenu_dans_titre do
-    safe_join([
-      render(BoutonDsfrComponent.new(
-        admin_import_xls_path(model: "questionnaire", redirect_to: admin_questionnaires_path),
-        tag: :a, type: :secondary, size: :sm
-      ).with_content(t("admin.questionnaires.titre.importer"))),
-      render(BoutonDsfrComponent.new(new_admin_questionnaire_path, tag: :a, size: :sm)
-                                .with_content(t("admin.questionnaires.titre.nouveau")))
-    ])
+    render BoutonDsfrComponent.new(
+      admin_import_xls_path(model: "questionnaire", redirect_to: admin_questionnaires_path),
+      tag: :a, type: :secondary, size: :sm
+    ).with_content(t("admin.questionnaires.titre.importer"))
   end
 
   member_action :export_questions, method: :get

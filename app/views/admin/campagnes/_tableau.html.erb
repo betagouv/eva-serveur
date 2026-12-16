@@ -13,9 +13,7 @@
       <p class="fr-mb-0">
         <%= render TexteTronqueComponent.new(texte: campagne.libelle, lien: admin_campagne_path(campagne)) %>
       </p>
-      <p class="fr-mt-1w fr-mb-0">
-        <%= render TexteTronqueComponent.new(texte: parcours_type_libelle(campagne)) %>
-      </p>
+      <p class="fr-mt-1w fr-mb-0"><%= insecables_autour_des_guillemets(parcours_type_libelle(campagne)) %></p>
     <% end %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:code), tri: "code", classe: "tableau-campagnes__code") do |campagne| %>
       <%= campagne.code %>

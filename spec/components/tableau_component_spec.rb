@@ -51,6 +51,13 @@ describe TableauComponent, type: :component do
     end
   end
 
+  it "affiche le message fourni quand la recherche ou les filtres ne donnent aucun résultat" do
+    message = I18n.t("admin.filtres_liste.aucun_resultat.recherche", recherche: "dupont")
+    render_inline(described_class.new(collection: [], message_aucun_resultat: message))
+
+    expect(page).to have_css(".fr-table__footer p.fr-table__detail", text: message)
+  end
+
   it "utilise l'identifiant fourni pour éviter les doublons sur une même page" do
     rendu(id: "liste")
 

@@ -7,7 +7,7 @@ class TableauComponent < ViewComponent::Base
 
   # ordre : tri courant au format ActiveAdmin <colonne>_<asc|desc>
   def initialize(collection:, id: "table-0", selectionnable: false, champ_selection: "row-select",
-                 ids_selectionnes: [], ordre: nil, **params)
+                 ids_selectionnes: [], ordre: nil, message_aucun_resultat: nil, **params)
     @collection = collection
     @id = id
     @colonnes = []
@@ -15,6 +15,7 @@ class TableauComponent < ViewComponent::Base
     @champ_selection = champ_selection
     @ids_selectionnes = ids_selectionnes.map(&:to_s)
     @ordre = ordre.to_s
+    @message_aucun_resultat = message_aucun_resultat
     @params = params
   end
 
@@ -25,6 +26,10 @@ class TableauComponent < ViewComponent::Base
 
   def before_render
     content if content.present?
+  end
+
+  def message_aucun_resultat
+    @message_aucun_resultat || t("components.tableau.aucun_resultat")
   end
 
   def data_id(item, _index = nil)

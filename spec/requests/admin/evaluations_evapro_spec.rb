@@ -64,6 +64,12 @@ describe "Admin Évaluations EvaPro", type: :request do
       )
     end
 
+    it "renvoie aux filtres sélectionnés quand aucune évaluation ne correspond" do
+      get admin_evaluations_evapro_path(q: { debutee_le_gteq: "2099-01-01" })
+
+      expect(response.body).to include(I18n.t("admin.filtres_liste.aucun_resultat.filtres"))
+    end
+
     it "propose l'export xls sous le tableau, avec les filtres appliqués" do
       get admin_evaluations_evapro_path(q: { beneficiaire_nom_contient: "lea" })
 

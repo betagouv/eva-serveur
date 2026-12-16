@@ -6,6 +6,7 @@
   </p>
 <% else %>
   <%= render TableauComponent.new(collection: collection, id: "campagnes", ordre: params[:order],
+                                     message_aucun_resultat: FiltresListe::MessageAucunResultat.pour(filtres_actifs),
                                      class: "tableau-campagnes") do |tableau| %>
     <% tableau.colonne(titre: Campagne.human_attribute_name(:libelle), tri: "libelle", multiline: true,
                        classe: "tableau-campagnes__libelle") do |campagne| %>

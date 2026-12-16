@@ -35,6 +35,18 @@ namespace :reviewapp do
     connexion.execute("DROP TABLE #{tables.join(', ')} CASCADE") if tables.any?
   end
 
+  # Sans ce nettoyage, les jobs en file survivent à videdb et pointent vers des
+  # enregistrements disparus.
+  desc "Vide les files, les relances et les jobs planifiés Sidekiq de la préproduction"
+  task vide_sidekiq: :environment do |tache|
+    reserve_a_la_preprod(tache)
+
+    require "sidekiq/api"
+    Sidekiq::Queue.all.each(&:clear)
+    Sidekiq::RetrySet.new.clear
+    Sidekiq::ScheduledSet.new.clear
+  end
+
   desc "Efface définitivement toutes les mises en action de la préproduction"
   task efface_mises_en_action: :environment do |tache|
     reserve_a_la_preprod(tache)

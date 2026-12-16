@@ -10,5 +10,6 @@ fi
 
 set -e
 
+bundle exec rake reviewapp:vide_sidekiq
 bundle exec rake reviewapp:videdb
 bin/reviewappdeploy.sh

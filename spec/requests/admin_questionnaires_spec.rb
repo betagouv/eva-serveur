@@ -16,6 +16,17 @@ describe "Admin Questionnaires", type: :request do
       expect(response.body).not_to include('id="filters_sidebar_section"')
       expect(response.body).not_to include('id="action_items_sidebar_section"')
     end
+
+    context "avec un compte en lecture seule" do
+      let(:compte) { create :compte_conseiller, structure: create(:structure_locale, :avec_admin) }
+
+      it "ne propose pas d'ajouter un questionnaire" do
+        get admin_questionnaires_path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include(I18n.t("admin.questionnaires.titre.nouveau"))
+      end
+    end
   end
 
   describe "GET questions en JSON, pour le filtre Question" do

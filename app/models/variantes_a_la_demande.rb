@@ -1,4 +1,4 @@
-class VariantesStockees
+class VariantesALaDemande
   DUREE_DEMANDE_GENERATION = 10.minutes
 
   def ou_original(variante)

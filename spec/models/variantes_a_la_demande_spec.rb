@@ -1,6 +1,6 @@
 require 'rails_helper'
 
-describe VariantesStockees do
+describe VariantesALaDemande do
   let(:image) { Rack::Test::UploadedFile.new(Rails.root.join('spec/support/programme_tele.png')) }
   let(:question) { create(:question_sous_consigne, illustration: image) }
   let(:variante) { question.illustration.variant(:defaut) }

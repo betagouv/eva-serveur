@@ -65,6 +65,26 @@ describe ApplicationHelper do
         url = 'https://stockage.eva.ancli.gouv.fr/ma_cle?filename=fichier.jpg'
         expect(helper.cdn_for(fichier)).to eq url
       end
+
+      context 'avec une variante' do
+        let(:image) do
+          Rack::Test::UploadedFile.new(Rails.root.join('spec/support/programme_tele.png'))
+        end
+        let(:question) { create(:question_sous_consigne, illustration: image) }
+        let(:variante) { question.illustration.variant(:defaut) }
+
+        it "retourne l'url de l'original quand la variante manque dans le stockage" do
+          url = "https://stockage.eva.ancli.gouv.fr/#{question.illustration.key}" \
+                '?filename=programme_tele.png'
+          expect(helper.cdn_for(variante)).to eq url
+        end
+
+        it "retourne l'url de la variante quand elle est stockée" do
+          variante.processed
+
+          expect(helper.cdn_for(variante)).to include(variante.key)
+        end
+      end
     end
   end
 

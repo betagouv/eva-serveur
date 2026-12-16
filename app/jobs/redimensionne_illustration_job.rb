@@ -5,7 +5,7 @@ class RedimensionneIllustrationJob < ApplicationJob
 
   sidekiq_throttle concurrency: { limit: 1 }
 
-  def perform(enregistrement, piece_jointe, variante)
-    enregistrement.public_send(piece_jointe).variant(variante.to_sym).processed
+  def perform(blob, cle_variation)
+    blob.variant(cle_variation).processed
   end
 end

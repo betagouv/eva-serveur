@@ -65,6 +65,13 @@ ActiveAdmin.register Questionnaire do
   end
 
   controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Questionnaires::FiltresActifs.new(params[:q]&.to_unsafe_h,
+                                                            questions: Question.all).filtres
+    end
+
     def find_resource
       scoped_collection.where(id: params[:id]).includes(questionnaires_questions: :question).first!
     end

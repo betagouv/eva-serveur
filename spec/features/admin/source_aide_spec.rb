@@ -68,5 +68,18 @@ describe "Admin - Source d'aide", type: :feature do
         expect(page).to have_content "Guide de démarrage"
       end
     end
+
+    context "quand la recherche et une catégorie ne trouvent aucune source d'aide" do
+      before do
+        visit admin_source_aides_path(q: { titre_ou_description_contient: "guide",
+                                           categorie_in: [ "animer_restituer" ] })
+      end
+
+      it "rappelle la saisie et les filtres sélectionnés" do
+        expect(page).to have_content I18n.t(
+          "admin.filtres_liste.aucun_resultat.recherche_et_filtres", recherche: "guide"
+        )
+      end
+    end
   end
 end

@@ -5,4 +5,12 @@ ActiveAdmin.register SourceAide do
   permit_params :titre, :description, :url, :categorie, :type_document, :position
 
   config.filters = false
+
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= SourceAides::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
 end

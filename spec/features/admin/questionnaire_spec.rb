@@ -44,6 +44,15 @@ describe 'Admin - Questionnaire', type: :feature do
       expect(page).to have_link tag
     end
 
+    it "rappelle la saisie quand la recherche ne trouve aucun questionnaire" do
+      visit admin_questionnaires_path
+      fill_in I18n.t("admin.questionnaires.filtres.rechercher"), with: "introuvable"
+      click_button I18n.t("admin.questionnaires.filtres.lancer_recherche")
+
+      expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                          recherche: "introuvable")
+    end
+
     context "avec filtre par question" do
       let(:question_associee) { create(:question_saisie, libelle: "Question filtre") }
       let!(:questionnaire_filtre) do

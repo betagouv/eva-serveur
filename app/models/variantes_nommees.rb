@@ -10,9 +10,10 @@ class VariantesNommees
   end
 
   def manquantes
+    variantes_stockees = VariantesStockees.new
     resultat = []
     pour_chaque_variante do |piece_jointe, nom_variante|
-      next if piece_jointe.blob.service.exist?(piece_jointe.variant(nom_variante).key)
+      next if variantes_stockees.stockee?(piece_jointe.variant(nom_variante).key)
 
       resultat << "#{piece_jointe.record_type}##{piece_jointe.record_id} " \
                   "#{piece_jointe.name}/#{nom_variante}"

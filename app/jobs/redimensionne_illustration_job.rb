@@ -3,6 +3,8 @@ class RedimensionneIllustrationJob < ApplicationJob
 
   queue_as :default
 
+  discard_on ActiveJob::DeserializationError
+
   sidekiq_throttle concurrency: { limit: 1 }
 
   def perform(blob, cle_variation)

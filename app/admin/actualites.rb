@@ -11,6 +11,14 @@ ActiveAdmin.register Actualite do
 
   config.sort_order = "created_at_desc"
 
+  controller do
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= Actualites::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
+  end
+
   form do |f|
     f.semantic_errors
     f.inputs do

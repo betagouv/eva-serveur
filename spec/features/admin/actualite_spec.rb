@@ -63,6 +63,20 @@ describe "Admin - Actualité", type: :feature do
       end
     end
 
+    context "quand la recherche ne trouve aucune actualité" do
+      before do
+        fill_in I18n.t("admin.actualites.filtres.rechercher"), with: "introuvable"
+        click_button I18n.t("admin.actualites.filtres.lancer_recherche")
+      end
+
+      it "rappelle la saisie à la place du compteur" do
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                            recherche: "introuvable")
+        expect(page).not_to have_content I18n.t("admin.actualites.index.nombre_actualites",
+                                                count: 0)
+      end
+    end
+
     context "quand on choisit une période" do
       before do
         fill_in I18n.t("admin.date_depuis"), with: "2026-02-01"
@@ -80,6 +94,19 @@ describe "Admin - Actualité", type: :feature do
 
         expect(page).to have_content "Congés d'été"
       end
+    end
+  end
+
+  describe "index sans actualité" do
+    before do
+      Actualite.delete_all
+      visit admin_actualites_path
+    end
+
+    it "indique qu'il n'y a aucun résultat à la place du compteur" do
+      expect(page).to have_content I18n.t("admin.actualites.index.aucun_resultat")
+      expect(page).not_to have_content I18n.t("admin.actualites.index.nombre_actualites",
+                                              count: 0)
     end
   end
 

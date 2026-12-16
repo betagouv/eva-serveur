@@ -6,7 +6,7 @@
                    libelle_bouton: t(".lancer_recherche") },
       parametres_conserves: {},
       parametres_soumis: {},
-      filtres_actifs: Actualites::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+      filtres_actifs: filtres_actifs
     ) do |filtres| %>
   <% filtres.with_filtre_periode(libelle: t(".periode"), libelle_depuis: t("admin.date_depuis"),
                                  libelle_avant: t("admin.date_jusqua")) %>

@@ -17,6 +17,15 @@ describe "Admin Questionnaires", type: :request do
       expect(response.body).not_to include('id="action_items_sidebar_section"')
     end
 
+    it "regroupe l'import et l'ajout dans la rangée d'actions du titre" do
+      get admin_questionnaires_path
+
+      boutons = Capybara.string(response.body).all("#titlebar_right .titlebar-actions > a")
+      expect(boutons.map { it.text.strip })
+        .to eq [ I18n.t("admin.questionnaires.titre.importer"),
+                 I18n.t("admin.questionnaires.titre.nouveau") ]
+    end
+
     context "avec un compte en lecture seule" do
       let(:compte) { create :compte_conseiller, structure: create(:structure_locale, :avec_admin) }
 

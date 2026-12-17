@@ -69,7 +69,9 @@ module ActiveAdmin
         contenus = [ contenu_dans_titre, bouton_nouveau ].compact_blank
         return if contenus.empty?
 
-        div(id: "titlebar_right") { text_node helpers.safe_join(contenus) }
+        div(id: "titlebar_right") do
+          div(class: "titlebar-actions") { text_node helpers.safe_join(contenus) }
+        end
       end
 
       def bouton_nouveau

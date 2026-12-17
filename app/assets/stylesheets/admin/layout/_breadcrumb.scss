@@ -20,6 +20,12 @@
     padding-bottom: $dsfr-spacing-4w;
   }
 
+  .titlebar-actions {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: $dsfr-spacing-2w;
+  }
+
   #titlebar_left {
     display: block;
     padding: 0 0 $dsfr-spacing-4w;

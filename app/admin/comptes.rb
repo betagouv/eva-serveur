@@ -276,7 +276,7 @@ ActiveAdmin.register Compte do
             admin_campagnes_path(q: { compte_id_eq: resource.id })
   end
 
-  show do
+  show titre_dans_le_contenu: proc { current_compte == resource } do
     render "show"
   end
 end

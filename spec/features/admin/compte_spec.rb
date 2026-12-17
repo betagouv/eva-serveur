@@ -76,6 +76,12 @@ describe 'Admin - Compte', type: :feature do
         expect(page).to have_content 'Ici vous pouvez gérer votre compte et ' \
                                      'vos informations personnelles.'
       end
+
+      it "n'affiche pas le titre ActiveAdmin en plus de « Bonjour »" do
+        visit admin_compte_path(compte_connecte)
+
+        expect(page).to have_no_css("#page_title")
+      end
     end
 
     describe 'Je peux voir le champ Accès dans le formulaire' do
@@ -113,6 +119,12 @@ describe 'Admin - Compte', type: :feature do
         expect(page).not_to have_content 'Bonjour Collègue !'
         expect(page).not_to have_content 'Ici vous pouvez gérer votre compte et ' \
                                          'vos informations personnelles.'
+      end
+
+      it "affiche le titre ActiveAdmin" do
+        visit admin_compte_path(collegue)
+
+        expect(page).to have_css("#page_title")
       end
     end
 

@@ -12,9 +12,11 @@ module ActiveAdmin
       # Une page déclarée avec titre_dans_le_contenu: true (ex. `show titre_dans_le_contenu: true`,
       # `form titre_dans_le_contenu: true` pour new et edit) écrit son propre titre :
       # elle garde le fil d'Ariane par défaut, sans le titre d'ActiveAdmin.
+      # Avec un proc (ex. `titre_dans_le_contenu: proc { ... }`),
+      # seules les pages où il renvoie vrai ont ce comportement.
       def build(title, action_items)
         liens = liens_fil_ariane_dsfr
-        liens ||= liens_fil_ariane_par_defaut(title) if option_page(:titre_dans_le_contenu)
+        liens ||= liens_fil_ariane_par_defaut(title) if titre_dans_le_contenu?
         return super unless liens
 
         self.id = "title_bar"
@@ -55,6 +57,11 @@ module ActiveAdmin
       def liens_fil_ariane_dsfr
         fil_ariane = option_page(:fil_ariane_dsfr)
         fil_ariane && instance_exec(&fil_ariane)
+      end
+
+      def titre_dans_le_contenu?
+        option = option_page(:titre_dans_le_contenu)
+        option.is_a?(Proc) ? instance_exec(&option) : option
       end
 
       def option_page(option)

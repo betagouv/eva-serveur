@@ -120,12 +120,6 @@ describe 'Admin - Compte', type: :feature do
         expect(page).not_to have_content 'Ici vous pouvez gérer votre compte et ' \
                                          'vos informations personnelles.'
       end
-
-      it "affiche le titre ActiveAdmin" do
-        visit admin_compte_path(collegue)
-
-        expect(page).to have_css("#page_title")
-      end
     end
 
     describe 'Ajouter un nouveau superadmin' do

@@ -33,7 +33,7 @@ ActiveAdmin.register Actualite do
     end
   end
 
-  show do
+  show titre_dans_le_contenu: true do
     render partial: "show"
   end
 

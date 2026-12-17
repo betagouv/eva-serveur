@@ -41,4 +41,26 @@ describe "Admin - Fil d'Ariane", type: :feature do
                                text: beneficiaire.display_name)
     end
   end
+
+  context "sur une page qui affiche son propre titre" do
+    it "garde le fil d'Ariane sans le titre ActiveAdmin sur une fiche" do
+      actualite = create :actualite, titre: "Nouveautés"
+
+      visit admin_actualite_path(actualite)
+
+      expect(page).to have_no_css("#page_title")
+      expect(page).to have_link(Actualite.model_name.human(count: 2),
+                                href: admin_actualites_path, class: "fr-breadcrumb__link")
+    end
+
+    it "garde le fil d'Ariane sans le titre ActiveAdmin sur un formulaire" do
+      campagne = create :campagne
+
+      visit edit_admin_campagne_path(campagne)
+
+      expect(page).to have_no_css("#page_title")
+      expect(page).to have_link(Campagne.model_name.human(count: 2),
+                                href: admin_campagnes_path, class: "fr-breadcrumb__link")
+    end
+  end
 end

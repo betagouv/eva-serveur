@@ -98,11 +98,11 @@ ActiveAdmin.register Campagne do
     render "components/recherche_comptes_structure" if can?(:autoriser_compte, resource)
   end
 
-  show do
+  show titre_dans_le_contenu: true do
     render partial: "show"
   end
 
-  form partial: "form"
+  form partial: "form", titre_dans_le_contenu: true
 
   controller do
     helper_method :comptes_structure, :comptes_structures_filles, :filtres_actifs,

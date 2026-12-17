@@ -1,3 +1,5 @@
+require_relative "title_bar_override/options_page"
+
 # Les action_items sont affichés dans l'encart de gestion de la barre latérale
 # (voir ActiveAdmin::ActionsItemsSidebar) : on ne les génère plus dans la barre de titre,
 # sauf le contenu d'une liste déclarée avec contenu_dans_titre, suivi du bouton de création
@@ -16,7 +18,7 @@ module ActiveAdmin
       # seules les pages où il renvoie vrai ont ce comportement.
       def build(title, action_items)
         liens = liens_fil_ariane_dsfr
-        liens ||= liens_fil_ariane_par_defaut(title) if titre_dans_le_contenu?
+        liens ||= liens_fil_ariane_par_defaut(title) if options_page.titre_dans_le_contenu?(self)
         return super unless liens
 
         self.id = "title_bar"
@@ -55,23 +57,12 @@ module ActiveAdmin
       end
 
       def liens_fil_ariane_dsfr
-        fil_ariane = option_page(:fil_ariane_dsfr)
+        fil_ariane = options_page.option(:fil_ariane_dsfr)
         fil_ariane && instance_exec(&fil_ariane)
       end
 
-      def titre_dans_le_contenu?
-        option = option_page(:titre_dans_le_contenu)
-        option.is_a?(Proc) ? instance_exec(&option) : option
-      end
-
-      def option_page(option)
-        presenter = active_admin_config.try(:get_page_presenter, action_du_presenter)
-        presenter && presenter[option]
-      end
-
-      def action_du_presenter
-        action = controller.action_name
-        %w[new create edit update].include?(action) ? :form : action
+      def options_page
+        @options_page ||= OptionsPage.new(active_admin_config, controller.action_name)
       end
 
       def build_titlebar_right

@@ -189,6 +189,22 @@ describe 'Dashboard', type: :feature do
         'les accompagnants qui utilisent eva doivent maintenant créer des comptes individuels.'
       )
     end
+
+    it "affiche le lien de création du compte personnel" do
+      visit admin_path
+      lien = new_admin_compte_path(compte: { statut_validation: "acceptee" })
+      expect(page).to have_link(href: lien)
+    end
+  end
+
+  context "quand une annonce générale est affichée" do
+    before { AnnonceGenerale.create!(texte: "Maintenance prévue ce soir", afficher: true) }
+
+    it "affiche le texte de l'annonce sans balise" do
+      visit admin_path
+      expect(page).to have_content("Maintenance prévue ce soir")
+      expect(page).not_to have_content("<span>")
+    end
   end
 
   context "quand le compte n'a pas d'id_pro_connect et doit compléter l'inscription" do

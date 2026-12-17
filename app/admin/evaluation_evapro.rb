@@ -12,7 +12,7 @@ ActiveAdmin.register EvaluationEvapro do
   config.filters = false
   config.remove_action_item(:telechargement_xls)
 
-  show do
+  show titre_dans_le_contenu: true do
     params[:parties_selectionnees] =
       FabriqueRestitution.initialise_selection(resource,
                                                params[:parties_selectionnees])

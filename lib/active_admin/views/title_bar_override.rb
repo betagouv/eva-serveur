@@ -8,9 +8,13 @@ module ActiveAdmin
     module TitleBarOverride
       # Une page déclarée avec l'option fil_ariane_dsfr (ex. `show fil_ariane_dsfr: proc { ... }`)
       # affiche ce fil d'Ariane DSFR, précédé de "Accueil", à la place du fil d'Ariane
-      # et du titre d'ActiveAdmin, au-dessus du contenu et de la barre latérale
+      # et du titre d'ActiveAdmin, au-dessus du contenu et de la barre latérale.
+      # Une page déclarée avec titre_dans_le_contenu: true (ex. `show titre_dans_le_contenu: true`,
+      # `form titre_dans_le_contenu: true` pour new et edit) écrit son propre titre :
+      # elle garde le fil d'Ariane par défaut, sans le titre d'ActiveAdmin.
       def build(title, action_items)
         liens = liens_fil_ariane_dsfr
+        liens ||= liens_fil_ariane_par_defaut(title) if option_page(:titre_dans_le_contenu)
         return super unless liens
 
         self.id = "title_bar"
@@ -35,13 +39,13 @@ module ActiveAdmin
       # Pages parentes calculées par ActiveAdmin, sans son lien "admin" (remplacé par "Accueil").
       # breadcrumb_links les renvoie sous forme de balises <a> : on en extrait le texte et le href,
       # attendus par le composant DSFR. Couvert par spec/features/admin/fil_ariane_spec.rb.
-      def liens_fil_ariane_par_defaut
+      def liens_fil_ariane_par_defaut(titre = @title)
         parents = breadcrumb_links.drop(1).map do |lien|
           noeud = Nokogiri::HTML.fragment(lien.to_s)
           lien_a = noeud.at_css("a")
           [ noeud.text, lien_a && lien_a["href"] ]
         end
-        [ *parents, [ @title ] ]
+        [ *parents, [ titre ] ]
       end
 
       def tableau_de_bord?
@@ -49,9 +53,18 @@ module ActiveAdmin
       end
 
       def liens_fil_ariane_dsfr
-        presenter = active_admin_config.try(:get_page_presenter, controller.action_name)
-        fil_ariane = presenter && presenter[:fil_ariane_dsfr]
+        fil_ariane = option_page(:fil_ariane_dsfr)
         fil_ariane && instance_exec(&fil_ariane)
+      end
+
+      def option_page(option)
+        presenter = active_admin_config.try(:get_page_presenter, action_du_presenter)
+        presenter && presenter[option]
+      end
+
+      def action_du_presenter
+        action = controller.action_name
+        %w[new create edit update].include?(action) ? :form : action
       end
 
       def build_titlebar_right

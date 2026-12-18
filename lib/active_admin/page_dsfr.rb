@@ -69,7 +69,7 @@ module ActiveAdmin
         config.bouton_nouveau_dans_titre = cle_libelle
       end
 
-      # Pour une action autre que la création, réservée à bouton_nouveau_dans_titre
+      # Contenu affiché à droite du titre de la liste, avant l'éventuel bouton de création
       def contenu_dans_titre(&bloc)
         config.contenu_dans_titre = bloc
       end

@@ -1,0 +1,15 @@
+fr:
+  admin:
+    questions_clic_dans_texte:
+      titre:
+        nouvelle: Créer Question clic dans texte
+        importer: Importer questions Clic dans texte
+      filtres:
+        rechercher: Rechercher par libellé ou nom technique
+        lancer_recherche: Rechercher
+        tags:
+          recherche: "Recherche : %{valeur}"
+      tableau:
+        nombre_questions:
+          one: "1 question clic dans texte"
+          other: "%{count} questions clic dans texte"

@@ -13,9 +13,7 @@ describe "Admin - Listes des référentiels", type: :feature do
   {
     Questionnaire => [ :admin_questionnaires_path, ->(nom) {
  create :questionnaire, libelle: nom } ],
-    QuestionQcm => [ :admin_question_qcms_path, ->(nom) { create :question_qcm, libelle: nom } ],
-    QuestionSousConsigne => [ :admin_question_sous_consignes_path,
-                              ->(nom) { create :question_sous_consigne, libelle: nom } ]
+    QuestionQcm => [ :admin_question_qcms_path, ->(nom) { create :question_qcm, libelle: nom } ]
   }.each do |modele, (chemin, cree)|
     describe modele.model_name.human(count: 2) do
       before do

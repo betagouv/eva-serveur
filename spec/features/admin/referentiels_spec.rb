@@ -18,8 +18,6 @@ describe "Admin - Listes des référentiels", type: :feature do
                                ->(nom) { create :question_clic_dans_texte, libelle: nom } ],
     QuestionGlisserDeposer => [ :admin_questions_glisser_deposer_path,
                                 ->(nom) { create :question_glisser_deposer, libelle: nom } ],
-    QuestionSaisie => [ :admin_questions_saisies_path, ->(nom) {
- create :question_saisie, libelle: nom } ],
     QuestionSousConsigne => [ :admin_question_sous_consignes_path,
                               ->(nom) { create :question_sous_consigne, libelle: nom } ]
   }.each do |modele, (chemin, cree)|

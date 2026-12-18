@@ -6,3 +6,15 @@ fr:
       show:
         label:
           reponse: Bonne réponse
+      titre:
+        nouvelle: Créer Question saisie
+        importer: Importer questions saisies
+      filtres:
+        rechercher: Rechercher par libellé ou nom technique
+        lancer_recherche: Rechercher
+        tags:
+          recherche: "Recherche : %{valeur}"
+      tableau:
+        nombre_questions:
+          one: "1 question saisie"
+          other: "%{count} questions saisie"

@@ -1,0 +1,15 @@
+fr:
+  admin:
+    question_sous_consignes:
+      titre:
+        nouvelle: Créer Question sous consigne
+        importer: Importer questions sous consigne
+      filtres:
+        rechercher: Rechercher par libellé ou nom technique
+        lancer_recherche: Rechercher
+        tags:
+          recherche: "Recherche : %{valeur}"
+      tableau:
+        nombre_questions:
+          one: "1 question sous consigne"
+          other: "%{count} questions sous consigne"

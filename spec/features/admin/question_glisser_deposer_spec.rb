@@ -33,9 +33,53 @@ describe 'Admin - Question Glisser Deposer', type: :feature do
       expect(page).to have_content 'Comment ça va ?'
     end
 
-    it "affiche le bouton d'import" do
-      expect(page).to have_link(
-        'Importer questions glisser déposer',
+    it "affiche N/A dans une cellule vide" do
+      create :question_glisser_deposer, libelle: "Sans intitulé", nom_technique: "sans_intitule"
+      visit admin_questions_glisser_deposer_path
+      within("tr", text: "Sans intitulé") do
+        expect(page).to have_content I18n.t("admin.questions.colonnes.non_applicable")
+      end
+    end
+
+    it "affiche dans la barre basse le compteur et l'export xls" do
+      expect(page).to have_content(
+        I18n.t("admin.questions_glisser_deposer.tableau.nombre_questions", count: 1)
+      )
+      expect(page).to have_link I18n.t("active_admin.action_items.telechargement_xls.libelle")
+    end
+
+    describe "recherche" do
+      before do
+        create :question_glisser_deposer, libelle: "Ranger les fruits", nom_technique: "fruits"
+        create :question_glisser_deposer, libelle: "Autre", nom_technique: "glisser_legumes"
+        visit admin_questions_glisser_deposer_path
+      end
+
+      it "recherche dans le libellé ou le nom technique et affiche la recherche en tag" do
+        fill_in I18n.t("admin.questions_glisser_deposer.filtres.rechercher"), with: "legumes"
+        click_button I18n.t("admin.questions_glisser_deposer.filtres.lancer_recherche")
+
+        expect(page).to have_content "Autre"
+        expect(page).to have_no_content "Ranger les fruits"
+        expect(page).to have_link I18n.t("admin.questions_glisser_deposer.filtres.tags.recherche",
+                                         valeur: "legumes")
+
+        click_link I18n.t("admin.filtres_liste.reinitialiser")
+        expect(page).to have_content "Ranger les fruits"
+      end
+    end
+
+    it "affiche le bouton de création à droite du titre" do
+      within("#titlebar_right") do
+        expect(page).to have_link I18n.t("admin.questions_glisser_deposer.titre.nouvelle"),
+                                  href: new_admin_question_glisser_deposer_path
+      end
+    end
+
+    it "affiche le bouton d'import à droite du titre" do
+      expect(page).to have_css("#titlebar_right")
+      expect(find("#titlebar_right")).to have_link(
+        I18n.t("admin.questions_glisser_deposer.titre.importer"),
         href: admin_import_xls_path(
           type: QuestionGlisserDeposer::QUESTION_TYPE,
           model: 'question',

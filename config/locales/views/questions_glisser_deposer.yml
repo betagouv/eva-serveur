@@ -6,3 +6,15 @@ fr:
         reponses: Réponses
         label_illustration: 'Illustration (la taille rendue est de 100x60)'
         hint: La taille de l'image rendue est de 100x60
+      titre:
+        nouvelle: Créer Question glisser déposer
+        importer: Importer questions glisser déposer
+      filtres:
+        rechercher: Rechercher par libellé ou nom technique
+        lancer_recherche: Rechercher
+        tags:
+          recherche: "Recherche : %{valeur}"
+      tableau:
+        nombre_questions:
+          one: "1 question glisser déposer"
+          other: "%{count} questions glisser déposer"

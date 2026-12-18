@@ -1,6 +1,8 @@
 ActiveAdmin.register QuestionGlisserDeposer do
   liste_dsfr
 
+  includes :transcription_intitule
+
   before_action :set_question, only: %i[update]
 
   permit_params :libelle, :nom_technique, :description, :passable, :illustration,
@@ -11,15 +13,18 @@ ActiveAdmin.register QuestionGlisserDeposer do
                 reponses_attributes: %i[id illustration intitule position type_choix position_client
                                         nom_technique _destroy]
 
-  filter :libelle
-  filter :nom_technique
+  bouton_nouveau_dans_titre "admin.questions_glisser_deposer.titre.nouvelle"
+  config.remove_action_item(:telechargement_xls)
+  config.filters = false
 
   form partial: "form"
 
-  action_item :importer_question, only: :index do
-    link_to "Importer questions glisser déposer",
-            admin_import_xls_path(type: QuestionGlisserDeposer::QUESTION_TYPE, model: "question",
-                                  redirect_to: admin_questions_glisser_deposer_path)
+  contenu_dans_titre do
+    render BoutonDsfrComponent.new(
+      admin_import_xls_path(type: QuestionGlisserDeposer::QUESTION_TYPE, model: "question",
+                            redirect_to: admin_questions_glisser_deposer_path),
+      tag: :a, type: :secondary, size: :sm
+    ).with_content(t("admin.questions_glisser_deposer.titre.importer"))
   end
 
   action_item :exporter_question, only: :show do
@@ -34,6 +39,12 @@ ActiveAdmin.register QuestionGlisserDeposer do
 
   controller do
     include ExportQuestionsXls
+
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= QuestionsGlisserDeposer::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
 
     def set_question
       @question = Question.includes(transcriptions: :audio_attachment).find(params[:id])

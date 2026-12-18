@@ -1,6 +1,8 @@
 ActiveAdmin.register QuestionClicDansImage do
   liste_dsfr
 
+  includes :transcription_intitule
+
   before_action :set_question, only: %i[update]
 
   permit_params :libelle, :nom_technique, :description, :passable,
@@ -13,17 +15,20 @@ ActiveAdmin.register QuestionClicDansImage do
                 :supprimer_image_au_clic,
                 transcriptions_attributes: %i[id categorie ecrit audio _destroy]
 
-  filter :libelle
-  filter :nom_technique
+  bouton_nouveau_dans_titre "admin.questions_clic_dans_image.titre.nouvelle"
+  config.remove_action_item(:telechargement_xls)
+  config.filters = false
 
   form partial: "form"
 
   index download_links: %i[xls]
 
-  action_item :importer_question, only: :index do
-    link_to "Importer questions clic dans image",
-            admin_import_xls_path(type: QuestionClicDansImage::QUESTION_TYPE, model: "question",
-                                  redirect_to: admin_questions_clic_dans_image_path)
+  contenu_dans_titre do
+    render BoutonDsfrComponent.new(
+      admin_import_xls_path(type: QuestionClicDansImage::QUESTION_TYPE, model: "question",
+                            redirect_to: admin_questions_clic_dans_image_path),
+      tag: :a, type: :secondary, size: :sm
+    ).with_content(t("admin.questions_clic_dans_image.titre.importer"))
   end
 
   action_item :exporter_question, only: :show do
@@ -36,6 +41,12 @@ ActiveAdmin.register QuestionClicDansImage do
 
   controller do
     include ExportQuestionsXls
+
+    helper_method :filtres_actifs
+
+    def filtres_actifs
+      @filtres_actifs ||= QuestionsClicDansImage::FiltresActifs.new(params[:q]&.to_unsafe_h).filtres
+    end
 
     def set_question
       @question = Question.includes(transcriptions: :audio_attachment).find(params[:id])

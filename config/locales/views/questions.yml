@@ -3,6 +3,8 @@ fr:
     passable_hint: Quand une question est passable, le bénéficiaire peut cocher la case « je ne sais pas » sinon cette case n'est pas affichée.
   admin:
     questions:
+      colonnes:
+        non_applicable: N/A
       action_items:
         exporter_question: Exporter (xls)
       hints:

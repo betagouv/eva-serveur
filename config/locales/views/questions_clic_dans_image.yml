@@ -4,3 +4,15 @@ fr:
       form:
         label:
           image_au_clic:  Image à positionner au clic
+      titre:
+        nouvelle: Créer Question clic dans image
+        importer: Importer questions clic dans image
+      filtres:
+        rechercher: Rechercher par libellé ou nom technique
+        lancer_recherche: Rechercher
+        tags:
+          recherche: "Recherche : %{valeur}"
+      tableau:
+        nombre_questions:
+          one: "1 question clic dans image"
+          other: "%{count} questions clic dans image"

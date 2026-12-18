@@ -8,7 +8,7 @@
   <% end %>
 <% end %>
 <% tableau.colonne(titre: modele.human_attribute_name(:intitule), multiline: true) do |question| %>
-  <%= question.transcription_intitule&.ecrit.presence || local_assigns[:cellule_vide] %>
+  <%= question.transcription_intitule&.ecrit.presence || local_assigns[:intitule_absent] %>
 <% end %>
 <% if local_assigns[:qcm] %>
   <% tableau.colonne(titre: modele.human_attribute_name(:metacompetence), tri: "metacompetence") do |question| %>

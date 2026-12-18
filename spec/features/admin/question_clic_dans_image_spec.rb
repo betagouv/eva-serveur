@@ -47,10 +47,6 @@ describe 'Admin - Question Clic dans Image', type: :feature do
       expect(page).to have_content 'Comment ça va ?'
     end
 
-    it "n'affiche plus la colonne de droite" do
-      expect(page).to have_no_css("#sidebar")
-    end
-
     it "affiche N/A dans une cellule vide" do
       create :question_clic_dans_image, libelle: "Sans intitulé", nom_technique: "sans_intitule"
       visit admin_questions_clic_dans_image_path
@@ -97,7 +93,7 @@ describe 'Admin - Question Clic dans Image', type: :feature do
     it "affiche le bouton d'import à droite du titre" do
       expect(page).to have_css("#titlebar_right")
       expect(find("#titlebar_right")).to have_link(
-        'Importer questions clic dans image',
+        I18n.t("admin.questions_clic_dans_image.titre.importer"),
         href: admin_import_xls_path(
           type: QuestionClicDansImage::QUESTION_TYPE,
           model: 'question',

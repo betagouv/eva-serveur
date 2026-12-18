@@ -14,8 +14,6 @@ describe "Admin - Listes des référentiels", type: :feature do
     Questionnaire => [ :admin_questionnaires_path, ->(nom) {
  create :questionnaire, libelle: nom } ],
     QuestionQcm => [ :admin_question_qcms_path, ->(nom) { create :question_qcm, libelle: nom } ],
-    QuestionClicDansTexte => [ :admin_questions_clic_dans_texte_path,
-                               ->(nom) { create :question_clic_dans_texte, libelle: nom } ],
     QuestionGlisserDeposer => [ :admin_questions_glisser_deposer_path,
                                 ->(nom) { create :question_glisser_deposer, libelle: nom } ],
     QuestionSousConsigne => [ :admin_question_sous_consignes_path,

@@ -86,6 +86,23 @@ describe TableauComponent, type: :component do
     end
   end
 
+  describe "sélection conservée d'une page à l'autre" do
+    let(:selection) { [ ligne.new(id: 56, nom: "Chloé"), ligne.new(id: 34, nom: "Bob") ] }
+
+    before { rendu(selectionnable: true, champ_selection: "ids[]", selection: selection) }
+
+    it "affiche en premier, cochées, les lignes sélectionnées sur une autre page" do
+      expect(page.all("tbody tr").map { |ligne| ligne[:"data-id"] }).to eq %w[56 34 12]
+      expect(page).to have_field("ids[]", type: "checkbox", with: "56", checked: true)
+      expect(page).to have_field("ids[]", type: "checkbox", with: "34", checked: true)
+    end
+
+    it "n'affiche pas deux fois une ligne sélectionnée présente sur la page" do
+      expect(page).to have_css("tbody tr[data-id='34']", count: 1)
+      expect(page).to have_field("ids[]", type: "checkbox", with: "12", checked: false)
+    end
+  end
+
   describe "tri" do
     def rendu_triable(ordre:)
       with_request_url("/admin/beneficiaires?q[nom_cont]=a&page=3") do

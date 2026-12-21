@@ -6,14 +6,17 @@ class TableauComponent < ViewComponent::Base
   renders_one :actions_pied
 
   # ordre : tri courant au format ActiveAdmin <colonne>_<asc|desc>
+  # selection : éléments cochés sur une autre page, affichés en tête du tableau
   def initialize(collection:, id: "table-0", selectionnable: false, champ_selection: "row-select",
-                 ids_selectionnes: [], ordre: nil, message_aucun_resultat: nil, **params)
+                 ids_selectionnes: [], selection: [], ordre: nil, message_aucun_resultat: nil,
+                 **params)
     @collection = collection
     @id = id
     @colonnes = []
     @selectionnable = selectionnable
     @champ_selection = champ_selection
-    @ids_selectionnes = ids_selectionnes.map(&:to_s)
+    @selection = selection.to_a
+    @ids_selectionnes = (ids_selectionnes + @selection.map { |item| data_id(item) }).map(&:to_s)
     @ordre = ordre.to_s
     @message_aucun_resultat = message_aucun_resultat
     @params = params
@@ -38,6 +41,11 @@ class TableauComponent < ViewComponent::Base
     else
       "id_inconnu"
     end
+  end
+
+  def lignes
+    ids_selection = @selection.map { |item| data_id(item) }
+    @selection + collection.reject { |item| ids_selection.include?(data_id(item)) }
   end
 
   def selectionne?(item)

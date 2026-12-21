@@ -30,6 +30,7 @@ beforeEach(() => {
       <input type="checkbox" data-fr-row-select="true" value="1" />
       <input type="checkbox" data-fr-row-select="true" value="2" checked />
       <input type="checkbox" data-fr-row-select="true" value="3" />
+      <a class="fr-pagination__link" href="/admin/beneficiaires?page=2&selection%5B%5D=9&order=nom_asc">2</a>
     </form>
   `;
   init();
@@ -75,4 +76,22 @@ test("suit les lignes d'un tableau remplacé après une recherche à la volée",
 
   expect(compteur()).toBe(`${CLE_COMPTEUR} count=1`);
   expect(bouton("action-une").disabled).toBe(false);
+});
+
+function parametresPagination() {
+  return new URL(document.querySelector(".fr-pagination__link").href, "http://localhost").searchParams;
+}
+
+test("transmet les lignes cochées à la page suivante pour conserver la sélection", () => {
+  cocher("3");
+
+  expect(parametresPagination().getAll("selection[]")).toEqual(["2", "3"]);
+  expect(parametresPagination().get("page")).toBe("2");
+  expect(parametresPagination().get("order")).toBe("nom_asc");
+});
+
+test("ne transmet plus une ligne décochée", () => {
+  cocher("2");
+
+  expect(parametresPagination().has("selection[]")).toBe(false);
 });

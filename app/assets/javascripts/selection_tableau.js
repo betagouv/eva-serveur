@@ -1,6 +1,18 @@
 (function() {
+  // La sélection passe dans l'URL des pages suivantes, qui l'affichent en tête du tableau
+  function transmetSelectionALaPagination(conteneur, cochees) {
+    conteneur.querySelectorAll("a.fr-pagination__link[href]").forEach(function(lien) {
+      var url = new URL(lien.getAttribute("href"), window.location.href);
+      url.searchParams.delete("selection[]");
+      cochees.forEach(function(caseCochee) { url.searchParams.append("selection[]", caseCochee.value); });
+      lien.setAttribute("href", url.pathname + url.search);
+    });
+  }
+
   function metAJour(conteneur) {
-    var nombre = conteneur.querySelectorAll("input[data-fr-row-select]:checked").length;
+    var cochees = conteneur.querySelectorAll("input[data-fr-row-select]:checked");
+    var nombre = cochees.length;
+    transmetSelectionALaPagination(conteneur, cochees);
 
     conteneur.querySelectorAll("[data-selection-compteur]").forEach(function(compteur) {
       compteur.textContent = I18n.t("components.tableau.lignes_selectionnees", { count: nombre });

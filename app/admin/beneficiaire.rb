@@ -74,7 +74,8 @@ ActiveAdmin.register Beneficiaire do
   end
 
   controller do
-    helper_method :filtres_actifs, :campagne_filtree, :structure_filtree, :filtre_structure?
+    helper_method :filtres_actifs, :campagne_filtree, :structure_filtree, :filtre_structure?,
+                  :beneficiaires_selectionnes
 
     before_action :restitutions_positionnement, only: :show
     before_action :evaluations_diagnostic, only: :show
@@ -127,6 +128,12 @@ ActiveAdmin.register Beneficiaire do
         params[:q]&.to_unsafe_h, campagnes: campagnes_accessibles,
                                  structures: structures_filtrables
       ).filtres
+    end
+
+    def beneficiaires_selectionnes
+      @beneficiaires_selectionnes ||= apply_sorting(
+        Beneficiaire.accessible_by(current_ability).where(id: params[:selection])
+      )
     end
 
     def campagne_filtree

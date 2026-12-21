@@ -33,6 +33,7 @@
 //= require modal_verification
 //= require deplace_modales_dsfr
 //= require select2_modales_dsfr
+//= require titre_champ_sans_ouverture
 //= require comparer_evaluations_positionnement
 //= require modal_fusion
 //= require modal_suivi_groupe

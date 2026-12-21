@@ -1,0 +1,19 @@
+<div class="container">
+  <h1>Démo OngletsCompteurComponent</h1>
+
+  <p class="fr-text--lead">
+    Onglets soulignés avec compteur, au-dessus d'une liste : chaque onglet est un lien vers la liste
+    filtrée. Les flèches gauche et droite, Début et Fin déplacent le focus entre les onglets.
+  </p>
+
+  <%= render OngletsCompteurComponent.new(id: "demo-onglets", libelle: "Bénéficiaires") do |onglets| %>
+    <% onglets.with_onglet(libelle: "Tous les bénéficiaires", url: admin_ui_kit_onglets_compteur_path,
+                           courant: params[:onglet].blank?, nombre: 156,
+                           description_nombre: "156 évaluations") %>
+    <% onglets.with_onglet(libelle: "Bénéficiaires en difficulté",
+                           url: admin_ui_kit_onglets_compteur_path(onglet: "difficulte"),
+                           courant: params[:onglet].present?, nombre: 0, pastille: "alerte",
+                           description_nombre: "0 évaluation") %>
+    <p>Contenu de la liste</p>
+  <% end %>
+</div>

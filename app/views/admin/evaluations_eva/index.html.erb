@@ -1,4 +1,17 @@
 <%= render "filtres" %>
 <div data-filtres-liste-zone="resultats">
-  <%= render "tableau" %>
+  <%= render OngletsCompteurComponent.new(id: "evaluations-onglets",
+                                          libelle: t("admin.evaluations_eva.onglets.libelle")) do |onglets| %>
+    <% onglets.with_onglet(libelle: t("admin.evaluations_eva.onglets.tous"),
+                           url: url_onglet(:all), courant: !scope_illettrisme?,
+                           nombre: nombre_evaluations(:all),
+                           description_nombre: t("admin.evaluations_eva.tableau.nombre_evaluations",
+                                                 count: nombre_evaluations(:all))) %>
+    <% onglets.with_onglet(libelle: t("admin.evaluations_eva.onglets.illettrisme_potentiel"),
+                           url: url_onglet(:illettrisme_potentiel), courant: scope_illettrisme?,
+                           nombre: nombre_evaluations(:illettrisme_potentiel), pastille: "alerte",
+                           description_nombre: t("admin.evaluations_eva.tableau.nombre_evaluations",
+                                                 count: nombre_evaluations(:illettrisme_potentiel))) %>
+    <%= render "tableau" %>
+  <% end %>
 </div>

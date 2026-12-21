@@ -1,0 +1,11 @@
+<div id="<%= @id %>" class="onglets-compteur__conteneur" data-onglets-compteur>
+  <ul class="onglets-compteur" role="tablist" aria-label="<%= @libelle %>">
+    <% onglets.each do |onglet| %>
+      <li role="presentation"><%= onglet %></li>
+    <% end %>
+  </ul>
+  <div id="<%= id_panneau %>" class="onglets-compteur__panneau" role="tabpanel"
+       aria-labelledby="<%= id_onglet_courant %>">
+    <%= content %>
+  </div>
+</div>

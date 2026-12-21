@@ -197,6 +197,7 @@ ActiveAdmin.register EvaluationEva do
                   :campagne_avec_competences_transversales?,
                   :responsables_suivi_possibles, :campagne_avec_positionnement?,
                   :structure, :filtres_actifs, :filtre_selectionne, :filtre_structure?,
+                  :nombre_evaluations, :url_onglet
 
     def show
       show! do |format|
@@ -240,6 +241,20 @@ ActiveAdmin.register EvaluationEva do
 
     def filtre_structure?
       current_compte.anlci? || current_compte.administratif?
+    end
+
+    def nombre_evaluations(scope_id)
+      @nombre_evaluations ||= {}
+      @nombre_evaluations[scope_id] ||= begin
+        collection # applique la recherche et les filtres à collection_before_scope
+        scope_chain(active_admin_config.get_scope_by_id(scope_id), collection_before_scope).count
+      end
+    end
+
+    def url_onglet(scope_id)
+      url_for(params: request.query_parameters.except("page", "scope", "format", "commit")
+                                             .merge(scope: (scope_id unless scope_id == :all))
+                                             .compact)
     end
 
     private

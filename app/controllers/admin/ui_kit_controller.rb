@@ -33,6 +33,7 @@ module Admin
     def modale_generation_pdf; end
     def mesure_chiffre_cle; end
     def nom_anonymisable; end
+    def onglets_compteur; end
     def pastille; end
     # def qcm; end commenté pour le moment car besoin d'une resource
     def referentiel_anlci; end

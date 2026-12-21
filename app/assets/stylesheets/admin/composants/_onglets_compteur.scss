@@ -1,0 +1,57 @@
+// Onglets soulignés avec compteur (composant local : l'onglet DSFR n'a pas de compteur)
+
+// Un padding plutôt qu'une marge : elle fusionnerait avec la marge basse de la barre de filtres.
+.onglets-compteur__conteneur {
+  padding-top: $dsfr-spacing-1w;
+}
+
+.onglets-compteur {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 $dsfr-spacing-2w;
+  padding: 0;
+  list-style: none;
+  box-shadow: inset 0 -1px 0 var(--border-default-grey);
+
+  > li {
+    padding: 0;
+  }
+}
+
+// Imbriqué sous la liste pour l'emporter sur le survol des liens du DSFR
+.onglets-compteur .onglets-compteur__onglet {
+  display: flex;
+  align-items: center;
+  gap: $dsfr-spacing-1w;
+  padding: $dsfr-spacing-3v $dsfr-spacing-2w;
+  color: var(--text-action-high-blue-france);
+  background-color: var(--background-default-grey);
+  background-image: none;
+  box-shadow: inset 0 -1px 0 var(--border-default-grey);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+
+  &:hover {
+    background-color: var(--background-default-grey-hover);
+  }
+
+  .fr-tag {
+    margin: 0;
+    color: var(--text-action-high-blue-france);
+    background-color: var(--background-action-low-blue-france);
+  }
+}
+
+.onglets-compteur .onglets-compteur__onglet--courant {
+  box-shadow: inset 0 -2px 0 var(--border-active-blue-france);
+  font-weight: 700;
+
+  &:hover {
+    background-color: var(--background-default-grey);
+  }
+}
+
+.onglets-compteur__pastille {
+  display: inline-flex;
+}

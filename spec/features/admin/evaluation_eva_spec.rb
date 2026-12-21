@@ -44,12 +44,118 @@ describe 'Admin - Evaluation eva', type: :feature do
       it "garde la pastille dans le scope illettrisme_potentiel" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
 
-        expect(page).to have_checked_field(I18n.t("admin.evaluations_eva.filtres.illettrisme"))
-
         within("tr",
                text: evaluation_illettrisme.beneficiaire.code_beneficiaire) do
           expect(page).to have_css(".ellipse--alerte", visible: :all)
         end
+      end
+    end
+
+    describe "onglets" do
+      let(:onglet_tous) { I18n.t("admin.evaluations_eva.onglets.tous") }
+      let(:onglet_difficulte) { I18n.t("admin.evaluations_eva.onglets.illettrisme_potentiel") }
+      let!(:en_difficulte) do
+        create :evaluation, :eva, campagne: ma_campagne,
+                                  synthese_competences_de_base: :illettrisme_potentiel
+      end
+      let!(:sans_difficulte) { create :evaluation, :eva, campagne: ma_campagne }
+
+      def onglet(libelle)
+        find("a[role='tab']", text: libelle)
+      end
+
+      def nombre(libelle)
+        onglet(libelle).find(".fr-tag").text
+      end
+
+      it "ouvre « Tous les bénéficiaires » par défaut sur toutes les évaluations" do
+        visit admin_evaluations_eva_path
+
+        expect(onglet(onglet_tous)["aria-selected"]).to eq "true"
+        expect(onglet(onglet_difficulte)["aria-selected"]).to eq "false"
+        expect(page).to have_content(en_difficulte.beneficiaire.code_beneficiaire)
+        expect(page).to have_content(sans_difficulte.beneficiaire.code_beneficiaire)
+      end
+
+      it "ne garde dans « Bénéficiaires en difficulté » que l'illettrisme potentiel" do
+        visit admin_evaluations_eva_path
+        onglet(onglet_difficulte).click
+
+        expect(onglet(onglet_difficulte)["aria-selected"]).to eq "true"
+        expect(page).to have_current_path(/scope=illettrisme_potentiel/)
+        expect(page).to have_content(en_difficulte.beneficiaire.code_beneficiaire)
+        expect(page).not_to have_content(sans_difficulte.beneficiaire.code_beneficiaire)
+        expect(page).to have_css(".fr-table__detail",
+                                 text: I18n.t("admin.evaluations_eva.tableau.nombre_evaluations",
+                                              count: 1))
+      end
+
+      it "compte les évaluations de chaque onglet selon la recherche et les filtres" do
+        create :evaluation, :eva, synthese_competences_de_base: :illettrisme_potentiel,
+                                  campagne: create(:campagne, compte: mon_compte)
+
+        visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id })
+
+        expect(nombre(onglet_tous)).to eq "2"
+        expect(nombre(onglet_difficulte)).to eq "1"
+      end
+
+      it "affiche un compteur à 0 quand l'onglet est vide" do
+        visit admin_evaluations_eva_path(q: { beneficiaire_nom_ou_code_contient: "introuvable" })
+
+        expect(nombre(onglet_tous)).to eq "0"
+        expect(nombre(onglet_difficulte)).to eq "0"
+      end
+
+      it "garde la recherche, les filtres et le tri en changeant d'onglet, et revient en page 1" do
+        visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id },
+                                         order: "debutee_le_asc", page: 2)
+
+        lien = onglet(onglet_difficulte)[:href]
+        expect(lien).to include("order=debutee_le_asc")
+        expect(lien).to include(CGI.escape("q[campagne_id_eq]") + "=#{ma_campagne.id}")
+        expect(lien).to include("scope=illettrisme_potentiel")
+        expect(lien).not_to include("page=")
+      end
+
+      it "garde l'onglet courant pour la recherche suivante" do
+        visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
+
+        expect(page).to have_field("scope", type: :hidden, with: "illettrisme_potentiel")
+      end
+
+      it "garde l'onglet courant en réinitialisant les filtres" do
+        visit admin_evaluations_eva_path(scope: :illettrisme_potentiel,
+                                         q: { campagne_id_eq: ma_campagne.id })
+
+        click_link I18n.t("admin.filtres_liste.reinitialiser")
+
+        expect(page).to have_current_path(/scope=illettrisme_potentiel/)
+        expect(onglet(onglet_difficulte)["aria-selected"]).to eq "true"
+      end
+
+      it "exporte les évaluations de l'onglet courant" do
+        visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
+
+        within ".fr-table__footer--end" do
+          expect(page).to have_link(I18n.t("active_admin.action_items.telechargement_xls.libelle"),
+                                    href: /\.xls\?.*scope=illettrisme_potentiel/)
+        end
+      end
+
+      it "indique que l'onglet est vide quand aucune évaluation n'y figure" do
+        en_difficulte.destroy
+        visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
+
+        expect(page).to have_content I18n.t("admin.evaluations_eva.tableau.aucune_evaluation")
+      end
+
+      it "rappelle la recherche quand elle ne trouve rien dans l'onglet" do
+        visit admin_evaluations_eva_path(scope: :illettrisme_potentiel,
+                                         q: { beneficiaire_nom_ou_code_contient: "introuvable" })
+
+        expect(page).to have_content I18n.t("admin.filtres_liste.aucun_resultat.recherche",
+                                            recherche: "introuvable")
       end
     end
 
@@ -148,7 +254,7 @@ describe 'Admin - Evaluation eva', type: :feature do
         expect(page).not_to have_content(suite_engagee.beneficiaire.code_beneficiaire)
       end
 
-      it "se combine avec la case Illettrisme" do
+      it "se combine avec l'onglet Bénéficiaires en difficulté" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel,
                                          q: { statut_suivi_in: [ "suite_engagee" ] })
 
@@ -223,7 +329,7 @@ describe 'Admin - Evaluation eva', type: :feature do
         expect(page).to have_css(".fr-tag", text: tag(:responsable, responsable.display_name))
       end
 
-      it "retire un filtre au clic sur son tag en gardant le tri et la case Illettrisme" do
+      it "retire un filtre au clic sur son tag en gardant le tri et l'onglet" do
         visit admin_evaluations_eva_path(q: { campagne_id_eq: ma_campagne.id,
                                               debutee_le_gteq: "2025-01-01" },
                                          order: "debutee_le_asc", scope: "illettrisme_potentiel")
@@ -241,7 +347,7 @@ describe 'Admin - Evaluation eva', type: :feature do
 
         click_link I18n.t("admin.filtres_liste.reinitialiser")
 
-        expect(page).not_to have_css(".fr-tag")
+        expect(page).not_to have_css(".filtres-liste__actifs")
         expect(page).to have_content(andre.beneficiaire.code_beneficiaire)
       end
 

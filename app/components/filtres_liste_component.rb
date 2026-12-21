@@ -1,6 +1,5 @@
 class FiltresListeComponent < ViewComponent::Base
   renders_many :filtres, ->(filtre) { filtre }
-  renders_many :filtres_rapides, ->(filtre) { filtre }
 
   def initialize(id:, url:, parametres_conserves:, parametres_soumis:, recherche: nil, q: {},
                  filtres_actifs: [])
@@ -29,11 +28,6 @@ class FiltresListeComponent < ViewComponent::Base
   def with_filtre_boutons_radio(choisie:, **options)
     with_filtre(FiltresListe::FiltreChoixComponent.new(type: :bouton_radio, choisies: choisie,
                                                        **options))
-  end
-
-  def with_filtre_rapide(**options)
-    filtre_rapide = FiltresListe::FiltreRapideComponent.new(formulaire: id_formulaire, **options)
-    with_filtres_rapide(filtre_rapide)
   end
 
   def id_formulaire

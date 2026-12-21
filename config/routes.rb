@@ -79,6 +79,7 @@ Rails.application.routes.draw do
     get '/ui_kit/mise_en_avant', to: 'ui_kit#mise_en_avant'
     get '/ui_kit/modale_generation_pdf', to: 'ui_kit#modale_generation_pdf'
     get '/ui_kit/nom_anonymisable', to: 'ui_kit#nom_anonymisable'
+    get '/ui_kit/onglets_compteur', to: 'ui_kit#onglets_compteur'
     get '/ui_kit/panel', to: 'ui_kit#panel'
     get '/ui_kit/pastille', to: 'ui_kit#pastille'
     # get '/ui_kit/qcm', to: 'ui_kit#qcm'

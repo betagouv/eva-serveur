@@ -10,6 +10,7 @@ fr:
         tags:
           recherche: "Barre de recherche : %{valeur}"
           filtre_recherche: "Filtre recherche : %{valeur}"
+          filtre_liste: "Filtre liste : %{valeur}"
           filtre_cases: "Filtre cases : %{valeur}"
           depuis: "Depuis le %{valeur}"
           avant: "Jusqu’au %{valeur}"

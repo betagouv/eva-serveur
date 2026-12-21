@@ -52,10 +52,12 @@ beforeEach(() => {
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_compte_structure_id_eq]" value="" />
       </div>
+      <div class="fr-collapse" id="filtre-type">
       <div data-filtre-recherche="filtre-type-recherche" data-affichage="libelle" data-libelle=""
            data-options='[{"id":"GRETA","libelle":"GRETA"},{"id":"ecole","libelle":"École de la 2e chance"},{"id":"mission_locale","libelle":"Mission locale"}]'>
-        <div data-autocomplete></div>
+        <div data-autocomplete><input id="filtre-type-recherche" /></div>
         <input type="hidden" name="q[type_structure_eq]" value="" />
+      </div>
       </div>
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
@@ -223,6 +225,60 @@ test("cherche dans les options fournies, sans tenir compte des accents ni de la 
 
   expect(global.fetch).not.toHaveBeenCalled();
   expect(resultats.map(typeStructure().templates.suggestion)).toEqual([ "École de la 2e chance" ]);
+});
+
+test("affiche toutes les options quand le champ contient le type déjà choisi", () => {
+  document.querySelector("[data-filtre-recherche='filtre-type-recherche']").dataset.libelle = "GRETA";
+  init();
+  let resultats;
+  typeStructure().source("GRETA", (options) => { resultats = options; });
+
+  expect(resultats).toHaveLength(3);
+});
+
+test("affiche toutes les options quand le champ contient le type qu'on vient de choisir", () => {
+  typeStructure().onConfirm({ id: "mission_locale", libelle: "Mission locale" });
+  let resultats;
+  typeStructure().source("Mission locale", (options) => { resultats = options; });
+
+  expect(resultats).toHaveLength(3);
+});
+
+test("coche dans la liste le type choisi", () => {
+  typeStructure().onConfirm({ id: "GRETA", libelle: "GRETA" });
+
+  expect(typeStructure().templates.suggestion({ id: "GRETA", libelle: "GRETA" }))
+    .toBe("<span class=\"autocomplete__option-choisie\">GRETA</span>");
+  expect(typeStructure().templates.suggestion({ id: "mission_locale", libelle: "Mission locale" }))
+    .toBe("Mission locale");
+});
+
+test("affiche le type choisi tel qu'il est écrit, même avec des caractères spéciaux", () => {
+  typeStructure().onConfirm({ id: "x", libelle: "A & <b>" });
+
+  expect(typeStructure().templates.suggestion({ id: "x", libelle: "A & <b>" }))
+    .toBe("<span class=\"autocomplete__option-choisie\">A &amp; &lt;b&gt;</span>");
+});
+
+test("affiche toutes les options fournies sans attendre de saisie", () => {
+  expect(typeStructure().minLength).toBe(0);
+  expect(typeStructure().showAllValues).toBe(true);
+  expect(campagne().minLength).toBe(2);
+  expect(campagne().showAllValues).toBe(false);
+});
+
+test("ouvre la liste des options une fois le menu du filtre affiché, le DSFR prévenant avant", () => {
+  jest.useFakeTimers();
+  const champ = document.getElementById("filtre-type-recherche");
+  const clics = [];
+  champ.addEventListener("click", () => clics.push(document.activeElement));
+
+  document.getElementById("filtre-type").dispatchEvent(new Event("dsfr.disclose"));
+  expect(clics).toEqual([]);
+
+  jest.runAllTimers();
+  expect(clics).toEqual([ champ ]);
+  jest.useRealTimers();
 });
 
 test("applique l'option choisie", () => {

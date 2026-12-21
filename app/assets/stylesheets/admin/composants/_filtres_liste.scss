@@ -43,6 +43,25 @@
   .autocomplete__wrapper {
     margin-top: 0.5rem;
   }
+
+  [data-options] .autocomplete__wrapper {
+    margin-top: $dsfr-spacing-3v;
+  }
+
+  // Par défaut, la liste de l'autocomplete s'affiche par-dessus la page et dépasse du menu.
+  // On l'affiche dans le menu, sur toute sa largeur, pour n'avoir qu'un seul cadre.
+  .autocomplete__menu--overlay {
+    position: static;
+    width: calc(100% + 2rem);
+    margin: $dsfr-spacing-2v -1rem -1rem;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  .autocomplete__option {
+    @include liste-deroulante-option;
+  }
 }
 
 .filtres-liste__actifs {

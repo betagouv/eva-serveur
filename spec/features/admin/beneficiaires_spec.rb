@@ -356,6 +356,19 @@ describe 'Admin - Bénéficiaires', type: :feature do
                                   disabled: true)
     end
 
+    it "conserve la sélection en changeant de page et l'affiche en tête du tableau" do
+      allow(ActiveAdmin.application.namespace(:admin).resource_for(Beneficiaire))
+        .to receive(:per_page).and_return(1)
+      visit admin_beneficiaires_path
+      coche(non_coche)
+      within(".fr-pagination") { click_link "2" }
+
+      expect(page).to have_content(I18n.t("components.tableau.lignes_selectionnees", count: 1))
+      expect(page).to have_css("tbody tr:first-child", text: non_coche.code_beneficiaire)
+      expect(page).to have_css("tbody tr:nth-child(2)", text: second.code_beneficiaire)
+      expect(page).to have_checked_field("beneficiaire_ids[]", with: non_coche.id, visible: :all)
+    end
+
     it "fusionne les bénéficiaires sélectionnés dans le plus ancien" do
       visit admin_beneficiaires_path
       expect(page).to have_button(I18n.t("admin.beneficiaires.actions_groupees.fusionner"),

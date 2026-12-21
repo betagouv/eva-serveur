@@ -42,7 +42,7 @@
             </tr>
           </thead>
           <tbody>
-            <% collection.each_with_index do |item, index| %>
+            <% lignes.each_with_index do |item, index| %>
               <tr id="<%= @id %>-row-key-<%= index + 1 %>" data-row-key="<%= index + 1 %>" data-id="<%= data_id(item) %>">
                 <% if @selectionnable %>
                   <th class="fr-cell--fixed" scope="row">

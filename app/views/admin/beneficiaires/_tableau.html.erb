@@ -3,6 +3,7 @@
   <%= render TableauComponent.new(collection: collection, id: "beneficiaires",
                                   selectionnable: actions_groupees,
                                   champ_selection: "beneficiaire_ids[]",
+                                  selection: actions_groupees ? beneficiaires_selectionnes : [],
                                   ordre: params[:order],
                                   message_aucun_resultat: FiltresListe::MessageAucunResultat.pour(filtres_actifs)) do |tableau| %>
     <% if actions_groupees %>

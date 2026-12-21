@@ -260,6 +260,11 @@ test("affiche le type choisi tel qu'il est écrit, même avec des caractères sp
     .toBe("<span class=\"autocomplete__option-choisie\">A &amp; &lt;b&gt;</span>");
 });
 
+test("n'envoie pas le texte saisi dans un filtre, seul l'identifiant choisi compte", () => {
+  expect(campagne().name).toBe("");
+  expect(typeStructure().name).toBe("");
+});
+
 test("affiche toutes les options fournies sans attendre de saisie", () => {
   expect(typeStructure().minLength).toBe(0);
   expect(typeStructure().showAllValues).toBe(true);

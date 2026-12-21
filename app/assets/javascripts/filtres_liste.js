@@ -96,6 +96,8 @@
     initialiseAutocomplete({
       element: filtre.querySelector("[data-autocomplete]"),
       id: filtre.dataset.filtreRecherche,
+      // Sans nom, le texte saisi n'est pas envoyé : l'identifiant choisi est dans le champ caché.
+      name: "",
       defaultValue: libelleChoisi,
       minLength: listeFixe ? 0 : 2,
       showAllValues: listeFixe,

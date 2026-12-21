@@ -365,6 +365,8 @@ describe 'Admin - Bénéficiaires', type: :feature do
 
       expect(page).to have_content(I18n.t("components.tableau.lignes_selectionnees", count: 1))
       expect(page).to have_css("tbody tr:first-child", text: non_coche.code_beneficiaire)
+      expect(find("tbody tr:first-child")).to have_content(I18n.t("statut_suivi.a_renseigner"))
+      expect(find("tbody tr:first-child")).not_to have_content(I18n.t("statut_suivi.suite_engagee"))
       expect(page).to have_css("tbody tr:nth-child(2)", text: second.code_beneficiaire)
       expect(page).to have_checked_field("beneficiaire_ids[]", with: non_coche.id, visible: :all)
     end

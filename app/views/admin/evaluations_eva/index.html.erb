@@ -1,4 +1,9 @@
 <%= render "filtres" %>
 <div data-filtres-liste-zone="resultats">
+  <%= render OngletsListeComponent.new(libelle: t("admin.evaluations_eva.onglets.libelle")) do |liste| %>
+    <% onglets_evaluations.each do |onglet| %>
+      <% liste.with_onglet(**onglet, data: { filtres_liste_lien: true }) %>
+    <% end %>
+  <% end %>
   <%= render "tableau" %>
 </div>

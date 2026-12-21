@@ -44,11 +44,95 @@ describe 'Admin - Evaluation eva', type: :feature do
       it "garde la pastille dans le scope illettrisme_potentiel" do
         visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
 
-        expect(page).to have_checked_field(I18n.t("admin.evaluations_eva.filtres.illettrisme"))
-
         within("tr",
                text: evaluation_illettrisme.beneficiaire.code_beneficiaire) do
           expect(page).to have_css(".ellipse--alerte", visible: :all)
+        end
+      end
+    end
+
+    describe "onglets au-dessus du tableau" do
+      let!(:evaluation_en_difficulte) do
+        create(:evaluation, :eva, campagne: ma_campagne,
+                                  synthese_competences_de_base: :illettrisme_potentiel)
+      end
+      let!(:evaluation_sans_difficulte) { create(:evaluation, :eva, campagne: ma_campagne) }
+      let(:onglet_tous) { I18n.t("admin.evaluations_eva.onglets.tous") }
+      let(:onglet_en_difficulte) { I18n.t("admin.evaluations_eva.onglets.en_difficulte") }
+
+      context "quand on arrive sur la liste" do
+        before { visit admin_evaluations_eva_path }
+
+        it "ouvre l'onglet Tous les bénéficiaires, qui liste toutes les évaluations" do
+          expect(page).to have_css("a[aria-current='page']", text: onglet_tous)
+          expect(page).to have_content(evaluation_en_difficulte.beneficiaire.code_beneficiaire)
+          expect(page).to have_content(evaluation_sans_difficulte.beneficiaire.code_beneficiaire)
+        end
+
+        it "compte les évaluations de chaque onglet" do
+          within(".onglets-liste a", text: onglet_tous) do
+            expect(page).to have_css(".fr-tag", text: "2")
+          end
+          within(".onglets-liste a", text: onglet_en_difficulte) do
+            expect(page).to have_css(".fr-tag", text: "1")
+          end
+        end
+
+        it "change d'onglet sans recharger la page, comme les liens de la barre de filtres" do
+          expect(page).to have_css(".onglets-liste a[data-filtres-liste-lien]", count: 2)
+        end
+      end
+
+      context "quand on ouvre l'onglet Bénéficiaires en difficulté" do
+        before do
+          visit admin_evaluations_eva_path(order: "debutee_le_asc", page: 2,
+                                           q: { campagne_id_eq: ma_campagne.id })
+          click_link onglet_en_difficulte
+        end
+
+        it "applique le filtre en difficulté" do
+          expect(page).to have_css("a[aria-current='page']", text: onglet_en_difficulte)
+          expect(page).to have_content(evaluation_en_difficulte.beneficiaire.code_beneficiaire)
+          expect(page).to have_no_content(evaluation_sans_difficulte.beneficiaire.code_beneficiaire)
+        end
+
+        it "garde les filtres et le tri dans l'URL et revient en page 1" do
+          expect(page).to have_current_path(/scope=illettrisme_potentiel/)
+          expect(page).to have_current_path(/order=debutee_le_asc/)
+          expect(page).to have_current_path(/campagne_id_eq%5D=#{ma_campagne.id}/)
+          expect(page).to have_no_current_path(/page=/)
+        end
+      end
+
+      context "quand on lance une recherche depuis l'onglet Bénéficiaires en difficulté" do
+        before do
+          visit admin_evaluations_eva_path(scope: :illettrisme_potentiel)
+          fill_in I18n.t("admin.evaluations_eva.filtres.rechercher"),
+                  with: evaluation_sans_difficulte.beneficiaire.code_beneficiaire
+          click_button I18n.t("admin.evaluations_eva.filtres.lancer_recherche")
+        end
+
+        it "reste sur l'onglet Bénéficiaires en difficulté" do
+          expect(page).to have_css("a[aria-current='page']", text: onglet_en_difficulte)
+          expect(page).to have_current_path(/scope=illettrisme_potentiel/)
+        end
+      end
+
+      context "quand une recherche ne trouve aucune évaluation en difficulté" do
+        before do
+          visit admin_evaluations_eva_path(
+            q: { beneficiaire_nom_ou_code_contient:
+                   evaluation_sans_difficulte.beneficiaire.code_beneficiaire }
+          )
+        end
+
+        it "les compteurs suivent la recherche et affichent 0" do
+          within(".onglets-liste a", text: onglet_tous) do
+            expect(page).to have_css(".fr-tag", text: "1")
+          end
+          within(".onglets-liste a", text: onglet_en_difficulte) do
+            expect(page).to have_css(".fr-tag", text: "0")
+          end
         end
       end
     end
@@ -241,7 +325,7 @@ describe 'Admin - Evaluation eva', type: :feature do
 
         click_link I18n.t("admin.filtres_liste.reinitialiser")
 
-        expect(page).not_to have_css(".fr-tag")
+        expect(page).not_to have_css("[data-filtres-liste-zone=actifs] .fr-tag")
         expect(page).to have_content(andre.beneficiaire.code_beneficiaire)
       end
 

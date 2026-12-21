@@ -30,7 +30,6 @@ fr:
         responsable: Responsable de suivi
         rechercher_responsable: Rechercher un responsable
         suivi: Suivi
-        illettrisme: Afficher uniquement les bénéficiaires en difficulté sur les compétences de base
         tags:
           recherche: "Recherche : %{valeur}"
           structure: "Structure : %{valeur}"
@@ -39,6 +38,13 @@ fr:
           avant: "Débutée avant le %{valeur}"
           responsable: "Responsable : %{valeur}"
           suivi: "Suivi : %{valeur}"
+      onglets:
+        libelle: Afficher les évaluations
+        tous: Tous les bénéficiaires
+        en_difficulte: Bénéficiaires en difficulté
+        nombre_evaluations:
+          one: "%{count} évaluation"
+          other: "%{count} évaluations"
       tableau:
         nombre_evaluations:
           one: "1 évaluation"

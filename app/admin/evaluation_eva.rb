@@ -196,7 +196,8 @@ ActiveAdmin.register EvaluationEva do
                   :trad_sociodemographique,
                   :campagne_avec_competences_transversales?,
                   :responsables_suivi_possibles, :campagne_avec_positionnement?,
-                  :structure, :filtres_actifs, :filtre_selectionne, :filtre_structure?,
+                  :structure, :filtres_actifs, :onglets_evaluations,
+                  :filtre_selectionne, :filtre_structure?,
 
     def show
       show! do |format|
@@ -231,6 +232,26 @@ ActiveAdmin.register EvaluationEva do
         params[:q]&.to_unsafe_h,
         **EvaluationsEva::FiltresActifs::CLES_FILTRES_PAR_ID.keys.to_h { [ it, relation_filtre(it) ] }
       ).filtres
+    end
+
+    def onglets_evaluations
+      nombres = EvaluationsEva::Onglets::DEFINITIONS.keys.to_h do |id|
+        [ id, nombre_evaluations(active_admin_config.get_scope_by_id(id)) ]
+      end
+      EvaluationsEva::Onglets.new(scope_courant: current_scope.id, nombres: nombres,
+                                  url: ->(scope) { url_onglet(scope) }).onglets
+    end
+
+    def nombre_evaluations(scope)
+      total = collection.total_count
+      return total if current_scope == scope
+
+      scope_chain(scope, collection_before_scope).count
+    end
+
+    def url_onglet(scope)
+      admin_evaluations_eva_path(request.query_parameters.except("page", "scope", "commit")
+                                                         .merge("scope" => scope).compact)
     end
 
     def filtre_selectionne(type)

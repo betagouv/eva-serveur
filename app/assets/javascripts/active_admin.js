@@ -13,6 +13,7 @@
 //= require filtres_dates
 //= require selection_multiple
 //= require filtres_liste
+//= require onglets_liste
 //= require form_toggle_submit
 //= require bouton_menu_actions
 //= require cgu

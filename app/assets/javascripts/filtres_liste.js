@@ -69,12 +69,20 @@
       .then(afficheResultats);
   }
 
+  function echappe(texte) {
+    var element = document.createElement("span");
+    element.textContent = texte;
+    return element.innerHTML;
+  }
+
   function normalise(texte) {
     return texte.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   }
 
-  function chercheDansOptions(filtre, recherche, afficheResultats) {
+  function chercheDansOptions(filtre, recherche, libelleChoisi, afficheResultats) {
     var options = JSON.parse(filtre.dataset.options);
+    // Revenir dans le champ qui affiche le type choisi montre de nouveau toute la liste.
+    if (recherche === libelleChoisi) return afficheResultats(options);
     afficheResultats(options.filter(function(option) {
       return normalise(option[filtre.dataset.affichage]).includes(normalise(recherche));
     }));
@@ -83,21 +91,44 @@
   function initialiseFiltreRecherche(formulaire, filtre) {
     var champId = filtre.querySelector("input[type=hidden]");
     var affiche = function(resultat) { return resultat ? resultat[filtre.dataset.affichage] : ""; };
+    var listeFixe = Boolean(filtre.dataset.options);
+    var libelleChoisi = filtre.dataset.libelle;
     initialiseAutocomplete({
       element: filtre.querySelector("[data-autocomplete]"),
       id: filtre.dataset.filtreRecherche,
-      defaultValue: filtre.dataset.libelle,
-      minLength: 2,
+      defaultValue: libelleChoisi,
+      minLength: listeFixe ? 0 : 2,
+      showAllValues: listeFixe,
       source: function(recherche, afficheResultats) {
-        if (filtre.dataset.options) chercheDansOptions(filtre, recherche, afficheResultats);
+        if (listeFixe) chercheDansOptions(filtre, recherche, libelleChoisi, afficheResultats);
         else cherche(filtre, recherche, afficheResultats);
       },
-      templates: { inputValue: affiche, suggestion: affiche },
+      templates: { inputValue: affiche, suggestion: function(resultat) {
+        var libelle = affiche(resultat);
+        var choisi = listeFixe && String(resultat.id) === champId.value;
+        return choisi ? "<span class=\"autocomplete__option-choisie\">" + echappe(libelle) + "</span>" : libelle;
+      } },
       onConfirm: function(resultat) {
         if (!resultat) return;
         champId.value = resultat.id;
+        libelleChoisi = affiche(resultat);
         formulaire.requestSubmit();
       }
+    });
+    if (listeFixe) ouvreLaListeALOuvertureDuMenu(filtre);
+  }
+
+  // L'autocomplétion n'affiche toutes les valeurs qu'au clic dans le champ. Le DSFR émet
+  // dsfr.disclose avant d'afficher le menu : un focus immédiat sur un champ caché serait ignoré.
+  function ouvreLaListeALOuvertureDuMenu(filtre) {
+    var menu = filtre.closest(".fr-collapse");
+    if (!menu) return;
+    menu.addEventListener("dsfr.disclose", function() {
+      setTimeout(function() {
+        var champ = filtre.querySelector("[data-autocomplete] input");
+        champ.focus();
+        champ.click();
+      }, 0);
     });
   }
 

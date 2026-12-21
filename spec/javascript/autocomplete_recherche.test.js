@@ -15,8 +15,9 @@ beforeEach(() => {
   document.body.innerHTML = "<div id=\"conteneur\"></div>";
 });
 
-function initialise() {
+function initialise(options = {}) {
   initialiseAutocomplete({
+    ...options,
     element: document.querySelector("#conteneur"),
     id: "recherche",
     name: "recherche",
@@ -29,4 +30,12 @@ test("donne au champ le style de saisie du DSFR", () => {
   initialise();
 
   expect(optionsAutocomplete.inputClasses).toBe("fr-input");
+});
+
+test("n'affiche toutes les valeurs que si on le demande", () => {
+  initialise();
+  expect(optionsAutocomplete.showAllValues).toBe(false);
+
+  initialise({ showAllValues: true });
+  expect(optionsAutocomplete.showAllValues).toBe(true);
 });

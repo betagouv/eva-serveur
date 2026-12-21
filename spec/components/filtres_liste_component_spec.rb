@@ -148,6 +148,10 @@ describe FiltresListeComponent, type: :component do
         options: [ { id: 1, libelle: "Mission locale" }, { id: 2, libelle: "France Travail" } ] }
     end
 
+    it "n'impose pas de nombre de caractères, toutes les options étant affichées" do
+      expect(page).to have_no_css("label[for='filtre-type-recherche'] .fr-hint-text", visible: :all)
+    end
+
     it "affiche le libellé de l'option choisie et garde son identifiant" do
       filtre = page.find("[data-filtre-recherche='filtre-type-recherche']")
       expect(filtre["data-libelle"]).to eq("France Travail")

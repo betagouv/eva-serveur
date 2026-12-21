@@ -29,6 +29,7 @@
   border-top: 0;
   border-radius: 0 0 $liste-deroulante-arrondi $liste-deroulante-arrondi;
   background-color: var(--background-overlap-grey);
+  max-height: 20rem;
   box-shadow: none;
   color: $couleur-texte;
   font-family: $font-texte;
@@ -48,4 +49,12 @@
       @include liste-deroulante-option-survolee;
     }
   }
+}
+
+.autocomplete__option-choisie::before {
+  @include liste-deroulante-coche;
+}
+
+.autocomplete__option:has(.autocomplete__option-choisie) {
+  @include liste-deroulante-option-survolee;
 }

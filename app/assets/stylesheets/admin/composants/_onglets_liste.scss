@@ -1,0 +1,55 @@
+.onglets-liste {
+  margin-bottom: $dsfr-spacing-4v;
+}
+
+.onglets-liste__liste {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--border-default-grey);
+
+  li {
+    padding: 0;
+  }
+}
+
+.onglets-liste__onglet {
+  display: inline-flex;
+  align-items: center;
+  gap: $dsfr-spacing-2v;
+  padding: $dsfr-spacing-3v $dsfr-spacing-4v;
+  color: var(--text-action-high-blue-france);
+  background-color: var(--background-default-grey);
+  background-image: none;
+  border-bottom: 1px solid var(--border-default-grey);
+  margin-bottom: -1px;
+
+  // Le survol des liens DSFR (a[href]:hover) lit ces variables
+  --hover-tint: var(--background-default-grey-hover);
+  --active-tint: var(--background-default-grey-active);
+
+  @include corps-de-texte-md-regular;
+
+  &:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 2px var(--background-default-grey), 0 0 0 4px $focus-525;
+  }
+}
+
+.onglets-liste__onglet--actif {
+  color: var(--text-active-blue-france);
+  font-weight: 700;
+  border-bottom: 2px solid var(--border-active-blue-france);
+  padding-bottom: calc(#{$dsfr-spacing-3v} - 1px);
+}
+
+.onglets-liste__nombre {
+  border-radius: 12px;
+  background-color: var(--background-action-low-blue-france);
+  color: var(--text-action-high-blue-france);
+  font-weight: 400;
+}

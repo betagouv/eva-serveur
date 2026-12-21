@@ -30,6 +30,7 @@ module Admin
     def filtres_liste; end
     def listes_deroulantes; end
     def mise_en_avant; end
+    def onglets_liste; end
     def modale_generation_pdf; end
     def mesure_chiffre_cle; end
     def nom_anonymisable; end

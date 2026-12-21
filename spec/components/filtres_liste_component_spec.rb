@@ -33,10 +33,6 @@ describe FiltresListeComponent, type: :component do
                                           nom: "scope", choisie: "inactives",
                                           options: [ [ "Actives", "actives" ],
                                                      [ "Inactives", "inactives" ] ])
-      composant.with_filtre_rapide(id: "filtre-illettrisme", nom: "scope",
-                                   valeur: "illettrisme_potentiel",
-                                   libelle: "Illettrisme potentiel", coche: true,
-                                   pastille: "alerte")
     end
   end
 
@@ -94,19 +90,6 @@ describe FiltresListeComponent, type: :component do
   it "coche l'option choisie du filtre radio" do
     expect(page.find("#filtre-statistiques-1", visible: :all).checked?).to be(true)
     expect(page.find("#filtre-statistiques-0", visible: :all).checked?).to be(false)
-  end
-
-  it "rend un filtre rapide sous les tags, rattaché au formulaire des filtres" do
-    expect(page).to have_css("#campagnes-filtres form#campagnes-filtres-formulaire")
-    expect(page).to have_css("[data-filtres-liste-zone='actifs'] + .fr-checkbox-group " \
-                             "input[type='checkbox'][name='scope'][value='illettrisme_potentiel']" \
-                             "[form='campagnes-filtres-formulaire']")
-    expect(page.find("input#filtre-illettrisme[type='checkbox']").checked?).to be(true)
-  end
-
-  it "affiche le libellé du filtre rapide avec sa pastille" do
-    libelle = page.find("label[for='filtre-illettrisme']", text: "Illettrisme potentiel")
-    expect(libelle).to have_css(".filtres-liste__pastille")
   end
 
   it "n'affiche pas de tags quand aucun filtre n'est actif" do

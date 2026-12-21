@@ -39,7 +39,5 @@
     <% composant.with_filtre_boutons_radio(libelle: "Filtre radio", menu: "filtre-radio", nom: "filtre_radio",
                                            options: lettres.map { "Filtre radio #{it}" }.map { [ it, it ] },
                                            choisie: params[:filtre_radio]) %>
-    <% composant.with_filtre_rapide(id: "filtre-rapide", nom: "filtre_rapide", valeur: "actif", libelle: "Filtre rapide",
-                                    coche: params[:filtre_rapide].present?, pastille: "alerte") %>
   <% end %>
 </div>

@@ -173,8 +173,26 @@
   function focaliseLeBoutonCliqueDuFiltre() {
     document.addEventListener("click", function(evenement) {
       var bouton = evenement.target.closest("[data-filtres-liste] button[aria-controls]");
-      if (bouton) bouton.focus();
+      if (!bouton) return;
+      var menu = document.getElementById(bouton.getAttribute("aria-controls"));
+      var sOuvre = menu && !menu.classList.contains("fr-collapse--expanded");
+      if (sOuvre && menu.querySelector("[data-autocomplete]")) champRelaisClavier().focus();
+      else bouton.focus();
     });
+  }
+
+  // iOS n'ouvre le clavier que pour un focus donné pendant le clic, avant que le DSFR affiche le menu.
+  function champRelaisClavier() {
+    var champ = document.querySelector("[data-filtres-liste-relais-clavier]");
+    if (champ) return champ;
+    champ = document.createElement("input");
+    champ.type = "text";
+    champ.tabIndex = -1;
+    champ.setAttribute("aria-hidden", "true");
+    champ.setAttribute("data-filtres-liste-relais-clavier", "");
+    champ.className = "filtres-liste__relais-clavier";
+    document.body.appendChild(champ);
+    return champ;
   }
 
   function initialiseFormulaires() {

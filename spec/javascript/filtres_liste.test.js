@@ -64,6 +64,7 @@ beforeEach(() => {
       </div>
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
+      <button type="button" id="bouton-periode" aria-controls="filtre-periode">Période</button>
       <div class="fr-collapse" id="filtre-periode">
         <input type="date" id="q_debutee_le_gteq" name="q[debutee_le_gteq]" value="" />
         <input type="date" id="q_debutee_le_lteq" name="q[debutee_le_lteq]" value="" />
@@ -488,9 +489,25 @@ describe("fermeture du menu", () => {
 });
 
 test("laisse le focus sur le bouton du filtre quand on referme le menu en cliquant dessus", () => {
+  document.getElementById("filtre-structure").classList.add("fr-collapse--expanded");
   document.getElementById("filtre-structure-recherche").focus();
 
   document.getElementById("bouton-structure").click();
 
   expect(document.activeElement).toBe(document.getElementById("bouton-structure"));
+});
+
+describe("ouverture du clavier sur iPhone", () => {
+  test("met le focus dans un champ relais pendant le clic qui ouvre un filtre avec recherche", () => {
+    document.getElementById("bouton-structure").click();
+
+    expect(document.activeElement.hasAttribute("data-filtres-liste-relais-clavier")).toBe(true);
+    expect(document.activeElement.getAttribute("aria-hidden")).toBe("true");
+  });
+
+  test("ne passe pas par le champ relais pour un filtre sans recherche", () => {
+    document.getElementById("bouton-periode").click();
+
+    expect(document.activeElement).toBe(document.getElementById("bouton-periode"));
+  });
 });

@@ -117,19 +117,19 @@
         formulaire.requestSubmit();
       }
     });
-    if (listeFixe) ouvreLaListeALOuvertureDuMenu(filtre);
+    focaliseLeChampALOuvertureDuMenu(filtre, listeFixe);
   }
 
-  // L'autocomplétion n'affiche toutes les valeurs qu'au clic dans le champ. Le DSFR émet
-  // dsfr.disclose avant d'afficher le menu : un focus immédiat sur un champ caché serait ignoré.
-  function ouvreLaListeALOuvertureDuMenu(filtre) {
+  // Le DSFR émet dsfr.disclose avant d'afficher le menu : un focus immédiat sur un champ caché
+  // serait ignoré. L'autocomplétion n'affiche toutes les valeurs d'une liste fixe qu'au clic.
+  function focaliseLeChampALOuvertureDuMenu(filtre, ouvreLaListe) {
     var menu = filtre.closest(".fr-collapse");
     if (!menu) return;
     menu.addEventListener("dsfr.disclose", function() {
       setTimeout(function() {
         var champ = filtre.querySelector("[data-autocomplete] input");
         champ.focus();
-        champ.click();
+        if (ouvreLaListe) champ.click();
       }, 0);
     });
   }

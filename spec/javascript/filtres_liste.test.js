@@ -46,11 +46,13 @@ beforeEach(() => {
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_id_eq]" value="" />
       </div>
+      <div class="fr-collapse" id="filtre-structure">
       <div data-filtre-recherche="filtre-structure-recherche" data-url="/admin/structures.json"
            data-champs="nom_or_code_postal" data-ordre="lower_nom_asc" data-affichage="display_name"
            data-libelle="">
-        <div data-autocomplete></div>
+        <div data-autocomplete><input id="filtre-structure-recherche" /></div>
         <input type="hidden" name="q[evaluations_campagne_compte_structure_id_eq]" value="" />
+      </div>
       </div>
       <div class="fr-collapse" id="filtre-type">
       <div data-filtre-recherche="filtre-type-recherche" data-affichage="libelle" data-libelle=""
@@ -283,6 +285,20 @@ test("ouvre la liste des options une fois le menu du filtre affiché, le DSFR pr
 
   jest.runAllTimers();
   expect(clics).toEqual([ champ ]);
+  jest.useRealTimers();
+});
+
+test("met le focus dans le champ d'une recherche à l'ouverture de son menu, sans ouvrir de liste", () => {
+  jest.useFakeTimers();
+  const champ = document.getElementById("filtre-structure-recherche");
+  const clics = [];
+  champ.addEventListener("click", () => clics.push(champ));
+
+  document.getElementById("filtre-structure").dispatchEvent(new Event("dsfr.disclose"));
+  jest.runAllTimers();
+
+  expect(document.activeElement).toBe(champ);
+  expect(clics).toEqual([]);
   jest.useRealTimers();
 });
 

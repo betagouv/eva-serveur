@@ -10,7 +10,7 @@ beforeEach(() => {
   global.I18n = { t: (cle) => cle };
   global.accessibleAutocomplete = (options) => {
     optionsAutocomplete = options;
-    options.element.innerHTML = "<input type=\"text\" />";
+    options.element.innerHTML = "<input type=\"text\" /><ul role=\"listbox\"></ul>";
   };
   document.body.innerHTML = "<div id=\"conteneur\"></div>";
 });
@@ -57,4 +57,10 @@ test("annonce l'aide fournie à la place de celle de la recherche de comptes", (
   initialise({ cleAide: "admin.filtres_liste.aide_autocompletion" });
 
   expect(optionsAutocomplete.tAssistiveHint()).toBe("admin.filtres_liste.aide_autocompletion");
+});
+
+test("retire la liste des suggestions de la tabulation, pour que Tab passe au champ suivant", () => {
+  initialise();
+
+  expect(document.querySelector("#conteneur [role=listbox]").getAttribute("tabindex")).toBe("-1");
 });

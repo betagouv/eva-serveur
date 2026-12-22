@@ -80,6 +80,12 @@ describe FiltresListeComponent, type: :component do
                              visible: :all)
   end
 
+  it "regroupe les dates du filtre période sous son libellé, pour les lecteurs d'écran" do
+    expect(page).to have_css("#filtre-periode fieldset legend.fr-sr-only", text: "Période",
+                                                                           visible: :all)
+    expect(page).to have_css("#filtre-periode fieldset input[type='date']", count: 2, visible: :all)
+  end
+
   it "rend un filtre radio avec un bouton par option, hors des paramètres de recherche" do
     expect(page).to have_css("#filtre-statistiques input[type='radio'][name='scope']" \
                              "[value='actives']#filtre-statistiques-0", visible: :all)

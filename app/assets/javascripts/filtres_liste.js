@@ -155,6 +155,15 @@
     });
   }
 
+  // Safari et Firefox ne donnent pas le focus à un bouton cliqué : à la fermeture du menu,
+  // le focus resté dans le champ masqué partirait en haut de la page.
+  function focaliseLeBoutonCliqueDuFiltre() {
+    document.addEventListener("click", function(evenement) {
+      var bouton = evenement.target.closest("[data-filtres-liste] button[aria-controls]");
+      if (bouton) bouton.focus();
+    });
+  }
+
   function initialiseFormulaires() {
     document.querySelectorAll("[data-filtres-liste]").forEach(function(formulaire) {
       formulaire.querySelectorAll("[data-filtre-recherche]").forEach(function(filtre) {
@@ -210,6 +219,7 @@
     window.addEventListener("popstate", function() { window.location.reload(); });
     fermeMenusAuClicExterieur();
     fermeMenuAvecEchap();
+    focaliseLeBoutonCliqueDuFiltre();
   }
 
   if (typeof module !== "undefined") { module.exports = { init }; }

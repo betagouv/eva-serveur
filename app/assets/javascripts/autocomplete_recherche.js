@@ -54,7 +54,7 @@ function initialiseAutocomplete(options) {
     tStatusNoResults: () => I18n.t('recherche_compte.no_results'),
     tStatusSelectedOption: (selectedOption, length, index) => `${selectedOption} ${index + 1} sur ${length} est sélectionné`,
     tAssistiveHint: () => I18n.t('recherche_compte.assistive_hint'),
-    tStatusQueryTooShort: (minQueryLength) => `Entrez au moins ${minQueryLength} characters pour avoir un résultat`,
+    tStatusQueryTooShort: (minQueryLength) => I18n.t('recherche_compte.saisie_trop_courte', { count: minQueryLength }),
     tStatusResults: (length, contentSelectedOption) => {
         const words = {
             result: (length === 1) ? 'résultat' : 'résultats',

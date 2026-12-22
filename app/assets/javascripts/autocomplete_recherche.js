@@ -68,6 +68,9 @@ function initialiseAutocomplete(options) {
   const input = element.querySelector("input");
   input.type = 'search';
 
+  // Une liste qui défile peut recevoir le focus au Tab, puis elle est masquée et le focus se perd.
+  element.querySelector("[role=listbox]")?.setAttribute("tabindex", "-1");
+
   if (focus) {
     input.focus();
   }

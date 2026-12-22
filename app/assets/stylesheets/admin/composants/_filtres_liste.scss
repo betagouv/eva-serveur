@@ -77,3 +77,18 @@
     align-items: center;
   }
 }
+
+// Fixe en haut de l'écran pour que le focus ne fasse pas défiler la page, et en 1rem (16 px) pour que
+// Safari sur iPhone ne zoome pas.
+.filtres-liste__relais-clavier {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  font-size: 1rem;
+  opacity: 0;
+  pointer-events: none;
+}

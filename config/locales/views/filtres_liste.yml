@@ -5,6 +5,7 @@ fr:
         filtres: Aucun résultat pour les filtres sélectionnés
         recherche: "Aucun résultat pour « %{recherche} »"
         recherche_et_filtres: "Aucun résultat pour « %{recherche} » avec les filtres sélectionnés"
+      aide_autocompletion: Quand des résultats sont disponibles, utilisez les flèches haut et bas pour les parcourir et la touche Entrée pour sélectionner.
       aide_recherche: Saisissez au moins 2 caractères
       reinitialiser: Réinitialiser les filtres
       retirer: "Retirer le filtre : %{libelle}"

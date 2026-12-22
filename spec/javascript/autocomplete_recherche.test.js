@@ -46,3 +46,15 @@ test("annonce le nombre de caractères à saisir avec un texte traduit", () => {
 
   expect(optionsAutocomplete.tStatusQueryTooShort(2)).toBe("recherche_compte.saisie_trop_courte 2");
 });
+
+test("annonce l'aide de la recherche de comptes par défaut", () => {
+  initialise();
+
+  expect(optionsAutocomplete.tAssistiveHint()).toBe("recherche_compte.assistive_hint");
+});
+
+test("annonce l'aide fournie à la place de celle de la recherche de comptes", () => {
+  initialise({ cleAide: "admin.filtres_liste.aide_autocompletion" });
+
+  expect(optionsAutocomplete.tAssistiveHint()).toBe("admin.filtres_liste.aide_autocompletion");
+});

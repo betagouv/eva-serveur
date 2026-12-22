@@ -46,6 +46,7 @@ beforeEach(() => {
         <div data-autocomplete></div>
         <input type="hidden" name="q[evaluations_campagne_id_eq]" value="" />
       </div>
+      <button type="button" id="bouton-structure" aria-controls="filtre-structure">Structure</button>
       <div class="fr-collapse" id="filtre-structure">
       <div data-filtre-recherche="filtre-structure-recherche" data-url="/admin/structures.json"
            data-champs="nom_or_code_postal" data-ordre="lower_nom_asc" data-affichage="display_name"
@@ -412,5 +413,44 @@ describe("annonce du nombre de résultats", () => {
     await attendLesPromesses();
 
     expect(zoneAnnonce().textContent).toBe("3 bénéficiaires");
+  });
+});
+
+describe("fermeture avec Échap", () => {
+  let menusFermes;
+
+  beforeEach(() => {
+    menusFermes = [];
+    window.dsfr = (menu) => ({ collapse: { conceal: () => {
+      menusFermes.push(menu.id);
+      menu.classList.remove("fr-collapse--expanded");
+    } } });
+    document.getElementById("filtre-structure").classList.add("fr-collapse--expanded");
+  });
+
+  afterEach(() => { delete window.dsfr; });
+
+  function appuieSurEchap(element) {
+    element.focus();
+    element.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+  }
+
+  test("ferme le menu et remet le focus sur le bouton du filtre", () => {
+    appuieSurEchap(document.getElementById("filtre-structure-recherche"));
+
+    expect(menusFermes).toEqual([ "filtre-structure" ]);
+    expect(document.activeElement).toBe(document.getElementById("bouton-structure"));
+  });
+
+  test("ferme aussi le menu quand le focus est sur le bouton du filtre", () => {
+    appuieSurEchap(document.getElementById("bouton-structure"));
+
+    expect(menusFermes).toEqual([ "filtre-structure" ]);
+  });
+
+  test("ne fait rien quand le focus est hors des filtres", () => {
+    appuieSurEchap(document.querySelector("input[name=scope]"));
+
+    expect(menusFermes).toEqual([]);
   });
 });

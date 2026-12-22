@@ -63,6 +63,10 @@ beforeEach(() => {
       </div>
       <input type="checkbox" name="q[statut_suivi_in][]" value="reporte" />
       <input type="date" name="q[created_at_gteq]" value="" />
+      <div class="fr-collapse" id="filtre-periode">
+        <input type="date" id="q_debutee_le_gteq" name="q[debutee_le_gteq]" value="" />
+        <input type="date" id="q_debutee_le_lteq" name="q[debutee_le_lteq]" value="" />
+      </div>
       <input type="radio" name="statistiques" value="actives" />
     </form>
     <input type="checkbox" name="scope" value="illettrisme_potentiel" form="formulaire-filtres" />
@@ -299,6 +303,16 @@ test("met le focus dans le champ d'une recherche à l'ouverture de son menu, san
 
   expect(document.activeElement).toBe(champ);
   expect(clics).toEqual([]);
+  jest.useRealTimers();
+});
+
+test("met le focus sur la première date à l'ouverture du menu de période", () => {
+  jest.useFakeTimers();
+
+  document.getElementById("filtre-periode").dispatchEvent(new Event("dsfr.disclose"));
+  jest.runAllTimers();
+
+  expect(document.activeElement).toBe(document.getElementById("q_debutee_le_gteq"));
   jest.useRealTimers();
 });
 

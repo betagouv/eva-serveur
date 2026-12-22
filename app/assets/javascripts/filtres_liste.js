@@ -143,6 +143,18 @@
     });
   }
 
+  function fermeMenuAvecEchap() {
+    document.addEventListener("keydown", function(evenement) {
+      if (evenement.key !== "Escape" || !window.dsfr) return;
+      document.querySelectorAll("[data-filtres-liste] .fr-collapse--expanded").forEach(function(menu) {
+        var bouton = document.querySelector("[aria-controls='" + menu.id + "']");
+        if (!menu.contains(evenement.target) && evenement.target !== bouton) return;
+        window.dsfr(menu).collapse.conceal();
+        if (bouton) bouton.focus();
+      });
+    });
+  }
+
   function initialiseFormulaires() {
     document.querySelectorAll("[data-filtres-liste]").forEach(function(formulaire) {
       formulaire.querySelectorAll("[data-filtre-recherche]").forEach(function(filtre) {
@@ -197,6 +209,7 @@
     });
     window.addEventListener("popstate", function() { window.location.reload(); });
     fermeMenusAuClicExterieur();
+    fermeMenuAvecEchap();
   }
 
   if (typeof module !== "undefined") { module.exports = { init }; }

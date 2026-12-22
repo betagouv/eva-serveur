@@ -454,6 +454,29 @@ describe("fermeture du menu", () => {
     expect(menusFermes).toEqual([]);
   });
 
+  function quitteLeChampVers(destination) {
+    document.getElementById("filtre-structure-recherche")
+      .dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: destination }));
+  }
+
+  test("ferme le menu quand le focus en sort avec Tab", () => {
+    quitteLeChampVers(document.getElementById("q_debutee_le_gteq"));
+
+    expect(menusFermes).toEqual([ "filtre-structure" ]);
+  });
+
+  test("laisse le menu ouvert quand le focus remonte sur son bouton", () => {
+    quitteLeChampVers(document.getElementById("bouton-structure"));
+
+    expect(menusFermes).toEqual([]);
+  });
+
+  test("laisse le menu ouvert après un clic dans une zone du menu sans élément cliquable", () => {
+    quitteLeChampVers(null);
+
+    expect(menusFermes).toEqual([]);
+  });
+
   test("un clic en dehors ferme le menu sans remettre le focus sur son bouton", () => {
     document.getElementById("filtre-structure-recherche").focus();
 

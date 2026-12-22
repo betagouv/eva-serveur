@@ -192,6 +192,15 @@ test("applique le filtre sans recharger la page", async () => {
   expect(actualisations).toHaveBeenCalled();
 });
 
+test("actualise les onglets placés au-dessus des filtres", async () => {
+  document.body.insertAdjacentHTML("afterbegin", '<div data-filtres-liste-zone="onglets"><p>Anciens onglets</p></div>');
+  pageRecue = PAGE_FILTREE + '<div data-filtres-liste-zone="onglets"><p>Nouveaux onglets</p></div>';
+  formulaire().requestSubmit();
+  await attendLesPromesses();
+
+  expect(document.querySelector("[data-filtres-liste-zone=onglets]").textContent).toContain("Nouveaux onglets");
+});
+
 test("garde le formulaire en place pendant la saisie des filtres", async () => {
   pageRecue = PAGE_FILTREE;
   const formulaireAvant = formulaire();

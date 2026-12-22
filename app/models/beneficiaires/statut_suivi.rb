@@ -21,6 +21,10 @@ module Beneficiaires
                      statuts & EvaluationsEva::StatutSuivi::STATUTS_FILTRE)
     end
 
+    def self.en_difficulte(relation)
+      relation.where("#{sql_statut_suivi} <> 'non_concerne'")
+    end
+
     def self.sql_ordre_de_tri
       EvaluationsEva::StatutSuivi.sql_ordre_de_tri_pour(sql_statut_suivi)
     end

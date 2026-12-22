@@ -24,6 +24,13 @@ fr:
           suivi: "Suivi : %{valeur}"
           depuis: "Créé depuis le %{valeur}"
           avant: "Créé avant le %{valeur}"
+      onglets:
+        libelle: Afficher les bénéficiaires
+        tous: Tous les bénéficiaires
+        en_difficulte: Bénéficiaires en difficulté
+        nombre_beneficiaires:
+          one: "%{count} bénéficiaire"
+          other: "%{count} bénéficiaires"
       tableau:
         nombre_beneficiaires:
           one: "1 bénéficiaire"

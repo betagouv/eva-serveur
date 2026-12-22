@@ -123,4 +123,40 @@ describe Beneficiaire do
       expect(recherche("%")).to be_empty
     end
   end
+
+  describe ".en_difficulte" do
+    let(:attributs_suivie) do
+      { synthese_competences_de_base: :illettrisme_potentiel, completude: "complete" }
+    end
+    let!(:sans_difficulte) { create(:evaluation, :eva).beneficiaire }
+    let!(:en_difficulte) { create(:evaluation, :eva, attributs_suivie).beneficiaire }
+
+    before do
+      allow(ENV).to receive(:[]).and_call_original
+      allow(ENV).to receive(:[]).with("DATE_STATUT_SUIVI").and_return("2020-01-01")
+    end
+
+    it "ne garde que les bénéficiaires ayant un badge de suivi" do
+      expect(described_class.en_difficulte).to contain_exactly(en_difficulte)
+    end
+
+    context "quand un bénéficiaire a plusieurs évaluations suivies" do
+      before { create(:evaluation, :eva, beneficiaire: en_difficulte, **attributs_suivie) }
+
+      it "ne le garde qu'une fois" do
+        expect(described_class.en_difficulte.count).to eq 1
+      end
+    end
+
+    context "quand son statut de suivi est renseigné" do
+      before do
+        create(:evaluation, :eva, :avec_mise_en_action, effectuee: false,
+                                                        **attributs_suivie)
+      end
+
+      it "le garde quel que soit le badge" do
+        expect(described_class.en_difficulte.count).to eq 2
+      end
+    end
+  end
 end

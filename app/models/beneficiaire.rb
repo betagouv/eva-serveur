@@ -18,6 +18,7 @@ class Beneficiaire < ApplicationRecord
   scope :statut_suivi_in, lambda { |*statuts|
     Beneficiaires::StatutSuivi.filtre_par_statuts(all, statuts.flatten)
   }
+  scope :en_difficulte, -> { Beneficiaires::StatutSuivi.en_difficulte(all) }
 
   scope :nom_contient, lambda { |terme|
     motif = "%#{sanitize_sql_like(terme.to_s)}%"

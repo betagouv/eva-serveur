@@ -52,6 +52,7 @@
         } else {
           remplace(page, "[data-filtres-liste-zone=actifs]");
         }
+        remplace(page, "[data-filtres-liste-zone=onglets]");
         remplace(page, "[data-filtres-liste-zone=resultats]");
         annonceNombreResultats();
         if (pendantLaSaisie) window.history.replaceState({ filtresListe: true }, "", url);

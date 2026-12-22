@@ -155,6 +155,19 @@
     });
   }
 
+  // Sans destination (clic dans une zone du menu sans élément cliquable), le menu reste ouvert.
+  function fermeMenuQuandLeFocusEnSort() {
+    document.addEventListener("focusout", function(evenement) {
+      var destination = evenement.relatedTarget;
+      if (!destination || !window.dsfr) return;
+      document.querySelectorAll("[data-filtres-liste] .fr-collapse--expanded").forEach(function(menu) {
+        var bouton = document.querySelector("[aria-controls='" + menu.id + "']");
+        var dansLeFiltre = function(element) { return menu.contains(element) || element === bouton; };
+        if (dansLeFiltre(evenement.target) && !dansLeFiltre(destination)) window.dsfr(menu).collapse.conceal();
+      });
+    });
+  }
+
   // Safari et Firefox ne donnent pas le focus à un bouton cliqué : à la fermeture du menu,
   // le focus resté dans le champ masqué partirait en haut de la page.
   function focaliseLeBoutonCliqueDuFiltre() {
@@ -220,6 +233,7 @@
     fermeMenusAuClicExterieur();
     fermeMenuAvecEchap();
     focaliseLeBoutonCliqueDuFiltre();
+    fermeMenuQuandLeFocusEnSort();
   }
 
   if (typeof module !== "undefined") { module.exports = { init }; }

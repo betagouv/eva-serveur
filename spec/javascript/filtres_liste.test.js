@@ -454,3 +454,11 @@ describe("fermeture avec Échap", () => {
     expect(menusFermes).toEqual([]);
   });
 });
+
+test("laisse le focus sur le bouton du filtre quand on referme le menu en cliquant dessus", () => {
+  document.getElementById("filtre-structure-recherche").focus();
+
+  document.getElementById("bouton-structure").click();
+
+  expect(document.activeElement).toBe(document.getElementById("bouton-structure"));
+});

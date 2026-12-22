@@ -416,7 +416,7 @@ describe("annonce du nombre de résultats", () => {
   });
 });
 
-describe("fermeture avec Échap", () => {
+describe("fermeture du menu", () => {
   let menusFermes;
 
   beforeEach(() => {
@@ -452,6 +452,15 @@ describe("fermeture avec Échap", () => {
     appuieSurEchap(document.querySelector("input[name=scope]"));
 
     expect(menusFermes).toEqual([]);
+  });
+
+  test("un clic en dehors ferme le menu sans remettre le focus sur son bouton", () => {
+    document.getElementById("filtre-structure-recherche").focus();
+
+    document.querySelector("[data-filtres-liste-zone=resultats]").click();
+
+    expect(menusFermes).toEqual([ "filtre-structure" ]);
+    expect(document.activeElement).not.toBe(document.getElementById("bouton-structure"));
   });
 });
 

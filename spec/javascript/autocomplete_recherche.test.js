@@ -39,3 +39,10 @@ test("n'affiche toutes les valeurs que si on le demande", () => {
   initialise({ showAllValues: true });
   expect(optionsAutocomplete.showAllValues).toBe(true);
 });
+
+test("annonce le nombre de caractères à saisir avec un texte traduit", () => {
+  global.I18n = { t: (cle, options) => `${cle} ${options.count}` };
+  initialise();
+
+  expect(optionsAutocomplete.tStatusQueryTooShort(2)).toBe("recherche_compte.saisie_trop_courte 2");
+});

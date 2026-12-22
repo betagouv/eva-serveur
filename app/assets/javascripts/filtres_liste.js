@@ -117,17 +117,16 @@
         formulaire.requestSubmit();
       }
     });
-    focaliseLeChampALOuvertureDuMenu(filtre, listeFixe);
+    focaliseALOuvertureDuMenu(filtre.closest(".fr-collapse"), "[data-autocomplete] input", listeFixe);
   }
 
   // Le DSFR émet dsfr.disclose avant d'afficher le menu : un focus immédiat sur un champ caché
   // serait ignoré. L'autocomplétion n'affiche toutes les valeurs d'une liste fixe qu'au clic.
-  function focaliseLeChampALOuvertureDuMenu(filtre, ouvreLaListe) {
-    var menu = filtre.closest(".fr-collapse");
+  function focaliseALOuvertureDuMenu(menu, selecteurChamp, ouvreLaListe) {
     if (!menu) return;
     menu.addEventListener("dsfr.disclose", function() {
       setTimeout(function() {
-        var champ = filtre.querySelector("[data-autocomplete] input");
+        var champ = menu.querySelector(selecteurChamp);
         champ.focus();
         if (ouvreLaListe) champ.click();
       }, 0);
@@ -148,6 +147,10 @@
     document.querySelectorAll("[data-filtres-liste]").forEach(function(formulaire) {
       formulaire.querySelectorAll("[data-filtre-recherche]").forEach(function(filtre) {
         initialiseFiltreRecherche(formulaire, filtre);
+      });
+      formulaire.querySelectorAll(".fr-collapse").forEach(function(menu) {
+        if (menu.querySelector("[data-filtre-recherche]")) return;
+        if (menu.querySelector("input[type=date]")) focaliseALOuvertureDuMenu(menu, "input[type=date]", false);
       });
     });
   }

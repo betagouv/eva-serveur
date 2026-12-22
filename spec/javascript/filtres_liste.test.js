@@ -318,6 +318,11 @@ test("met le focus sur la première date à l'ouverture du menu de période", ()
   jest.useRealTimers();
 });
 
+test("annonce dans chaque filtre une aide propre aux filtres", () => {
+  expect(structure().cleAide).toBe("admin.filtres_liste.aide_autocompletion");
+  expect(typeStructure().cleAide).toBe("admin.filtres_liste.aide_autocompletion");
+});
+
 test("applique l'option choisie", () => {
   typeStructure().onConfirm({ id: "mission_locale", libelle: "Mission locale" });
 

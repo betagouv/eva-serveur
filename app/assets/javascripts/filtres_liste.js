@@ -98,6 +98,7 @@
       id: filtre.dataset.filtreRecherche,
       // Sans nom, le texte saisi n'est pas envoyé : l'identifiant choisi est dans le champ caché.
       name: "",
+      cleAide: "admin.filtres_liste.aide_autocompletion",
       defaultValue: libelleChoisi,
       minLength: listeFixe ? 0 : 2,
       showAllValues: listeFixe,

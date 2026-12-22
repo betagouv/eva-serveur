@@ -177,6 +177,64 @@ describe 'Admin - Bénéficiaires', type: :feature do
         expect(page).not_to have_content(a_renseigner_autre_campagne.code_beneficiaire)
       end
     end
+
+    describe "onglets au-dessus des filtres" do
+      let!(:compte_admin) { create :compte_admin }
+      let(:campagne) { create :campagne, compte: compte_admin }
+      let(:attributs_suivie) do
+        { campagne: campagne, synthese_competences_de_base: :illettrisme_potentiel,
+          completude: "complete" }
+      end
+      let!(:en_difficulte) { create(:evaluation, :eva, attributs_suivie).beneficiaire }
+      let!(:sans_difficulte) { create(:evaluation, :eva, campagne: campagne).beneficiaire }
+      let(:onglet_tous) { I18n.t("admin.beneficiaires.onglets.tous") }
+      let(:onglet_en_difficulte) { I18n.t("admin.beneficiaires.onglets.en_difficulte") }
+
+      before do
+        create(:evaluation, :eva, beneficiaire: en_difficulte, **attributs_suivie)
+        Bullet.enable = false
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("DATE_STATUT_SUIVI").and_return("2020-01-01")
+        connecte(compte_admin)
+      end
+
+      after { Bullet.enable = true }
+
+      it "ouvre Tous les bénéficiaires au-dessus des filtres, avec un compteur par onglet" do
+        visit admin_beneficiaires_path
+
+        expect(page).to have_css("[data-filtres-liste-zone=onglets] + #beneficiaires-filtres")
+        expect(page).to have_css("a[aria-current='page']", text: onglet_tous)
+        expect(page).to have_css(".onglets-liste a[data-filtres-liste-lien]", count: 2)
+        expect(page).to have_css(".onglets-liste a", text: /#{onglet_tous}.*2/m)
+        expect(page).to have_css(".onglets-liste a", text: /#{onglet_en_difficulte}.*1/m)
+      end
+
+      it "change d'onglet en gardant filtres et tri, en page 1 et sans sélection" do
+        visit admin_beneficiaires_path(order: "nom_asc", page: 2,
+                                       selection: [ sans_difficulte.id ],
+                                       q: { evaluations_campagne_id_eq: campagne.id })
+        click_link onglet_en_difficulte
+
+        expect(page).to have_css("tbody tr", text: en_difficulte.code_beneficiaire, count: 1)
+        expect(page).to have_no_content(sans_difficulte.code_beneficiaire)
+        expect(page).to have_current_path(/scope=en_difficulte/)
+        expect(page).to have_current_path(/order=nom_asc/)
+        expect(page).to have_current_path(/campagne_id_eq%5D=#{campagne.id}/)
+        expect(page).to have_no_current_path(/page=|selection/)
+      end
+
+      it "garde l'onglet pendant une recherche, dont les compteurs suivent le résultat" do
+        visit admin_beneficiaires_path(scope: :en_difficulte)
+        fill_in I18n.t("admin.beneficiaires.filtres.rechercher"),
+                with: sans_difficulte.code_beneficiaire
+        click_button I18n.t("admin.beneficiaires.filtres.lancer_recherche")
+
+        expect(page).to have_css("a[aria-current='page']", text: onglet_en_difficulte)
+        expect(page).to have_css(".onglets-liste a", text: /#{onglet_tous}.*1/m)
+        expect(page).to have_css(".onglets-liste a", text: /#{onglet_en_difficulte}.*0/m)
+      end
+    end
   end
 
   describe "barre de filtres" do
@@ -291,7 +349,7 @@ describe 'Admin - Bénéficiaires', type: :feature do
 
       click_link I18n.t("admin.filtres_liste.reinitialiser")
 
-      expect(page).not_to have_css(".fr-tag")
+      expect(page).not_to have_css("[data-filtres-liste-zone=actifs] .fr-tag")
       expect(page).to have_content(andre.code_beneficiaire)
       expect(page).to have_current_path(/order=nom_asc/)
     end

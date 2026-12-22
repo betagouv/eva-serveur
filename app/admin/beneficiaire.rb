@@ -10,6 +10,9 @@ ActiveAdmin.register Beneficiaire do
 
   config.sort_order = "created_at_desc"
 
+  scope :all, default: true
+  scope :en_difficulte
+
   order_by(:statut_suivi) do |clause|
     sens_de_tri = clause.order == "desc" ? "ASC" : "DESC"
     "#{Beneficiaires::StatutSuivi.sql_ordre_de_tri} #{sens_de_tri}"
@@ -75,7 +78,7 @@ ActiveAdmin.register Beneficiaire do
 
   controller do
     helper_method :filtres_actifs, :campagne_filtree, :structure_filtree, :filtre_structure?,
-                  :beneficiaires_selectionnes
+                  :beneficiaires_selectionnes, :onglets_beneficiaires
 
     before_action :restitutions_positionnement, only: :show
     before_action :evaluations_diagnostic, only: :show
@@ -136,6 +139,14 @@ ActiveAdmin.register Beneficiaire do
       )
     end
 
+    def onglets_beneficiaires
+      nombres = Beneficiaires::Onglets::DEFINITIONS.keys.to_h do |id|
+        [ id, nombre_beneficiaires(active_admin_config.get_scope_by_id(id)) ]
+      end
+      Beneficiaires::Onglets.new(scope_courant: current_scope.id, nombres: nombres,
+                                 url: ->(scope) { url_onglet(scope) }).onglets
+    end
+
     def campagne_filtree
       @campagne_filtree ||= filtree(campagnes_accessibles, :evaluations_campagne_id_eq)
     end
@@ -150,6 +161,17 @@ ActiveAdmin.register Beneficiaire do
     end
 
     private
+
+    def nombre_beneficiaires(scope)
+      return collection.total_count if current_scope == scope
+
+      scope_chain(scope, collection_before_scope).count
+    end
+
+    def url_onglet(scope)
+      parametres = request.query_parameters.except("page", "scope", "commit", "selection")
+      admin_beneficiaires_path(parametres.merge("scope" => scope).compact)
+    end
 
     def filtree(relation, cle)
       id = params.dig(:q, cle)

@@ -286,8 +286,10 @@
       handleModalClick(event, modal);
     });
 
-    var formulaire = document.getElementById(modal.dataset.formulaireSelection);
-    if (formulaire) formulaire.addEventListener("submit", prepareHiddenInputs);
+    // Écoute sur le document : la recherche et les onglets remplacent le formulaire de sélection
+    document.addEventListener("submit", function(event) {
+      if (event.target.id === modal.dataset.formulaireSelection) prepareHiddenInputs();
+    });
   }
 
   if (typeof module !== "undefined") { module.exports = { init }; }

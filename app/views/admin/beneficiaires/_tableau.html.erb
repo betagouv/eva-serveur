@@ -1,5 +1,8 @@
 <% selection = actions_groupees ? beneficiaires_selectionnes : [] %>
+<%# Jeton général et non propre à ce formulaire : la fusion l'envoie vers une autre adresse
+    (formaction), et jquery_ujs ne le remplace plus quand les filtres réaffichent le tableau. %>
 <%= form_with url: renseigner_suivi_groupe_admin_beneficiaires_path, id: "beneficiaires-selection",
+              authenticity_token: form_authenticity_token,
               data: { selection_tableau: true } do %>
   <%= render TableauComponent.new(collection: collection, id: "beneficiaires",
                                   selectionnable: actions_groupees,

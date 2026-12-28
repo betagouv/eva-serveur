@@ -235,14 +235,16 @@ ActiveAdmin.register EvaluationEva do
     end
 
     def onglets_evaluations
-      nombres = EvaluationsEva::Onglets::DEFINITIONS.keys.to_h do |id|
-        [ id, nombre_evaluations(active_admin_config.get_scope_by_id(id)) ]
-      end
-      EvaluationsEva::Onglets.new(scope_courant: current_scope.id, nombres: nombres,
-                                  url: ->(scope) { url_onglet(scope) }).onglets
+      OngletsEnDifficulte.new(scope_en_difficulte: "illettrisme_potentiel",
+                              traductions: "admin.evaluations_eva.onglets",
+                              cle_nombre: "nombre_evaluations",
+                              scope_courant: current_scope.id,
+                              nombre: ->(scope) { nombre_evaluations(scope) },
+                              url: ->(scope) { url_onglet(scope) }).onglets
     end
 
-    def nombre_evaluations(scope)
+    def nombre_evaluations(id_scope)
+      scope = active_admin_config.get_scope_by_id(id_scope)
       total = collection.total_count
       return total if current_scope == scope
 

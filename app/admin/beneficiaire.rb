@@ -140,11 +140,12 @@ ActiveAdmin.register Beneficiaire do
     end
 
     def onglets_beneficiaires
-      nombres = Beneficiaires::Onglets::DEFINITIONS.keys.to_h do |id|
-        [ id, nombre_beneficiaires(active_admin_config.get_scope_by_id(id)) ]
-      end
-      Beneficiaires::Onglets.new(scope_courant: current_scope.id, nombres: nombres,
-                                 url: ->(scope) { url_onglet(scope) }).onglets
+      OngletsEnDifficulte.new(scope_en_difficulte: "en_difficulte",
+                              traductions: "admin.beneficiaires.onglets",
+                              cle_nombre: "nombre_beneficiaires",
+                              scope_courant: current_scope.id,
+                              nombre: ->(scope) { nombre_beneficiaires(scope) },
+                              url: ->(scope) { url_onglet(scope) }).onglets
     end
 
     def campagne_filtree
@@ -162,7 +163,8 @@ ActiveAdmin.register Beneficiaire do
 
     private
 
-    def nombre_beneficiaires(scope)
+    def nombre_beneficiaires(id_scope)
+      scope = active_admin_config.get_scope_by_id(id_scope)
       return collection.total_count if current_scope == scope
 
       scope_chain(scope, collection_before_scope).count

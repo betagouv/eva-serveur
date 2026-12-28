@@ -72,7 +72,7 @@ ActiveAdmin.register Beneficiaire do
     end
   end
 
-  show do
+  show apres_titre: proc { pastille_beneficiaire(resource, [ resource ]) } do
     render partial: "show"
   end
 

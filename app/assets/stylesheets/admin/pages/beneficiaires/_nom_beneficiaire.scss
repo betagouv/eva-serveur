@@ -1,0 +1,15 @@
+// Mêmes espacements que la colonne Bénéficiaire de la page Évaluations (_evaluations.scss)
+.nom-beneficiaire {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  align-items: center;
+  column-gap: 0.5rem;
+}
+
+.nom-beneficiaire__pastille {
+  display: inline-flex;
+}
+
+.fr-table__content th.colonne-nom-beneficiaire {
+  padding-left: 2.5rem;
+}

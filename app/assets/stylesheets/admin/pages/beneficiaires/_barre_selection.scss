@@ -1,0 +1,8 @@
+.barre-selection {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: $dsfr-spacing-2v $dsfr-spacing-4v;
+  background-color: var(--background-alt-blue-france);
+}

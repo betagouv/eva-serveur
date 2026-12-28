@@ -1,4 +1,19 @@
-.bloc-actualites,
+.bloc-actualites {
+  background-color: var(--background-default-grey);
+
+  .fr-badge {
+    white-space: nowrap;
+  }
+
+  .titre-panel-avec-bouton {
+    margin-bottom: $dsfr-spacing-3w;
+  }
+
+  .bloc-actualites__une {
+    margin-bottom: $dsfr-spacing-3w;
+  }
+}
+
 .bloc-actualites-entreprise {
   .fr-badge {
     white-space: nowrap;

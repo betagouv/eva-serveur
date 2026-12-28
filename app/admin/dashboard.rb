@@ -105,7 +105,7 @@ ActiveAdmin.register_page "Dashboard" do
     end
 
     def actualites
-      @actualites ||= Actualite.tableau_de_bord(current_ability).first(6)
+      @actualites ||= Actualite.tableau_de_bord(current_ability)
     end
 
     def campagnes

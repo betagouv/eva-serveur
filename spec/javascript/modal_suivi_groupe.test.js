@@ -307,7 +307,7 @@ describe("remplissage des champs cachés avant soumission", () => {
     clicBouton('[data-qualification="formation_metier"]');
 
     const form = document.getElementById(FORM_ID);
-    form.dispatchEvent(new Event("submit"));
+    form.dispatchEvent(new Event("submit", { bubbles: true }));
 
     expect(document.getElementById("suivi-groupe-effectuee").value).toBe("true");
     expect(document.getElementById("suivi-groupe-qualification-champ").value).toBe("formation_metier");
@@ -318,11 +318,26 @@ describe("remplissage des champs cachés avant soumission", () => {
     clicBouton('[data-qualification="7_jours"]');
 
     const form = document.getElementById(FORM_ID);
-    form.dispatchEvent(new Event("submit"));
+    form.dispatchEvent(new Event("submit", { bubbles: true }));
 
     expect(document.getElementById("suivi-groupe-effectuee").value).toBe(REPONSE_PAS_ENCORE);
     expect(document.getElementById("suivi-groupe-qualification-champ").value).toBe("");
     expect(document.getElementById("suivi-groupe-choix-date-revue").value).toBe("7_jours");
+  });
+});
+
+describe("formulaire de sélection remplacé par la recherche ou un changement d'onglet", () => {
+  test("remplit quand même les champs cachés du nouveau formulaire avant soumission", () => {
+    const ancien = document.getElementById(FORM_ID);
+    ancien.replaceWith(ancien.cloneNode(true));
+    ouvrirModalAvecIds(["42"]);
+    clicBouton('[data-effectuee="true"]');
+    clicBouton('[data-qualification="formation_metier"]');
+
+    document.getElementById(FORM_ID).dispatchEvent(new Event("submit", { bubbles: true }));
+
+    expect(document.getElementById("suivi-groupe-effectuee").value).toBe("true");
+    expect(document.getElementById("suivi-groupe-qualification-champ").value).toBe("formation_metier");
   });
 });
 

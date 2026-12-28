@@ -1,5 +1,7 @@
 module Beneficiaires
   class StatutSuivi
+    STATUT_SANS_SUIVI = "non_concerne".freeze
+
     def self.par_beneficiaire(ids)
       Beneficiaire.where(id: ids).pluck(:id, sql_statut_suivi).to_h
     end
@@ -13,7 +15,7 @@ module Beneficiaires
         .limit(1)
         .select(EvaluationsEva::StatutSuivi.sql_statut_suivi)
 
-      Arel.sql("COALESCE((#{derniere_evaluation_suivie.to_sql}), 'non_concerne')")
+      Arel.sql("COALESCE((#{derniere_evaluation_suivie.to_sql}), '#{STATUT_SANS_SUIVI}')")
     end
 
     def self.filtre_par_statuts(relation, statuts)
@@ -22,7 +24,11 @@ module Beneficiaires
     end
 
     def self.en_difficulte(relation)
-      relation.where("#{sql_statut_suivi} <> 'non_concerne'")
+      relation.where("#{sql_statut_suivi} <> '#{STATUT_SANS_SUIVI}'")
+    end
+
+    def self.en_difficulte?(statut)
+      statut.present? && statut != STATUT_SANS_SUIVI
     end
 
     def self.sql_ordre_de_tri

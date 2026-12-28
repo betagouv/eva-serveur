@@ -66,3 +66,9 @@
     }
   }
 }
+
+// Le titre passe à la ligne au lieu d'être coupé, pour garder visible le contenu affiché
+// à sa droite (option apres_titre)
+#title_bar #titlebar_left #page_title.page-title--apres-titre {
+  white-space: normal;
+}

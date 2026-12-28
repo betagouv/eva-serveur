@@ -112,4 +112,18 @@ RSpec.describe Beneficiaires::StatutSuivi do
         .to eq(beneficiaire.id => "non_concerne")
     end
   end
+
+  describe ".en_difficulte?" do
+    it "considère en difficulté un bénéficiaire ayant un badge de suivi" do
+      expect(described_class.en_difficulte?("a_renseigner")).to be(true)
+    end
+
+    it "ne considère pas en difficulté un bénéficiaire non concerné" do
+      expect(described_class.en_difficulte?("non_concerne")).to be(false)
+    end
+
+    it "ne considère pas en difficulté un bénéficiaire sans statut connu" do
+      expect(described_class.en_difficulte?(nil)).to be(false)
+    end
+  end
 end

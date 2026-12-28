@@ -60,10 +60,10 @@ if evaluations.present?
   end
 end
 
-if actualites.present? && (prise_en_main.terminee?)
+if actualites.exists? && prise_en_main.terminee?
   section class: "section-actualites" do
     columns do
-      render partial: "admin/dashboard/eva/bloc_actualites", locals: { actualites: actualites }
+      render BlocActualitesComponent.new(actualites: actualites)
     end
   end
 end

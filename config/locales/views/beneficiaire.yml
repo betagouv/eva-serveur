@@ -36,8 +36,8 @@ fr:
           one: "1 bénéficiaire"
           other: "%{count} bénéficiaires"
       actions_groupees:
-        renseigner_suivi: Renseigner le suivi
-        fusionner: Fusionner
+        renseigner_suivi: Renseigner le suivi des bénéficiaires
+        fusionner: Fusionner les bénéficiaires
       suivi_accompagnement:
         titre: Accompagnement du bénéficiaire
       modal_suivi_groupe:

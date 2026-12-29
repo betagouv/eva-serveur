@@ -141,9 +141,7 @@ ActiveAdmin.register Compte do
 
     def options_statistiques
       active_admin_config.scopes.map do |scope|
-        libelle = I18n.t("admin.comptes.filtres.statistiques.#{scope.id}")
-        nombre = scope_chain(scope, collection_before_scope).count
-        [ "#{libelle} (#{nombre})", scope.id ]
+        [ I18n.t("admin.comptes.filtres.statistiques.#{scope.id}"), scope.id ]
       end
     end
 

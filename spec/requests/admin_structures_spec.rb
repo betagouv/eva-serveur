@@ -19,7 +19,7 @@ describe "Admin Structures", type: :request do
   end
 
   describe "filtre Statistiques des structures locales" do
-    it "le propose aux superadmins, avec les compteurs" do
+    it "le propose aux superadmins" do
       get admin_structures_locales_path(scope: "actives")
 
       expect(response.body).to include('id="filtre-statistiques"')
@@ -28,7 +28,7 @@ describe "Admin Structures", type: :request do
         expect(response.body).to include(I18n.t("admin.structures.filtres.statistiques.#{statut}"))
       end
       libelle = I18n.t("admin.structures.filtres.statistiques.actives")
-      expect(response.body).to include("#{libelle} (0)")
+      expect(Capybara.string(response.body)).to have_css("label", exact_text: libelle)
       expect(response.body).to match(/value="actives"[^>]*checked/)
       expect(response.body).not_to include('class="table_tools"')
     end
@@ -37,6 +37,14 @@ describe "Admin Structures", type: :request do
       get admin_structures_locales_path
 
       expect(response.body).to match(/value="all"[^>]*checked/)
+    end
+
+    it "ne calcule aucune statistique tant que le superadmin n'en choisit pas" do
+      expect(Structures::StatutsActivite).not_to receive(:new)
+
+      get admin_structures_locales_path
+
+      expect(response).to have_http_status(:ok)
     end
 
     it "ne l'affiche pas hors superadmin" do
@@ -48,23 +56,7 @@ describe "Admin Structures", type: :request do
     end
   end
 
-  describe "compteurs et tag du filtre Statistiques" do
-    let!(:structure) { create :structure_locale }
-
-    before do
-      campagne = create :campagne, compte: create(:compte_admin, structure: structure)
-      create_list :evaluation, 2, campagne: campagne
-    end
-
-    it "compte les structures, pas leurs évaluations" do
-      get admin_structures_locales_path
-
-      tout = I18n.t("admin.structures.filtres.statistiques.all")
-      non_activees = I18n.t("admin.structures.filtres.statistiques.non_activees")
-      expect(response.body).to include("#{tout} (#{StructureLocale.count})")
-      expect(response.body).to include("#{non_activees} (1)")
-    end
-
+  describe "tag du filtre Statistiques" do
     it "affiche la statistique choisie en tag, retirée avec la réinitialisation" do
       get admin_structures_locales_path(scope: "non_activees")
 

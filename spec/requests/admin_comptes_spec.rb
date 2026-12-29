@@ -18,13 +18,21 @@ describe "Admin Comptes", type: :request do
       expect(response.body).not_to include('id="action_items_sidebar_section"')
     end
 
-    it "propose au superadmin le filtre Statistiques, avec les compteurs" do
+    it "propose au superadmin le filtre Statistiques" do
       get admin_comptes_path(scope: "actives")
 
       expect(response.body).to include('id="filtre-statistiques"')
       libelle = I18n.t("admin.comptes.filtres.statistiques.actives")
-      expect(response.body).to include("#{libelle} (0)")
+      expect(Capybara.string(response.body)).to have_css("label", exact_text: libelle)
       expect(response.body).to match(/value="actives"[^>]*checked/)
+    end
+
+    it "ne calcule aucune statistique tant que le superadmin n'en choisit pas" do
+      expect(Structures::StatutsActivite).not_to receive(:new)
+
+      get admin_comptes_path
+
+      expect(response).to have_http_status(:ok)
     end
 
     it "affiche la statistique choisie en tag, retirée avec la réinitialisation" do

@@ -45,6 +45,10 @@ describe Structure, type: :integration do
             .not_to include(structure_pas_utilisatrice)
         end
       end
+
+      it "ne relit pas toutes les évaluations pour chaque structure" do
+        expect(described_class.pas_vraiment_utilisatrices.to_sql).not_to include("NOT IN")
+      end
     end
 
     describe '.non_activees' do

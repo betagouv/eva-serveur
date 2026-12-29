@@ -55,10 +55,11 @@ allow_blank: true
   }
 
   scope :pas_vraiment_utilisatrices, lambda {
-    ids_avec_evaluations = Evaluation.joins(campagne: { compte: :structure })
-                                     .select("structures.id")
+    # NOT EXISTS et non NOT IN : avec beaucoup d'évaluations, PostgreSQL relit toute la liste
+    # du NOT IN pour chaque structure.
+    evaluations = Evaluation.joins(campagne: :compte).where("comptes.structure_id = structures.id")
     ids_avec_campagnes = Campagne.joins(:compte).select("structure_id")
-    where.not(id: ids_avec_evaluations).where(id: ids_avec_campagnes)
+    where.not(evaluations.arel.exists).where(id: ids_avec_campagnes)
   }
 
   scope :sans_campagne, lambda {

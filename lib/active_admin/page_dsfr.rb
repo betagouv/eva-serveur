@@ -53,10 +53,7 @@ module ActiveAdmin
 
           def options_statistiques
             active_admin_config.scopes.map do |scope|
-              libelle = I18n.t("admin.structures.filtres.statistiques.#{scope.id}")
-              nombre = scope_chain(scope, collection_before_scope).unscope(:select, :group)
-                                                          .count("DISTINCT structures.id")
-              [ "#{libelle} (#{nombre})", scope.id ]
+              [ I18n.t("admin.structures.filtres.statistiques.#{scope.id}"), scope.id ]
             end
           end
         end

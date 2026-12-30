@@ -33,6 +33,15 @@
   var DELAI_SAISIE = 300;
   var saisieEnAttente = null;
   var requeteEnCours = null;
+  var adresseAffichee = null;
+
+  function adresseSansAncre() {
+    return window.location.pathname + window.location.search;
+  }
+
+  function rechargeSiAdresseChangee() {
+    if (adresseSansAncre() !== adresseAffichee) window.location.reload();
+  }
 
   function annuleSaisieEnAttente() {
     clearTimeout(saisieEnAttente);
@@ -57,6 +66,7 @@
         annonceNombreResultats();
         if (pendantLaSaisie) window.history.replaceState({ filtresListe: true }, "", url);
         else window.history.pushState({ filtresListe: true }, "", url);
+        adresseAffichee = adresseSansAncre();
         document.dispatchEvent(new CustomEvent("resultats-actualises"));
       })
       .catch(function(erreur) { if (erreur.name !== "AbortError") throw erreur; });
@@ -249,7 +259,8 @@
       annuleSaisieEnAttente();
       actualise(lien.href, true);
     });
-    window.addEventListener("popstate", function() { window.location.reload(); });
+    adresseAffichee = adresseSansAncre();
+    window.addEventListener("popstate", rechargeSiAdresseChangee);
     fermeMenusAuClicExterieur();
     fermeMenuAvecEchap();
     focaliseLeBoutonCliqueDuFiltre();

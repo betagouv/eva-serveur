@@ -3,7 +3,7 @@ div class: "row" do
     div do
       render(StatutCampagneComponent.new(campagne_active: resource.active,
 campagne_privee: resource.privee))
-      h2 resource.display_name, class: "campagne--titre"
+      h1 resource.display_name, class: "campagne--titre"
     end
     div class: "panel font-italic" do
       t(".intro")

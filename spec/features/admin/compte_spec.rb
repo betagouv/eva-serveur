@@ -81,6 +81,8 @@ describe 'Admin - Compte', type: :feature do
         visit admin_compte_path(compte_connecte)
 
         expect(page).to have_no_css("#page_title")
+        titre = I18n.t("admin.comptes.show.titre", prenom: compte_connecte.prenom)
+        expect(page).to have_css("#main_content h1", text: titre.tr("\u00A0\u202F", " "))
       end
     end
 

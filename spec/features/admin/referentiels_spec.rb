@@ -24,7 +24,7 @@ describe "Admin - Listes des référentiels", type: :feature do
       it "affiche le tableau du DSFR dans le cadre d'ActiveAdmin, avec ses filtres" do
         visit public_send(chemin)
 
-        expect(page).to have_css("h2#page_title", text: modele.model_name.human(count: 2))
+        expect(page).to have_css("h1#page_title", text: modele.model_name.human(count: 2))
         expect(page).to have_css(barres_de_filtres.fetch(modele, "#filters_sidebar_section"))
         expect(page).to have_css(".fr-table table")
         expect(page).to have_content("Recherché alpha")

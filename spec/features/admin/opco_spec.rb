@@ -17,7 +17,7 @@ describe "Admin - Opco", type: :feature do
       before { visit admin_opcos_path }
 
       it "affiche le titre de la page" do
-        expect(page).to have_css("h2#page_title", text: Opco.model_name.human(count: 2))
+        expect(page).to have_css("h1#page_title", text: Opco.model_name.human(count: 2))
       end
 
       it "affiche les opérateurs dans le tableau du DSFR" do

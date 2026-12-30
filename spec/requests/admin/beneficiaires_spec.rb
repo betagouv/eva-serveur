@@ -30,6 +30,7 @@ describe "Admin - Bénéficiaires", type: :request do
       it "garde le titre et affiche la pastille d'alerte à sa droite" do
         expect(titre.text.squish).to include(beneficiaire.display_name)
         expect(titre.at_css(".ellipse--alerte")).not_to be_nil
+        expect(titre.name).to eq("h1")
       end
     end
 

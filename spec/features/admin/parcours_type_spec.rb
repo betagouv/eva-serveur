@@ -16,7 +16,7 @@ describe 'Admin - Parcours type', type: :feature do
     end
 
     it "affiche le titre de la page" do
-      expect(page).to have_css("h2#page_title", text: ParcoursType.model_name.human(count: 2))
+      expect(page).to have_css("h1#page_title", text: ParcoursType.model_name.human(count: 2))
     end
 
     it "affiche les parcours type dans le tableau du DSFR" do

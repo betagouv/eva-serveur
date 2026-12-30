@@ -32,9 +32,9 @@ module ActiveAdmin
 
       def build_title_tag
         apres_titre = options_page.option(:apres_titre)
-        return super unless apres_titre
+        return h1(@title, id: "page_title") unless apres_titre
 
-        h2(id: "page_title", class: "page-title--apres-titre") do
+        h1(id: "page_title", class: "page-title--apres-titre") do
           text_node "#{@title} "
           text_node helpers.instance_exec(&apres_titre)
         end

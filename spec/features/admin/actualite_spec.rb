@@ -13,7 +13,7 @@ describe "Admin - Actualité", type: :feature do
     before { visit admin_actualites_path }
 
     it "affiche le titre de la page" do
-      expect(page).to have_css("h2#page_title", text: Actualite.model_name.human(count: 2))
+      expect(page).to have_css("h1#page_title", text: Actualite.model_name.human(count: 2))
     end
 
     it "affiche les actualités en cartes DSFR cliquables" do

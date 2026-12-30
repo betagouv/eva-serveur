@@ -17,6 +17,13 @@ h2 {
   margin-bottom: 1rem;
 }
 
+.titre-page {
+  @include titre;
+  @include ancien-titre-h2;
+
+  margin-bottom: 1rem;
+}
+
 h3 {
   @include titre-carte;
 

@@ -23,7 +23,7 @@ describe 'Admin - Comparaison', type: :feature do
       # insécables par des espaces normales dans le texte de la page. Le titre affiché
       # garde bien ses espaces insécables ; on normalise seulement la valeur attendue.
       titre = I18n.t("admin.comparaison.titre").tr("\u00A0", " ")
-      expect(page).to have_css("h2#page_title", text: titre)
+      expect(page).to have_css("h1#page_title", text: titre)
     end
 
     it "affiche le nom et le code du bénéficiaire en haut de la page" do

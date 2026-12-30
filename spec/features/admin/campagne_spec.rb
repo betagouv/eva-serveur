@@ -399,6 +399,16 @@ describe 'Admin - Campagne', type: :feature do
     end
   end
 
+  describe "consultation d'une campagne" do
+    it "affiche le nom de la campagne en titre de niveau 1" do
+      campagne = create :campagne, compte: compte_connecte
+
+      visit admin_campagne_path(campagne)
+
+      expect(page).to have_css("h1.campagne--titre", text: campagne.display_name)
+    end
+  end
+
   describe "autorisation accès privés" do
     let(:mon_collegue) do
       create :compte_conseiller, nom: "Martin",

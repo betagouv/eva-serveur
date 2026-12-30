@@ -28,7 +28,7 @@ describe 'Admin - Restitution eva', type: :feature do
           [ "#{situation.libelle} - #{date_partie}", nil ]
         ]
         expect(page).to have_no_css("#page_title")
-        expect(page).to have_css("#main_content h2",
+        expect(page).to have_css("#main_content h1",
                                  text: "#{situation.libelle} - #{date_partie}")
       end
     end

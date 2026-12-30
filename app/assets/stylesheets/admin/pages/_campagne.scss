@@ -151,9 +151,8 @@
 }
 
 .campagne--titre {
+  @include titre;
   @include titre-h1;
-
-  margin: 0;
 }
 
 .tableau-campagnes {

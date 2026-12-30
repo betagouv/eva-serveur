@@ -337,6 +337,13 @@ describe 'Dashboard', type: :feature do
 
       expect(page).to have_css("#bloc-statistiques-dashboard-opco")
     end
+
+    it "affiche « Tableau de bord » en titre de niveau 1" do
+      visit admin_path
+
+      titre = I18n.t("admin.dashboard.bienvenue_entreprise.titre_tableau_de_bord")
+      expect(page).to have_css("h1.bienvenue-entreprise__titre", text: titre)
+    end
   end
 
   context "quand le compte est utilisateur entreprise (tableau de bord eva pro)" do
@@ -384,6 +391,16 @@ describe 'Dashboard', type: :feature do
       end
     end
 
+    it "affiche « Tableau de bord » en titre de niveau 1 après une première réponse" do
+      partie = create :partie, evaluation: evaluation_complete
+      create :evenement_reponse, partie: partie, donnees: { reponse: "oui" }
+
+      visit admin_path
+
+      titre = I18n.t("admin.dashboard.bienvenue_entreprise.titre_tableau_de_bord")
+      expect(page).to have_css("h1.bienvenue-entreprise__titre", text: titre)
+    end
+
     it "affiche les boutons d'invitation qui ouvrent la modale d'envoi" do
       visit admin_path
 
@@ -427,6 +444,13 @@ describe 'Dashboard', type: :feature do
       create :campagne,
              compte: compte_entreprise,
              parcours_type: create(:parcours_type, type_de_programme: :diagnostic_entreprise)
+    end
+
+    it "affiche le message de bienvenue en titre de niveau 1" do
+      visit admin_path
+
+      titre = I18n.t("admin.dashboard.bienvenue_entreprise.titre")
+      expect(page).to have_css("h1.bienvenue-entreprise__titre", text: titre)
     end
 
     it "masque la section pour lancer un diagnostic" do

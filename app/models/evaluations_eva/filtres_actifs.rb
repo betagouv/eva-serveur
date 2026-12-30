@@ -8,7 +8,7 @@ module EvaluationsEva
       @filtres_actifs = FiltresListe::FiltresActifs.new(
         q, cles_tags: "admin.evaluations_eva.filtres.tags",
            definitions: [
-             { type: :recherche, cle: "beneficiaire_nom_ou_code_contient", tag: :recherche },
+             { type: :recherche, cle: "recherche_beneficiaire", tag: :recherche },
              { type: :relation, cle: "campagne_compte_structure_id_eq", tag: :structure,
                relation: structures, attribut: :nom },
              { type: :relation, cle: "campagne_id_eq", tag: :campagne,

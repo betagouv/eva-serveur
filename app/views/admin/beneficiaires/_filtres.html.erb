@@ -2,7 +2,7 @@
       id: "beneficiaires-filtres",
       url: admin_beneficiaires_path,
       q: params[:q],
-      recherche: { champ: "nom_ou_code_contient", libelle: t(".rechercher"),
+      recherche: { champ: "recherche", libelle: t(".rechercher"),
                    libelle_bouton: t(".lancer_recherche") },
       parametres_conserves: params.permit(:order, :scope).to_h,
       parametres_soumis: params.permit(:order, :scope).to_h,

@@ -13,15 +13,15 @@
 
   <h2>Champ vide</h2>
   <%= form_with url: "#", method: :get, local: true do %>
-    <%= render BarreRechercheComponent.new(champ: "q[nom_ou_code_contient]",
+    <%= render BarreRechercheComponent.new(champ: "q[recherche]",
                                            libelle: "Rechercher un bénéficiaire",
                                            libelle_bouton: "Rechercher") %>
   <% end %>
 
   <h2>Recherche en cours</h2>
   <%= form_with url: "#", method: :get, local: true do %>
-    <%= render BarreRechercheComponent.new(champ: "q[libelle_ou_code_contient]", valeur: "Dupont",
-                                           libelle: "Rechercher une campagne (libellé ou code)",
+    <%= render BarreRechercheComponent.new(champ: "q[recherche_en_cours]", valeur: "Dupont",
+                                           libelle: "Rechercher une campagne",
                                            libelle_bouton: "Rechercher") %>
   <% end %>
 

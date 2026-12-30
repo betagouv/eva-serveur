@@ -2,7 +2,7 @@
       id: "campagnes-filtres",
       url: admin_campagnes_path,
       q: params[:q],
-      recherche: { champ: "libelle_ou_code_contient", libelle: t(".rechercher"),
+      recherche: { champ: "recherche", libelle: t(".rechercher"),
                    libelle_bouton: t(".lancer_recherche") },
       parametres_conserves: params.permit(:order).to_h,
       parametres_soumis: params.permit(:order).to_h,

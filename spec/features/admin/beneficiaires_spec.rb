@@ -345,7 +345,7 @@ describe 'Admin - Bénéficiaires', type: :feature do
     end
 
     it "réinitialise tous les filtres" do
-      visit admin_beneficiaires_path(q: { nom_ou_code_contient: "laure" }, order: "nom_asc")
+      visit admin_beneficiaires_path(q: { recherche: "laure" }, order: "nom_asc")
 
       click_link I18n.t("admin.filtres_liste.reinitialiser")
 

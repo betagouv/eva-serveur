@@ -12,7 +12,7 @@ describe FiltresListeComponent, type: :component do
       recherche_dans: "email_or_nom_or_prenom", ordre: "email_asc" }
   end
   let(:recherche) do
-    { champ: "libelle_ou_code_contient", libelle: "Rechercher une campagne",
+    { champ: "recherche", libelle: "Rechercher une campagne",
       libelle_bouton: "Lancer la recherche" }
   end
 
@@ -44,7 +44,7 @@ describe FiltresListeComponent, type: :component do
 
   it "place la barre de recherche sur le champ de recherche de la liste" do
     expect(page).to have_css(".filtres-liste__recherche input[type='search']" \
-                             "[name='q[libelle_ou_code_contient]']")
+                             "[name='q[recherche]']")
   end
 
   it "indique dans le filtre recherche le nombre de caractères à saisir" do
@@ -105,12 +105,12 @@ describe FiltresListeComponent, type: :component do
 
   context "quand des filtres sont appliqués" do
     let(:q) do
-      { "libelle_ou_code_contient" => "Paris", "statut_suivi_in" => [ "reporte" ],
+      { "recherche" => "Paris", "statut_suivi_in" => [ "reporte" ],
         "created_at_gteq" => "2025-01-01" }
     end
 
     it "pré-remplit chaque champ avec la valeur appliquée" do
-      expect(page).to have_field("q[libelle_ou_code_contient]", with: "Paris")
+      expect(page).to have_field("q[recherche]", with: "Paris")
       expect(page.find("#filtre-suivi-1", visible: :all).checked?).to be(true)
       expect(page.find("#filtre-suivi-0", visible: :all).checked?).to be(false)
       expect(page.find("#q_created_at_gteq", visible: :all).value).to eq("2025-01-01")
@@ -118,10 +118,10 @@ describe FiltresListeComponent, type: :component do
   end
 
   context "quand q vient directement des paramètres de la requête" do
-    let(:q) { ActionController::Parameters.new("libelle_ou_code_contient" => "Paris") }
+    let(:q) { ActionController::Parameters.new("recherche" => "Paris") }
 
     it "pré-remplit les champs sans exiger de paramètres autorisés" do
-      expect(page).to have_field("q[libelle_ou_code_contient]", with: "Paris")
+      expect(page).to have_field("q[recherche]", with: "Paris")
     end
   end
 

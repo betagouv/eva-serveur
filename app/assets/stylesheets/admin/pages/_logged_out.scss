@@ -266,26 +266,6 @@ body.logged_out {
     }
   }
 
-  #footer-principal {
-    box-sizing: border-box;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    .footer__a-propos {
-      background-color: $eva_light;
-    }
-
-    .footer__logos {
-      background-color: $eva_light;
-      padding-right: 0;
-      padding-left: 0;
-      width: ($panels-largeur * 2 + $panels-gap);
-      max-width: 100%;
-    }
-  }
-
   .mot-de-passe-instruction {
     &--consigne {
       font-weight: 600;

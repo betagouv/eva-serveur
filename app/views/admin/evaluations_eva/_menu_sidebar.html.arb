@@ -1,10 +1,5 @@
 div class: "menu menu-transverse" do
   ul do
-    li do
-      a href: "#evaluation__details" do
-        text_node t("admin.evaluations_eva.details_evaluation.titre_menu_lateral")
-      end
-    end
     if resource.illettrisme_potentiel?
       li do
         a href: "#suivi_beneficiaire" do

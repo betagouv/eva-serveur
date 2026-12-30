@@ -6,16 +6,20 @@
   position: relative;
   font-size: 0.875rem;
   color: $couleur-texte;
+
   p:last-child {
     margin-bottom: 0;
   }
+
   a {
     color: $couleur-texte;
   }
+
   .contact {
     &__description {
       width: 46.20%;
     }
+
     &__support {
       @include carte-avec-ombre;
 
@@ -29,19 +33,25 @@
       background-color: $eva_bluegrey;
     }
   }
+
   .support {
+
     &__logo,
-    &__titre h4 {
+    &__titre h3 {
       display: inline-block;
       vertical-align: bottom;
-      font-size: .875rem;
+      font-size: 1.2rem;
     }
+
     &__titre {
       margin-bottom: 1.6rem;
-      h4 {
-        margin-left: 0.625rem;
+
+      h3 {
+        margin: 0 0 0 0.625rem;
+        line-height: 1.25;
       }
     }
+
     &__logo {
       width: 2.875rem;
       height: 2.375rem;

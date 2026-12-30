@@ -1,4 +1,4 @@
-h3 t(".titre"), id: "aide_contact", class: "aide_titre"
+h2 t(".titre"), id: "aide_contact", class: "aide_titre"
 div class: "aide__contact" do
   div class: "contact__description" do
     md t(".description")
@@ -6,7 +6,7 @@ div class: "aide__contact" do
   div class: "contact__support" do
     div class: "support__titre" do
       text_node image_tag "logo/eva-dark.svg", class: "support__logo", alt: ""
-      h4 t(".support.titre")
+      h3 t(".support.titre")
     end
     div do
       md t(".support.description", email_contact: Eva::EMAIL_CONTACT)

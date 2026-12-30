@@ -3,7 +3,6 @@ fr:
     nouveaux_comptes:
       show:
         titre: Créez votre compte eva
-        sous_titre: Accedez au parcours d'onboarding
         titre_intro: Créer un compte
         sous_titre_intro: Choisissez votre mode de création de compte pour accéder au service eva. Vous pourrez compléter votre profil par la suite.
         proconnect_titre: Se créer un compte avec ProConnect
@@ -24,7 +23,6 @@ fr:
     invitations:
       invalide:
         titre: Invitation créer un compte
-        sous_titre: ""
         alerte_titre: Ce lien d’invitation n’est pas valide ou a déjà été utilisé
         alerte_texte: Vous avez sûrement déjà créé un compte avec ce lien d’invitation. Si ce n’est pas le cas, contactez un référent de votre structure.
         lien_accueil: Aller à l’accueil pour se connecter

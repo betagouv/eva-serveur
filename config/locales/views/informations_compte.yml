@@ -3,7 +3,6 @@ fr:
     informations_comptes:
       show:
         titre: Informations personnelles
-        sous_titre: Complétez votre inscription.
         titre_intro: Renseignez vos informations personnelles
         sous_titre_intro: Certaines informations sont nécessaires pour utiliser le service. Merci de les vérifier et de les compléter si besoin avant de poursuivre.
         titre_carte: Informations personnelles
@@ -39,7 +38,6 @@ fr:
           titre: Création de votre structure
         rejoindre_structure:
           titre: Rejoindre une structure existante
-          sous_titre: "Nous avons trouvé une structure correspondant à vos informations. Vérifiez qu’il s’agit bien de votre organisation."
         parametrage:
           titre: Créer la structure
           sous_titre: "Pour utiliser le service, nous avons besoin de compléter quelques informations sur votre structure."
@@ -48,7 +46,6 @@ fr:
           sous_titre: "Nous avons trouvé une structure correspondant à ce numéro SIRET. Vérifiez qu’il s’agit bien de la structure pour laquelle vous travaillez."
         usage:
           titre: "Quel outil souhaitez-vous utiliser ?"
-          sous_titre: "Choisissez ici l’outil adapté à votre objectif."
           texte_intro: |
             Choisissez ici l’outil adapté à votre objectif.
 
@@ -95,7 +92,6 @@ fr:
     recherche_structures:
       show:
         titre: Dans quelle structure travaillez-vous ?
-        sous_titre: Dans un premier temps, merci de regarder si votre structure est déjà enregistrée.
         titre_intro: Votre structure de rattachement
         sous_titre_intro: "Pour pouvoir utiliser ce service, vous devez être rattaché à une structure. Il s’agit de celle pour laquelle vous intervenez (association, organisme, entreprise…)."
         titre_carte: Identification de la structure

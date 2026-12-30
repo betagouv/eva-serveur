@@ -8,6 +8,17 @@ describe Restitution::Base do
   let(:situation)   { create :situation_controle }
   let!(:partie) { create :partie, evaluation: evaluation, situation: situation }
 
+  describe "#display_name" do
+    let(:evenements) { [ create(:evenement_demarrage, partie: partie) ] }
+
+    it "identifie la restitution par sa situation et sa date" do
+      partie.update!(created_at: Time.zone.local(2026, 3, 12, 14, 5))
+
+      date = I18n.l(partie.created_at, format: :avec_heure)
+      expect(restitution.display_name).to eq "#{situation.libelle} - #{date}"
+    end
+  end
+
   describe "#abandon?" do
     context "lorsque l'événement est en dernier" do
       let!(:evenements) do

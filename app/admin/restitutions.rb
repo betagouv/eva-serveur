@@ -39,7 +39,16 @@ ActiveAdmin.register Partie, as: "Restitutions" do
            method: :post
   end
 
-  show do
+  show fil_ariane_dsfr: proc {
+    evaluation = resource.evaluation
+    [
+      [ evaluation.class.model_name.human(count: 2),
+        polymorphic_path([ :admin, evaluation.class ]) ],
+      [ evaluation.display_name, polymorphic_path([ :admin, evaluation ]) ],
+      [ resource.display_name ]
+    ]
+  } do
+    h2 resource.display_name
     begin
       render chemin_vue, restitution: resource
     rescue ActionView::MissingTemplate

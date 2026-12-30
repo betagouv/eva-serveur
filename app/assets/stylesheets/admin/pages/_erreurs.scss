@@ -4,8 +4,9 @@ body.erreurs {
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    height: 100vh;
-    padding: 2rem 0;
+    gap: 2rem;
+    min-height: 100vh;
+    padding-top: 2rem;
 
     .logo-eva {
       width: 6rem;
@@ -15,11 +16,15 @@ body.erreurs {
       display: flex;
       align-items: center;
       gap: 2rem;
+      padding: 0 1rem;
+
+      @media (max-width: $dsfr-breakpoint-md-max) {
+        flex-direction: column;
+      }
 
       img {
-        flex-basis: 18rem;
         flex-shrink: 1;
-        width: 100%;
+        width: 18rem;
       }
 
       .contenu {

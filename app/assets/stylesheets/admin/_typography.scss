@@ -1,9 +1,12 @@
 h1 {
   @include titre;
-  @include ancien-titre-h1;
+  @include titre-h1;
 
-  color: $eva_main_blue;
   margin-bottom: 2rem;
+}
+
+.fr-header__service-title {
+  color: $eva_main_blue;
 }
 
 // h2 et h3 ont le même font-size de 1.5rem
@@ -11,13 +14,6 @@ h1 {
 // utiliser @include titre-h3 pour les h3
 
 h2 {
-  @include titre;
-  @include ancien-titre-h2;
-
-  margin-bottom: 1rem;
-}
-
-.titre-page {
   @include titre;
   @include ancien-titre-h2;
 

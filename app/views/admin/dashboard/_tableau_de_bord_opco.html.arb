@@ -11,7 +11,7 @@ elsif current_compte.validation_en_attente?
 else
   div class: "tableau-bord-layout", id: "bloc-statistiques-dashboard-opco" do
     div class: "tableau-bord-contenu-principal" do
-      h1 class: "titre-page bienvenue-entreprise__titre" do
+      h1 class: "bienvenue-entreprise__titre" do
         t("admin.dashboard.bienvenue_entreprise.titre_tableau_de_bord")
       end
       span t("admin.dashboard.metabase_opco.titre")

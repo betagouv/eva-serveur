@@ -38,15 +38,8 @@
       @include make-col(6, 8);
 
       padding-right: 1.25rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-family: $font-titre;
-
-      @include ancien-titre-h2;
-
+      overflow-wrap: break-word;
       margin: 0;
-      color: $grey-50;
     }
   }
 }
@@ -66,10 +59,4 @@
       text-align: left;
     }
   }
-}
-
-// Le titre passe à la ligne au lieu d'être coupé, pour garder visible le contenu affiché
-// à sa droite (option apres_titre)
-#title_bar #titlebar_left #page_title.page-title--apres-titre {
-  white-space: normal;
 }

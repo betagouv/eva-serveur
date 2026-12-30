@@ -1,7 +1,7 @@
 div class: "mon-compte" do
   div class: "offset-md-1 col-12 col-md-4" do
     if current_compte == compte
-      h1 t(".titre", prenom: compte.prenom), class: "titre-page titre-entete-page"
+      h1 t(".titre", prenom: compte.prenom), class: "titre-entete-page"
 
       render "components/panel_introduction",
              text: t(".introduction", lien_aide: admin_aide_path),

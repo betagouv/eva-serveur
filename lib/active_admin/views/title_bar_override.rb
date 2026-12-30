@@ -17,8 +17,8 @@ module ActiveAdmin
       # Avec un proc (ex. `titre_dans_le_contenu: proc { ... }`),
       # seules les pages où il renvoie vrai ont ce comportement.
       # Une page déclarée avec apres_titre: proc { ... } garde le titre d'ActiveAdmin et affiche
-      # le contenu renvoyé par le proc à sa droite. Le titre passe alors à la ligne au lieu d'être
-      # coupé, pour que ce contenu reste visible. Le titre de l'onglet du navigateur ne change pas.
+      # le contenu renvoyé par le proc à sa droite.
+      # Le titre de l'onglet du navigateur ne change pas.
       def build(title, action_items)
         liens = liens_fil_ariane_dsfr
         liens ||= liens_fil_ariane_par_defaut(title) if options_page.titre_dans_le_contenu?(self)
@@ -34,7 +34,7 @@ module ActiveAdmin
         apres_titre = options_page.option(:apres_titre)
         return h1(@title, id: "page_title") unless apres_titre
 
-        h1(id: "page_title", class: "page-title--apres-titre") do
+        h1(id: "page_title") do
           text_node "#{@title} "
           text_node helpers.instance_exec(&apres_titre)
         end

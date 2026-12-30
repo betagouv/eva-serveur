@@ -20,6 +20,10 @@ describe "Admin - Actualité", type: :feature do
       expect(page).to have_css(".fr-card.fr-enlarge-link", text: "Congés d'été")
     end
 
+    it "titre les cartes en h2, sous le titre de la page" do
+      expect(page).to have_css("h2.fr-card__title", count: 2)
+    end
+
     it "affiche le badge de catégorie avec sa couleur" do
       expect(page).to have_css(".fr-badge.fr-badge--pink-macaron", text: I18n.t(
         "activerecord.attributes.actualite.categories.assistance"

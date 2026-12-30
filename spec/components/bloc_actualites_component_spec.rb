@@ -19,6 +19,11 @@ describe BlocActualitesComponent, type: :component do
       expect(carte).to have_link("Actualité 1", href: routes.admin_actualite_path(actualites.first))
     end
 
+    it "titre le bloc en h2 et chaque carte en h3" do
+      expect(page).to have_css("h2", text: I18n.t("components.bloc_actualites.titre"), count: 1)
+      expect(page).to have_css("h3.fr-card__title", count: 4)
+    end
+
     it "affiche les trois suivantes en cartes verticales" do
       titres = page.all(".fr-card:not(.fr-card--horizontal) .fr-card__title")
                    .map { |titre| titre.text.strip }

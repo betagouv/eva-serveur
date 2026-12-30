@@ -29,6 +29,7 @@ body.logged_out #content_wrapper #active_admin_content {
   align-items: center;
   margin-bottom: 1.875rem;
 
+  h2,
   h3 {
     @include titre-carte;
 

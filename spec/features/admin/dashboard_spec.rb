@@ -172,6 +172,17 @@ describe 'Dashboard', type: :feature do
     end
   end
 
+  it "titre les blocs du tableau de bord en h2, sous le titre de la page" do
+    create :evaluation, :eva, campagne: create(:campagne, compte: compte)
+
+    visit admin_path
+
+    expect(page).to have_css(".bloc-evaluations h2",
+                             text: I18n.t("admin.dashboard.eva.bloc_evaluations.titre"))
+    titre_suivi = I18n.t("admin.dashboard.mise_en_action.suivi_beneficiaires.titre")
+    expect(page).to have_css(".suivi-beneficiaires h2", text: titre_suivi)
+  end
+
   context "quand il n'y a pas de compte en attente pour ma structure" do
     it "n'affiche pas de message d'alerte" do
       visit admin_path

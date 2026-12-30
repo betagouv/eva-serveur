@@ -4,7 +4,7 @@ fr:
       titre:
         nouvelle: Nouvelle campagne
       filtres:
-        rechercher: Rechercher une campagne (libellé ou code)
+        rechercher: Rechercher une campagne
         lancer_recherche: Rechercher
         structure: Structure
         rechercher_structure: Rechercher une structure

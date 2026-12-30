@@ -14,11 +14,11 @@ describe Beneficiaires::FiltresActifs do
   end
 
   it "ignore les valeurs vides" do
-    expect(filtres({ "nom_ou_code_contient" => "", "statut_suivi_in" => [ "" ] })).to be_empty
+    expect(filtres({ "recherche" => "", "statut_suivi_in" => [ "" ] })).to be_empty
   end
 
   it "décrit la recherche par nom" do
-    expect(filtres({ "nom_ou_code_contient" => "Laure" }).map(&:libelle))
+    expect(filtres({ "recherche" => "Laure" }).map(&:libelle))
       .to eq [ I18n.t("admin.beneficiaires.filtres.tags.recherche", valeur: "Laure") ]
   end
 
@@ -47,14 +47,14 @@ describe Beneficiaires::FiltresActifs do
   end
 
   it "décrit chaque statut de suivi par un filtre qui ne retire que lui" do
-    q = { "statut_suivi_in" => %w[reporte pas_de_suite], "nom_ou_code_contient" => "Laure" }
+    q = { "statut_suivi_in" => %w[reporte pas_de_suite], "recherche" => "Laure" }
 
     reporte = filtres(q).find { _1.libelle.include?(I18n.t("statut_suivi.reporte")) }
 
     libelle = I18n.t("statut_suivi.reporte")
     expect(reporte.libelle).to eq I18n.t("admin.beneficiaires.filtres.tags.suivi", valeur: libelle)
     expect(reporte.q).to eq({ "statut_suivi_in" => %w[pas_de_suite],
-                              "nom_ou_code_contient" => "Laure" })
+                              "recherche" => "Laure" })
   end
 
   it "décrit la période avec des dates au format jj/mm/aaaa" do
@@ -67,7 +67,7 @@ describe Beneficiaires::FiltresActifs do
   end
 
   it "retire le filtre de la recherche restante" do
-    q = { "nom_ou_code_contient" => "Laure", "created_at_gteq" => "2025-01-01" }
+    q = { "recherche" => "Laure", "created_at_gteq" => "2025-01-01" }
 
     expect(filtres(q).first.q).to eq({ "created_at_gteq" => "2025-01-01" })
   end

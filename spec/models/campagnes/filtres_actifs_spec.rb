@@ -13,7 +13,7 @@ describe Campagnes::FiltresActifs do
   end
 
   it "décrit la recherche par libellé ou code" do
-    expect(filtres({ "libelle_ou_code_contient" => "posi" }).map(&:libelle))
+    expect(filtres({ "recherche" => "posi" }).map(&:libelle))
       .to eq [ I18n.t("admin.campagnes.filtres.tags.recherche", valeur: "posi") ]
   end
 

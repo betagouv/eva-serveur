@@ -26,7 +26,7 @@ class Beneficiaire < ApplicationRecord
           "ILIKE REPLACE(unaccent(:motif), '-', ' ')", motif: motif)
   }
 
-  scope :nom_ou_code_contient, lambda { |terme|
+  scope :recherche, lambda { |terme|
     motif = "%#{sanitize_sql_like(terme.to_s)}%"
     where("REPLACE(unaccent(beneficiaires.nom), '-', ' ') " \
           "ILIKE REPLACE(unaccent(:motif), '-', ' ') " \
@@ -38,11 +38,11 @@ class Beneficiaire < ApplicationRecord
   end
 
   def self.ransackable_scopes(_auth_object = nil)
-    %i[statut_suivi_in nom_ou_code_contient]
+    %i[statut_suivi_in recherche]
   end
 
   def self.ransackable_scopes_skip_sanitize_args
-    %i[nom_ou_code_contient]
+    %i[recherche]
   end
 
   def anonyme?

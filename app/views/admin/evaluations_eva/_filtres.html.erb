@@ -2,7 +2,7 @@
       id: "evaluations-filtres",
       url: admin_evaluations_eva_path,
       q: params[:q],
-      recherche: { champ: "beneficiaire_nom_ou_code_contient", libelle: t(".rechercher"),
+      recherche: { champ: "recherche_beneficiaire", libelle: t(".rechercher"),
                    libelle_bouton: t(".lancer_recherche") },
       parametres_conserves: params.permit(:order, :scope).to_h,
       parametres_soumis: params.permit(:order, :scope).to_h,

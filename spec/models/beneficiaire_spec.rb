@@ -98,12 +98,12 @@ describe Beneficiaire do
     end
   end
 
-  describe ".nom_ou_code_contient" do
+  describe ".recherche" do
     let!(:jose) { create(:beneficiaire, nom: "José García", code_beneficiaire: "JOS123") }
     let!(:pierre) { create(:beneficiaire, nom: "Pierre-Paul Dupont", code_beneficiaire: "PIE456") }
 
     def recherche(terme)
-      described_class.ransack(nom_ou_code_contient: terme).result
+      described_class.ransack(recherche: terme).result
     end
 
     it "trouve par nom, sans tenir compte des accents ni des tirets" do

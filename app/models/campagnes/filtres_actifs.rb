@@ -4,7 +4,7 @@ module Campagnes
       @filtres_actifs = FiltresListe::FiltresActifs.new(
         q, cles_tags: "admin.campagnes.filtres.tags",
            definitions: [
-             { type: :recherche, cle: "libelle_ou_code_contient", tag: :recherche },
+             { type: :recherche, cle: "recherche", tag: :recherche },
              { type: :relation, cle: "compte_structure_id_eq", tag: :structure,
                relation: structures, attribut: :nom },
              { type: :relation, cle: "compte_id_eq", tag: :compte, relation: comptes,

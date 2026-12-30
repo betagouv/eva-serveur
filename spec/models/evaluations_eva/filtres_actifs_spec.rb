@@ -14,7 +14,7 @@ describe EvaluationsEva::FiltresActifs do
   end
 
   it "décrit chaque filtre de la barre dans l'ordre de la barre" do
-    q = { "beneficiaire_nom_ou_code_contient" => "Laure",
+    q = { "recherche_beneficiaire" => "Laure",
           "campagne_id_eq" => campagne.id.to_s,
           "debutee_le_gteq" => "2025-01-01",
           "debutee_le_lteq" => "2025-02-01",

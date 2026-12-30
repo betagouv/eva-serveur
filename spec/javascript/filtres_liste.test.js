@@ -39,7 +39,7 @@ beforeEach(() => {
   document.body.innerHTML = `
     <div data-filtres-liste-conteneur>
     <form data-filtres-liste action="/admin/beneficiaires">
-      <input type="search" name="q[nom_ou_code_contient]" value="" />
+      <input type="search" name="q[recherche]" value="" />
       <div data-filtre-recherche="filtre-campagne-recherche" data-url="/admin/campagnes.json"
            data-champs="libelle_or_code" data-ordre="libelle_asc" data-affichage="libelle"
            data-libelle="Ancienne">
@@ -119,9 +119,9 @@ test("n'envoie pas les champs vides", () => {
   document.querySelector("input[type=date]").value = "2025-01-01";
   change("input[type=date]");
 
-  expect(parametresDemandes().has("q[nom_ou_code_contient]")).toBe(false);
+  expect(parametresDemandes().has("q[recherche]")).toBe(false);
   expect(parametresDemandes().has("q[evaluations_campagne_id_eq]")).toBe(false);
-  expect(document.querySelector("input[name='q[nom_ou_code_contient]']").disabled).toBe(false);
+  expect(document.querySelector("input[name='q[recherche]']").disabled).toBe(false);
 });
 
 function campagne() { return optionsAutocomplete["filtre-campagne-recherche"]; }
@@ -359,7 +359,7 @@ describe("recherche pendant la saisie", () => {
 
     jest.advanceTimersByTime(1);
     expect(rechargementsDeListe()).toHaveLength(1);
-    expect(parametresDemandes().get("q[nom_ou_code_contient]")).toBe("dup");
+    expect(parametresDemandes().get("q[recherche]")).toBe("dup");
   });
 
   test("ne recharge la liste qu'une fois pour des frappes rapprochées", () => {
@@ -371,7 +371,7 @@ describe("recherche pendant la saisie", () => {
     jest.advanceTimersByTime(300);
 
     expect(rechargementsDeListe()).toHaveLength(1);
-    expect(parametresDemandes().get("q[nom_ou_code_contient]")).toBe("dup");
+    expect(parametresDemandes().get("q[recherche]")).toBe("dup");
   });
 
   test("ne crée pas d'entrée d'historique pendant la frappe", async () => {

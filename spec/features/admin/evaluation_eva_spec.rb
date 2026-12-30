@@ -121,7 +121,7 @@ describe 'Admin - Evaluation eva', type: :feature do
       context "quand une recherche ne trouve aucune évaluation en difficulté" do
         before do
           visit admin_evaluations_eva_path(
-            q: { beneficiaire_nom_ou_code_contient:
+            q: { recherche_beneficiaire:
                    evaluation_sans_difficulte.beneficiaire.code_beneficiaire }
           )
         end
@@ -275,7 +275,7 @@ describe 'Admin - Evaluation eva', type: :feature do
       end
 
       it "rappelle la saisie et les filtres quand aucune évaluation ne correspond" do
-        visit admin_evaluations_eva_path(q: { beneficiaire_nom_ou_code_contient: "introuvable",
+        visit admin_evaluations_eva_path(q: { recherche_beneficiaire: "introuvable",
                                               statut_suivi_in: [ "reporte" ] })
 
         expect(page).to have_content I18n.t(
@@ -321,7 +321,7 @@ describe 'Admin - Evaluation eva', type: :feature do
       end
 
       it "réinitialise tous les filtres" do
-        visit admin_evaluations_eva_path(q: { beneficiaire_nom_ou_code_contient: "laure" })
+        visit admin_evaluations_eva_path(q: { recherche_beneficiaire: "laure" })
 
         click_link I18n.t("admin.filtres_liste.reinitialiser")
 

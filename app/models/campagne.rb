@@ -48,7 +48,7 @@ class Campagne < ApplicationRecord
                                             })
   }
 
-  scope :libelle_ou_code_contient, lambda { |terme|
+  scope :recherche, lambda { |terme|
     motif = "%#{sanitize_sql_like(terme.to_s)}%"
     where("unaccent(campagnes.libelle) ILIKE unaccent(:motif) OR campagnes.code ILIKE :motif",
           motif: motif)
@@ -59,11 +59,11 @@ class Campagne < ApplicationRecord
   }
 
   def self.ransackable_scopes(_auth_object = nil)
-    %i[libelle_ou_code_contient situation_id_in]
+    %i[recherche situation_id_in]
   end
 
   def self.ransackable_scopes_skip_sanitize_args
-    %i[libelle_ou_code_contient]
+    %i[recherche]
   end
 
   def display_name

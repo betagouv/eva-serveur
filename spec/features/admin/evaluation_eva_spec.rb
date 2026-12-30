@@ -532,8 +532,6 @@ describe 'Admin - Evaluation eva', type: :feature do
 
         expect(page).to have_css("#main_content h1", count: 1,
                                                      text: evaluation_eva.beneficiaire.nom)
-        titre = I18n.t("admin.evaluations_eva.details_evaluation.titre_menu_lateral")
-        expect(page).to have_no_css("#main_content h2", text: titre)
       end
 
       context "quand l'évaluation est incomplète" do
@@ -597,11 +595,11 @@ describe 'Admin - Evaluation eva', type: :feature do
           expect(page).to have_css("#suivi_beneficiaire h2", text: titre)
         end
 
-        it "propose la section en 2e entrée du menu latéral" do
+        it "propose la section en 1re entrée du menu latéral" do
           visit admin_evaluation_eva_path(evaluation_eva)
 
           expect(page).to have_css(
-            ".menu-transverse li:nth-child(2) a[href='#suivi_beneficiaire']",
+            ".menu-transverse li:first-child a[href='#suivi_beneficiaire']",
             text: I18n.t("admin.evaluations_eva.suivi_beneficiaire.titre_menu_lateral")
           )
         end

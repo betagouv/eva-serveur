@@ -6,6 +6,49 @@ describe 'Admin - Restitution eva', type: :feature do
 
   before { se_connecter_comme_superadmin }
 
+  describe "fil d'Ariane et titre" do
+    let(:situation) { create :situation_inventaire }
+
+    let(:date_partie) { I18n.l(partie.created_at, format: :avec_heure) }
+
+    before do
+      partie.update!(created_at: Time.zone.local(2026, 3, 12, 14, 5))
+      create :evenement_demarrage, partie: partie
+    end
+
+    shared_examples "un fil d'Ariane qui ramène à l'évaluation" do
+      it do
+        visit admin_restitution_path(partie)
+
+        liens = all("#title_bar .fr-breadcrumb__link").map { |lien| [ lien.text, lien[:href] ] }
+        expect(liens).to eq [
+          [ I18n.t("active_admin.fil_ariane.accueil"), admin_root_path ],
+          [ evaluation.class.model_name.human(count: 2), chemin_liste ],
+          [ evaluation.display_name, chemin_evaluation ],
+          [ "#{situation.libelle} - #{date_partie}", nil ]
+        ]
+        expect(page).to have_no_css("#page_title")
+        expect(page).to have_css("#main_content h2",
+                                 text: "#{situation.libelle} - #{date_partie}")
+      end
+    end
+
+    context "pour une évaluation EVA" do
+      let(:chemin_liste) { admin_evaluations_eva_path }
+      let(:chemin_evaluation) { admin_evaluation_eva_path(evaluation) }
+
+      it_behaves_like "un fil d'Ariane qui ramène à l'évaluation"
+    end
+
+    context "pour une évaluation EVAPRO" do
+      let(:evaluation) { create :evaluation, :evapro }
+      let(:chemin_liste) { admin_evaluations_evapro_path }
+      let(:chemin_evaluation) { admin_evaluation_evapro_path(evaluation) }
+
+      it_behaves_like "un fil d'Ariane qui ramène à l'évaluation"
+    end
+  end
+
   describe 'rapport de la situation controle' do
     let(:situation) { create :situation_controle }
     let!(:evenements) do

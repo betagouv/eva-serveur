@@ -93,7 +93,7 @@ module Restitution
     end
 
     def display_name
-      "#{evaluation.display_name} - #{situation.libelle}"
+      "#{situation.libelle} - #{I18n.l(date, format: :avec_heure)}"
     end
 
     private

@@ -4,9 +4,9 @@
     <div class="fr-container">
       <div class="fr-grid-row fr-grid-row--start fr-grid-row--gutters">
         <div class="fr-col-12 fr-col-sm-3 fr-col-md-3">
-          <h3 class="fr-footer__top-cat">
+          <h2 class="fr-footer__top-cat">
             <%= t("footer.navigation.decouvrir_eva") %>
-          </h3>
+          </h2>
           <ul class="fr-footer__top-list">
             <li>
               <%= render LienComponent.new(t("footer.navigation.site_vitrine"), "#{ENV['URL_SITE_VITRINE']}", externe: true, class: "fr-footer__top-link") %>
@@ -20,9 +20,9 @@
           </ul>
         </div>
         <div class="fr-col-12 fr-col-sm-3 fr-col-md-3">
-          <h3 class="fr-footer__top-cat">
+          <h2 class="fr-footer__top-cat">
             <%= t("footer.navigation.cas_usages") %>
-          </h3>
+          </h2>
           <ul class="fr-footer__top-list">
             <li>
               <%= render LienComponent.new(t("footer.navigation.reperer_difficultes"), "#{ENV['URL_SITE_VITRINE']}/reperer-les-difficultes/", externe: true, class: "fr-footer__top-link") %>
@@ -33,9 +33,9 @@
           </ul>
         </div>
         <div class="fr-col-12 fr-col-sm-3 fr-col-md-3">
-          <h3 class="fr-footer__top-cat">
+          <h2 class="fr-footer__top-cat">
             <%= t("footer.navigation.ressources") %>
-          </h3>
+          </h2>
           <ul class="fr-footer__top-list">
             <li>
               <%= render LienComponent.new(t("footer.navigation.supports"), "#{ENV['URL_SITE_VITRINE']}/supports/", externe: true, class: "fr-footer__top-link") %>
@@ -49,9 +49,9 @@
           </ul>
         </div>
         <div class="fr-col-12 fr-col-sm-3 fr-col-md-3">
-          <h3 class="fr-footer__top-cat">
+          <h2 class="fr-footer__top-cat">
             <%= t("footer.navigation.en_savoir_plus") %>
-          </h3>
+          </h2>
           <ul class="fr-footer__top-list">
             <li>
               <%= render LienComponent.new(t("footer.navigation.contact"), "#{ENV['URL_SITE_VITRINE']}/contact/", externe: true, class: "fr-footer__top-link") %>

@@ -1,7 +1,7 @@
 <% content_for :title, @reset_password.page_title %>
 <% content_for :classes_conteneur do "conteneur-elargi conteneur-invisible" end %>
 
-<div class="page-reset-password <%= @reset_password.wrapper_modifier_class %>">
+<div class="page-formulaire-compte <%= @reset_password.wrapper_modifier_class %>">
   <div class="page-informations-compte">
     <% if @reset_password.invalid_link? %>
       <div class="page-reset-password__alert-band">

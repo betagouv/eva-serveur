@@ -1,7 +1,7 @@
 <% content_for :title, @reset_password.page_title %>
 <% content_for :classes_conteneur do "conteneur-elargi conteneur-invisible" end %>
 
-<div class="page-reset-password <%= @reset_password.wrapper_modifier_class %>">
+<div class="page-formulaire-compte <%= @reset_password.wrapper_modifier_class %>">
   <div class="page-informations-compte">
     <div class="page-reset-password__alert-band">
       <%= dsfr_alert(type: :info, header_level: 2, title: t("active_admin.devise.passwords.edit.alert_titre"), html_attributes: { class: "fr-mb-0v page-reset-password__alert" }) do %>

@@ -55,7 +55,7 @@
   margin-left: 0.25rem;
 }
 
-.page-reset-password {
+.page-formulaire-compte {
   @include onboarding-form-reset;
 
   display: flex;
@@ -89,7 +89,7 @@
   width: 100%;
 }
 
-.page-reset-password .informations-compte-actions {
+.page-formulaire-compte .informations-compte-actions {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;

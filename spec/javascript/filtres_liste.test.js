@@ -525,3 +525,27 @@ describe("ouverture du clavier sur iPhone", () => {
     expect(document.activeElement).toBe(document.getElementById("bouton-periode"));
   });
 });
+
+describe("navigation dans l'historique", () => {
+  // jsdom ne sait pas recharger une page : il le signale par une erreur dans la console.
+  function nombreRechargements(action) {
+    const erreurs = jest.spyOn(console, "error").mockImplementation(() => {});
+    action();
+    const rechargements = erreurs.mock.calls.filter(([ erreur ]) => String(erreur).includes("navigation"));
+    erreurs.mockRestore();
+    return rechargements.length;
+  }
+
+  function revientSur(url) {
+    window.history.replaceState(null, "", url);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }
+
+  it("recharge la page quand les filtres de l'adresse changent", () => {
+    expect(nombreRechargements(() => revientSur("/admin/beneficiaires?q=autre"))).toBeGreaterThan(0);
+  });
+
+  it("ne recharge pas la page quand seule l'ancre change", () => {
+    expect(nombreRechargements(() => revientSur("/admin/beneficiaires#pied-de-page"))).toBe(0);
+  });
+});

@@ -5,7 +5,7 @@
   <div class="page-informations-compte">
     <% if @reset_password.invalid_link? %>
       <div class="page-reset-password__alert-band">
-        <%= dsfr_alert(type: :error, title: t("active_admin.devise.reset_password.invalid_link.alert_titre"), html_attributes: { class: "fr-mb-0v page-reset-password__alert" }) do %>
+        <%= dsfr_alert(type: :error, header_level: 2, title: t("active_admin.devise.reset_password.invalid_link.alert_titre"), html_attributes: { class: "fr-mb-0v page-reset-password__alert" }) do %>
           <%= t("active_admin.devise.reset_password.invalid_link.alert_description") %>
         <% end %>
       </div>
@@ -20,7 +20,8 @@
 
     <%= render CarteV2Component.new(
       titre: @reset_password.t_email(:titre_carte),
-      sous_titre: @reset_password.t_email(:sous_titre_carte)
+      sous_titre: @reset_password.t_email(:sous_titre_carte),
+      niveau_titre: @reset_password.request_email? ? 3 : 2
     ) do %>
       <%= semantic_form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :post, id: "reset-password-email-form" }) do |f| %>
         <%= f.semantic_errors *champs_non_affiches(f.object.errors.messages.keys, [ :email ]) %>

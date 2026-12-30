@@ -44,7 +44,9 @@ a:focus {
 
   .card__banner {
     width: 100%;
-    h4 {
+    .banner__titre {
+      font-size: 1.125rem;
+      line-height: 1.25;
       margin-bottom: 1rem;
     }
     &--green {
@@ -54,7 +56,9 @@ a:focus {
       gap: 2rem;
       background-color: $success-950;
       color: $success-425;
-      h4 {
+      h3 {
+        font-size: 1.125rem;
+        line-height: 1.25;
         margin-bottom: 2rem;
         color: $success-425;
       }

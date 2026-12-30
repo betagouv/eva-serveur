@@ -15,7 +15,8 @@ body.logged_out {
     background: none;
   }
 
-  h3 {
+  h3,
+  h2.fr-alert__title {
     @include titre-carte;
 
     font-size: 1.25rem;

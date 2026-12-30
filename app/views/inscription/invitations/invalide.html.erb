@@ -8,7 +8,7 @@
 <% content_for :classes_conteneur do "conteneur-elargi conteneur-invisible" end %>
 
 <div class="fr-mt-6w fr-mb-6w">
-  <%= dsfr_alert(type: :error, title: t(".alerte_titre")) do %>
+  <%= dsfr_alert(type: :error, title: t(".alerte_titre"), header_level: 2) do %>
     <p><%= t(".alerte_texte") %></p>
   <% end %>
 

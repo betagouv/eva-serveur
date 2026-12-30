@@ -4,14 +4,15 @@
 <div class="page-reset-password <%= @reset_password.wrapper_modifier_class %>">
   <div class="page-informations-compte">
     <div class="page-reset-password__alert-band">
-      <%= dsfr_alert(type: :info, title: t("active_admin.devise.passwords.edit.alert_titre"), html_attributes: { class: "fr-mb-0v page-reset-password__alert" }) do %>
+      <%= dsfr_alert(type: :info, header_level: 2, title: t("active_admin.devise.passwords.edit.alert_titre"), html_attributes: { class: "fr-mb-0v page-reset-password__alert" }) do %>
         <%= t("active_admin.devise.passwords.edit.alert_description") %>
       <% end %>
     </div>
 
     <%= render CarteV2Component.new(
       titre: t("active_admin.devise.passwords.edit.titre_carte"),
-      sous_titre: nil
+      sous_titre: nil,
+      niveau_titre: 2
     ) do %>
       <p class="page-reset-password__champs-obligatoires"><%= t("active_admin.devise.passwords.edit.champs_obligatoires") %></p>
 

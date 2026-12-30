@@ -216,3 +216,12 @@
     padding-inline: 0.5rem;
   }
 }
+
+.acces-prives__titre {
+  font-size: 1.125rem;
+  margin: 0;
+
+  body & {
+    line-height: 1.25;
+  }
+}

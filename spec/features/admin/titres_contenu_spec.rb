@@ -23,4 +23,30 @@ describe "Admin - Titres du contenu", type: :feature do
     expect(page).to have_css(".support__titre h3", text: I18n.t("admin.aide.contact.support.titre"))
     expect(page).to have_css("h2##{source_aide.categorie}")
   end
+
+it "titre en h2 la demande de confirmation de l'adresse email" do
+  compte.update_column(:confirmed_at, nil)
+
+  visit admin_compte_path(compte)
+
+  expect(page).to have_css("h2.banner__titre",
+                           text: I18n.t("components.prise_en_main.etapes.confirmation_email.titre"))
+end
+
+it "titre en h3 l'étape de prise en main, sous le message de bienvenue en h2" do
+  compte.update(mode_tutoriel: true)
+
+  visit admin_path
+
+  expect(page).to have_css(".carte__titres h3")
+end
+
+it "titre en h3 le test de la campagne et les autorisations d'une campagne privée" do
+  campagne = create :campagne, compte: compte, privee: true
+
+  visit admin_campagne_path(campagne)
+
+  expect(page).to have_css(".card__banner--green h3")
+  expect(page).to have_css("#acces_prives_sidebar_section h3")
+end
 end

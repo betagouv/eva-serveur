@@ -412,6 +412,19 @@ describe 'Dashboard', type: :feature do
       expect(page).to have_css("h1.bienvenue-entreprise__titre", text: titre)
     end
 
+    it "titre les blocs en h2 et les questionnaires en h3" do
+      partie = create :partie, evaluation: evaluation_complete
+      create :evenement_reponse, partie: partie, donnees: { reponse: "oui" }
+
+      visit admin_path
+
+      %w[cinq-dernieres-evaluations bloc-questionnaires-entreprise
+         bloc-opco-entreprise].each do |bloc|
+        expect(page).to have_css("h2.#{bloc}__titre")
+      end
+      expect(page).to have_css("h3.diagnostique-contenu__titre")
+    end
+
     it "affiche les boutons d'invitation qui ouvrent la modale d'envoi" do
       visit admin_path
 
@@ -434,6 +447,51 @@ describe 'Dashboard', type: :feature do
           I18n.t("admin.dashboard.cinq_dernieres_evaluations.colonne_structure")
         )
       end
+    end
+  end
+
+  describe "compte en attente ou refusé" do
+    let!(:compte) do
+      create :compte_superadmin, structure: structure, cgu_acceptees: true, mode_tutoriel: false
+    end
+
+    before do
+      create :compte_admin, structure: structure
+      create :compte, email: Eva::EMAIL_SUPPORT
+    end
+
+    shared_examples "un message titré en h1, sans le titre du tableau de bord" do
+      { validation_en_attente!: "validation_necessaire",
+        validation_refusee!: "validation_refusee" }.each do |changement, message|
+        it "avec #{message}" do
+          compte.public_send(changement)
+          visit admin_path
+
+          expect(page).to have_no_css("#page_title")
+          titre = I18n.t("admin.dashboard.#{message}.titre")
+          expect(page).to have_css("#main_content h1", count: 1, text: titre)
+        end
+      end
+    end
+
+    context "avec EVA" do
+      let(:structure) { create :structure_locale }
+
+      it_behaves_like "un message titré en h1, sans le titre du tableau de bord"
+    end
+
+    context "avec EVA Pro" do
+      let(:structure) do
+        create :structure_locale, type_structure: "entreprise", usage: AvecUsage::USAGE_EVAPRO
+      end
+
+      it_behaves_like "un message titré en h1, sans le titre du tableau de bord"
+    end
+
+    context "avec la vue OPCO" do
+      let(:structure) { create :structure_opco }
+
+      it_behaves_like "un message titré en h1, sans le titre du tableau de bord"
     end
   end
 

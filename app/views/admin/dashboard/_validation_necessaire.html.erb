@@ -1,6 +1,8 @@
 <%= render DsfrComponent::CalloutComponent.new(
   title: t(".titre"),
-  icon_name: :none
+  header_level: 1,
+  icon_name: :none,
+  html_attributes: { class: "fr-mt-4w" }
 ) do %>
   <%= md t(".description",
            telephone: support.telephone,

@@ -96,7 +96,7 @@ Rails.application.routes.draw do
     get '/ui_kit/toggle', to: 'ui_kit#toggle'
 
     namespace :positionnement do
-      resources :parties do
+      resources :parties, only: [] do
         resource :reponses, only: [:show], defaults: { format: 'xls' }
       end
     end

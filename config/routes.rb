@@ -2,7 +2,8 @@ Rails.application.routes.draw do
   active_admin_devise_config = ActiveAdmin::Devise.config.deep_merge(
     controllers: {
       sessions: 'eva/devise/sessions',
-      passwords: 'eva/devise/passwords'
+      passwords: 'eva/devise/passwords',
+      confirmations: 'eva/devise/confirmations'
     },
     skip: [:registrations]
   )

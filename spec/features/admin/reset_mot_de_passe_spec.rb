@@ -4,7 +4,7 @@ describe 'Reset mot de passe', type: :feature do
   describe 'page envoie des instructions' do
     before do
       visit new_compte_confirmation_path
-      click_on 'Renvoyer les instructions de confirmation'
+      click_on I18n.t('active_admin.devise.resend_confirmation_instructions.submit')
     end
 
     it { expect(page.has_css?('#error_explanation')).to be false }

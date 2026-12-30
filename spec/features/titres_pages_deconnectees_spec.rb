@@ -1,6 +1,16 @@
 require "rails_helper"
 
 describe "Titres des pages hors connexion", type: :feature do
+  it "titre en h3 la carte du renvoi de confirmation, sous l'introduction en h2" do
+    visit new_compte_confirmation_path
+
+    expect(page).to have_css("h2.texte-intro__titre")
+    expect(page).to have_css("h3.carte-v2__title")
+    expect(page.title).to start_with(
+      I18n.t("active_admin.devise.resend_confirmation_instructions.title")
+    )
+  end
+
   it "titre en h3 la carte du mot de passe oublié, sous l'introduction en h2" do
     visit new_compte_password_path
 

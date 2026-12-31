@@ -6,7 +6,7 @@ RSpec.describe HeaderComponent, type: :component do
 
     render_inline(
       described_class.new(
-        logo: "logo/eva-bleu.svg",
+        logo: "logo/eva-dark.svg",
         logo_alt: "alt_logo",
         current_compte: compte,
         actions: []

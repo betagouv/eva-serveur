@@ -48,7 +48,7 @@ ActiveAdmin.register Partie, as: "Restitutions" do
       [ resource.display_name ]
     ]
   } do
-    h2 resource.display_name
+    h1 resource.display_name
     begin
       render chemin_vue, restitution: resource
     rescue ActionView::MissingTemplate

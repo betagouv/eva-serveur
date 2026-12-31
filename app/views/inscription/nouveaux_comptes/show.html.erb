@@ -1,10 +1,4 @@
 <% content_for :title, t(".titre") %>
-<% content_for :titre do %>
-  <%= t(".titre") -%>
-<% end %>
-<% content_for :sous_titre do %>
-  <%= t(".sous_titre") -%>
-<% end %>
 <% content_for :classes_conteneur do "conteneur-elargi conteneur-invisible" end %>
 
 <% content_for :classes_body, "page-nouveau-compte-body" %>
@@ -14,6 +8,7 @@
       <%= dsfr_alert(
             type: :info,
             title: t(".invitation_alerte_titre_intro"),
+            header_level: 2,
             html_attributes: { class: "fr-mb-0 page-nouveau-compte-alerte-invitation" }
           ) do %>
         <p class="page-nouveau-compte-alerte-invitation__structure">

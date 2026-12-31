@@ -1,7 +1,8 @@
 @mixin annule-panel {
   @include annule-carte;
 
-  h3 {
+  h3,
+  .panel__titre {
     display: none;
   }
 }

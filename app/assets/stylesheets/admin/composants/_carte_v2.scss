@@ -10,7 +10,7 @@
   background: var(--color-background-default-grey, #FFF);
   overflow: hidden;
 
-  &__title {
+  .carte-v2__title {
     @include titre-h5;
 
     margin: 0;

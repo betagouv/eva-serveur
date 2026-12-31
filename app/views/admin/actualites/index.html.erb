@@ -4,6 +4,7 @@
     <% collection.each do |actualite| %>
       <%= render CardComponent.new(
             titre: actualite.titre,
+            niveau_titre: 2,
             url: admin_actualite_path(actualite),
             image_url: (cdn_for(actualite.illustration) if actualite.illustration.attached?),
             image_alt: "",

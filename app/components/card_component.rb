@@ -18,7 +18,8 @@ class CardComponent < ViewComponent::Base
     html_attributes: {},
     classes: [],
     badges: [],
-    detail_start: nil
+    detail_start: nil,
+    niveau_titre: 3
   )
     @url = url
     @titre = titre
@@ -33,6 +34,11 @@ class CardComponent < ViewComponent::Base
     @classes = classes
     @badges = Array(badges)
     @detail_start = detail_start
+    @niveau_titre = niveau_titre
+  end
+
+  def balise_titre
+    "h#{@niveau_titre}"
   end
 
   def card_classes

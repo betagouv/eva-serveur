@@ -53,7 +53,6 @@ fr:
         submit: Se connecter
         bienvenue: Bienvenue sur eva
         title: Authentification
-        titre: Espace Pro
         lien_retour: Se connecter
         description_lien_retour: Retour à la page de connexion
         header_title: Je suis conseiller
@@ -74,6 +73,15 @@ fr:
           submit: Valider mon mot de passe
       change_password:
         title: Changez votre mot de passe
+      resend_confirmation_instructions:
+        titre_intro: Vous n’avez pas reçu l’e-mail de confirmation ?
+        sous_titre_intro: Si vous ne le retrouvez pas ou si son lien ne fonctionne plus, vous pouvez en demander un nouveau.
+        titre_carte: Confirmer son adresse e-mail
+        sous_titre_carte: En inscrivant l’adresse e-mail de votre compte Eva, vous recevrez un e-mail contenant un nouveau lien de confirmation.
+        email_label: Adresse e-mail
+        hint_email: "Format attendu : nom@domaine.fr"
+        annuler: Annuler
+        submit: "Envoyer l'e-mail"
       reset_password:
         request_email:
           title: Vous avez oublié votre mot de passe ?

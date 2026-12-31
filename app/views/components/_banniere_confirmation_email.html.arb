@@ -4,7 +4,7 @@ div class: "card__banner card__banner--alert w-100 d-flex align-items-center bg-
     div image_tag "icones/icone-enveloppe.svg", class: "banner__icone", alt: ""
     div do
       scope = "components.prise_en_main.etapes.confirmation_email"
-      h4 t("titre", scope: scope), class: "banner__titre"
+      h2 t("titre", scope: scope), class: "banner__titre"
       text_node md t("description", scope: scope, email: current_compte.email_a_confirmer)
       div class: "d-flex justify-content-between align-items-center banner__action" do
         div md t("question", scope: scope)

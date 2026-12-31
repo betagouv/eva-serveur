@@ -5,20 +5,12 @@
 
 <% if persisted %>
   <% content_for :title, t(".rejoindre_structure.titre") %>
-  <% content_for :titre, t(".rejoindre_structure.titre") %>
-  <% content_for :sous_titre, t(".rejoindre_structure.sous_titre") %>
 <% elsif etape == "parametrage" %>
   <% content_for :title, t(".parametrage.titre") %>
-  <% content_for :titre, t(".parametrage.titre") %>
-  <% content_for :sous_titre, t(".parametrage.sous_titre") %>
 <% elsif etape == "usage" %>
   <% content_for :title, t(".usage.titre") %>
-  <% content_for :titre, t(".usage.titre") %>
-  <% content_for :sous_titre, t(".usage.sous_titre") %>
 <% else %>
   <% content_for :title, t(".confirmation.titre") %>
-  <% content_for :titre, t(".confirmation.titre") %>
-  <% content_for :sous_titre, t(".confirmation.sous_titre") %>
 <% end %>
 
 <div class="page-inscription-structure">

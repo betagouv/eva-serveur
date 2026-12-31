@@ -1,16 +1,55 @@
-<div id="active_admin_content">
-  <div id="login" class="panel">
-    <h2><%= title t("active_admin.devise.resend_confirmation_instructions.title") %></h2>
+<% textes = "active_admin.devise.resend_confirmation_instructions" %>
+<% content_for :title, t("title", scope: textes) %>
+<% content_for :classes_conteneur do "conteneur-elargi conteneur-invisible" end %>
 
-    <%= active_admin_form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f|
-      f.inputs do
-        f.input :email, input_html: { value: params[:email] }
-      end
-      f.actions do
-        f.action :submit, label: t("active_admin.devise.resend_confirmation_instructions.submit"), button_html: { value: t("active_admin.devise.resend_confirmation_instructions.submit") }
-      end
-    end %>
-    <br>
-    <%= render partial: "active_admin/devise/shared/links" %>
+<div class="page-formulaire-compte">
+  <div class="page-informations-compte">
+    <%= render TexteIntroComponent.new(
+      titre: t("titre_intro", scope: textes),
+      texte: t("sous_titre_intro", scope: textes)
+    ) %>
+
+    <%= render CarteV2Component.new(
+      titre: t("titre_carte", scope: textes),
+      sous_titre: t("sous_titre_carte", scope: textes)
+    ) do %>
+      <%= semantic_form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post }) do |f| %>
+        <%= f.semantic_errors *champs_non_affiches(f.object.errors.messages.keys, [ :email ]) %>
+        <%= f.inputs do %>
+          <div class="fr-grid-row fr-grid-row--gutters">
+            <div class="fr-col-12">
+              <%= render InputComponent.new(
+                id: "#{resource_name}_email",
+                label: t("email_label", scope: textes),
+                hint: t("hint_email", scope: textes),
+                form: f,
+                method: :email,
+                type: "email",
+                required: true,
+                autocomplete: "email"
+              ) %>
+            </div>
+            <div class="fr-col-12">
+              <div class="informations-compte-actions">
+                <%= render BoutonDsfrComponent.new(
+                  current_compte ? admin_dashboard_path : new_compte_session_path,
+                  type: :secondary,
+                  tag: :a
+                ) do %>
+                  <%= t("annuler", scope: textes) %>
+                <% end %>
+                <%= render BoutonDsfrComponent.new(
+                  t("submit", scope: textes),
+                  type: :primary,
+                  tag: :submit
+                ) do %>
+                  <%= t("submit", scope: textes) %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% end %>
+    <% end %>
   </div>
 </div>

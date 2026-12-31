@@ -1,7 +1,10 @@
 require "addressable/uri"
 
 ActiveAdmin.register_page "Dashboard" do
-  content title: proc { I18n.t("active_admin.dashboard") } do
+  content title: proc { I18n.t("active_admin.dashboard") },
+          titre_dans_le_contenu: proc {
+            current_compte.validation_en_attente? || current_compte.validation_refusee?
+          } do
     if current_compte.utilisateur_opco?
       render partial: "tableau_de_bord_opco", locals: { structure: current_compte.structure }
     elsif current_compte.utilisateur_evapro?

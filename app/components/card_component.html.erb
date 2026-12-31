@@ -18,13 +18,13 @@
       <% end %>
 
       <% if @titre.present? %>
-        <h3 class="fr-card__title">
+        <%= content_tag balise_titre, class: "fr-card__title" do %>
           <% if titre_avec_lien? %>
             <%= link_to @titre, @url, class: "fr-card__link" %>
           <% else %>
             <%= @titre %>
           <% end %>
-        </h3>
+        <% end %>
       <% end %>
 
       <% if @description.present? %>

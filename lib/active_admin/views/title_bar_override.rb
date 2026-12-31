@@ -16,12 +16,16 @@ module ActiveAdmin
       # elle garde le fil d'Ariane par défaut, sans le titre d'ActiveAdmin.
       # Avec un proc (ex. `titre_dans_le_contenu: proc { ... }`),
       # seules les pages où il renvoie vrai ont ce comportement.
+      # Le tableau de bord n'a pas de fil d'Ariane : sa barre de titre est alors vide.
       # Une page déclarée avec apres_titre: proc { ... } garde le titre d'ActiveAdmin et affiche
-      # le contenu renvoyé par le proc à sa droite. Le titre passe alors à la ligne au lieu d'être
-      # coupé, pour que ce contenu reste visible. Le titre de l'onglet du navigateur ne change pas.
+      # le contenu renvoyé par le proc à sa droite.
+      # Le titre de l'onglet du navigateur ne change pas.
       def build(title, action_items)
+        titre_dans_le_contenu = options_page.titre_dans_le_contenu?(self)
+        return if titre_dans_le_contenu && tableau_de_bord?
+
         liens = liens_fil_ariane_dsfr
-        liens ||= liens_fil_ariane_par_defaut(title) if options_page.titre_dans_le_contenu?(self)
+        liens ||= liens_fil_ariane_par_defaut(title) if titre_dans_le_contenu
         return super unless liens
 
         self.id = "title_bar"
@@ -32,9 +36,9 @@ module ActiveAdmin
 
       def build_title_tag
         apres_titre = options_page.option(:apres_titre)
-        return super unless apres_titre
+        return h1(@title, id: "page_title") unless apres_titre
 
-        h2(id: "page_title", class: "page-title--apres-titre") do
+        h1(id: "page_title") do
           text_node "#{@title} "
           text_node helpers.instance_exec(&apres_titre)
         end

@@ -151,8 +151,6 @@
 }
 
 .campagne--titre {
-  @include titre-h1;
-
   margin: 0;
 }
 
@@ -216,5 +214,14 @@
   .tableau-campagnes__actions {
     width: 3rem;
     padding-inline: 0.5rem;
+  }
+}
+
+.acces-prives__titre {
+  font-size: 1.125rem;
+  margin: 0;
+
+  body & {
+    line-height: 1.25;
   }
 }

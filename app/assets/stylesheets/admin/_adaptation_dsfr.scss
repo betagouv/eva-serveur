@@ -514,8 +514,8 @@ form input[type="button"].fr-btn:disabled {
   background-color: transparent;
 }
 
-body.logged_out h3.fr-footer__top-cat,
-body.logged_in h3.fr-footer__top-cat {
+body.logged_out .fr-footer__top-cat,
+body.logged_in .fr-footer__top-cat {
   font-family: $font-texte;
   color: var(--text-title-grey);
   display: block;
@@ -526,8 +526,8 @@ body.logged_in h3.fr-footer__top-cat {
   text-align: left;
 }
 
-body.logged_out h2.fr-footer__partners-title,
-body.logged_in h2.fr-footer__partners-title {
+body.logged_out .fr-footer__partners-title,
+body.logged_in .fr-footer__partners-title {
   font-family: $font-texte;
 
   --title-spacing: 0 0 0.75rem 0;

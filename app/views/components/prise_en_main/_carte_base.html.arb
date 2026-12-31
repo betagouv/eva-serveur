@@ -10,7 +10,7 @@ div class: "carte-prise-en-main" do
   div class: "carte__etape border-orange border-right-0" do
     div class: "carte__entete #{carte_entete_classes}" do
       div class: "carte__titres" do
-        h2 t("etapes.#{etape_en_cours}.titre", scope: scope)
+        h3 t("etapes.#{etape_en_cours}.titre", scope: scope)
       end
       text_node image_tag "avatar_bienvenue.png", class: "carte__illustration", alt: ""
     end

@@ -9,10 +9,6 @@ h1 {
   color: $eva_main_blue;
 }
 
-// h2 et h3 ont le même font-size de 1.5rem
-// notre h3 devrait donc faire 1.25rem
-// utiliser @include titre-h3 pour les h3
-
 h2 {
   @include titre;
   @include ancien-titre-h2;
@@ -21,9 +17,12 @@ h2 {
 }
 
 h3 {
-  @include titre-carte;
+  @include annule-carte;
+  @include titre;
+  @include ancien-titre-h3;
 
   margin-bottom: 1rem;
+  border: 0;
 }
 
 h4 {
